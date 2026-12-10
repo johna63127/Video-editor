@@ -1,0 +1,86 @@
+[
+ {
+  "id": "hook",
+  "text": "You're six miles out, and your tire, just went flat.",
+  "caption": "You're six miles out, and your tire just went flat.",
+  "start": 0.0,
+  "end": 2.159
+ },
+ {
+  "id": "hook2",
+  "text": "No, seriously. What's the plan?",
+  "caption": "No, seriously. What's the plan?",
+  "start": 2.259,
+  "end": 3.434
+ },
+ {
+  "id": "walk",
+  "text": "Most riders, just walk it out.",
+  "caption": "Most riders just walk it out.",
+  "start": 3.494,
+  "end": 4.84
+ },
+ {
+  "id": "pump",
+  "text": "I used to think a pump was enough.",
+  "caption": "I used to think a pump was enough.",
+  "start": 4.9,
+  "end": 6.208
+ },
+ {
+  "id": "hole",
+  "text": "But a pump, can't fix a hole.",
+  "caption": "But a pump can't fix a hole.",
+  "start": 6.258,
+  "end": 7.555
+ },
+ {
+  "id": "reveal",
+  "text": "So now I carry this. The Trail Flat Fix Kit.",
+  "caption": "So now I carry this. The Trail Flat Fix Kit.",
+  "start": 7.655,
+  "end": 9.95
+ },
+ {
+  "id": "plug",
+  "text": "A plug tool, for tubeless punctures.",
+  "caption": "A plug tool for tubeless punctures.",
+  "start": 10.03,
+  "end": 11.679
+ },
+ {
+  "id": "tube",
+  "text": "A light, tee pee you spare tube.",
+  "caption": "A light TPU spare tube.",
+  "start": 11.729,
+  "end": 12.981
+ },
+ {
+  "id": "levers",
+  "text": "And tire levers, to swap it fast.",
+  "caption": "And tire levers to swap it fast.",
+  "start": 13.031,
+  "end": 14.491
+ },
+ {
+  "id": "price",
+  "text": "All three, forty one ninety nine.",
+  "caption": "All three, $41.99.",
+  "start": 14.571,
+  "end": 16.129
+ },
+ {
+  "id": "url",
+  "text": "At, eh pee ex bike dot com.",
+  "caption": "At APXBIKE.COM",
+  "start": 16.179,
+  "end": 17.763
+ },
+ {
+  "id": "cta",
+  "text": "Don't walk it out.",
+  "caption": "Don't walk it out.",
+  "start": 17.823,
+  "end": 18.69
+ }
+]

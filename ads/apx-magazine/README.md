@@ -31,3 +31,15 @@ Mixkit free-license stock: clips 40886 (riding), 40887 (rear tire, frozen and de
 **Primary text:** Six miles out with a flat? The Trail Flat Fix Kit packs a tubeless plug tool, a light TPU spare tube and 3 tire levers into one $41.99 kit. Fix the flat. Finish the ride.
 **Headline:** Trail Flat Fix Kit — $41.99
 **CTA:** Shop Now → apxbike.com
+
+## Story loop version (`APX_TrailJournal_StoryLoop.mp4`, 18.95 s)
+This version is built to replay seamlessly in Stories and Reels. The script ends mid-sentence, and the
+opening line finishes it on replay:
+
+> …Forty-one ninety-nine. Grab yours at A-P-X Bike dot com, before you're — *(loops)* — **six miles out.** One flat…
+
+- The new closing line was a second Liam take (85 credits). It's cut right before "six", so the take's own delivery leads into the opening.
+- The end card clears on "before you're". The last frame is pixel-identical to the first frame (blank page, masthead, "01 / 04").
+- The score and UI sounds are circular: anything still ringing at the loop point is wrapped onto the start. There's no fade-out, and no click at the seam.
+- Build: `SUF=_loop python3 render3.py && SUF=_loop python3 audio3.py && python3 pace_loop.py && ./mix_loop.sh` (run `pace_loop.py` first).
+- There's also a `_no-music` version.

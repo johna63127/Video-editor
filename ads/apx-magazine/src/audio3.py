@@ -3,8 +3,9 @@ import json, numpy as np, soundfile as sf
 from scipy.signal import butter, lfilter
 O = "/tmp/claude-0/s/486157436847/scratchpad/apx3/"
 SR = 48000
-tl = json.load(open(O + "timeline.json")); T1, T2, TF, T3, T4, T5, TP, TT, TL, T7, T7b, T8, T9 = tl["T"]; T = tl["T_END"]
-N = int(T * SR) + SR
+import os; SUF = os.environ.get("SUF", ""); LOOP = SUF == "_loop"
+tl = json.load(open(O + f"timeline{SUF}.json")); T1, T2, TF, T3, T4, T5, TP, TT, TL, T7, T7b, T8, T9 = tl["T"]; T = tl["T_END"]
+L = int(round(T * SR)); N = L + (3 * SR if LOOP else SR)
 rng = np.random.default_rng(2)
 def tt(d): return np.arange(int(d * SR)) / SR
 def lpf(x, fc, o=2): b, a = butter(o, fc / (SR / 2)); return lfilter(b, a, x)
@@ -46,6 +47,7 @@ while t0 < T - 1.0:
     t = tt(0.35); f = 110 * np.exp(-t * 22) + 42
     add(kick, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.14), t0, 0.55); t0 += beat
 fadeout = np.ones(N); e0 = int((T - 1.3) * SR); fadeout[e0:] = np.linspace(1, 0, N - e0)
+if LOOP: fadeout[:] = 1.0
 
 # ---- UI sounds
 ui = bus()
@@ -73,7 +75,11 @@ for j in range(22):
     add(ui, tick(0.6), at)
 add(ui, chime(), T8 + 0.9)
 
+if LOOP: add(ui, whoosh(0.45), tl["TC"] - 0.05, 0.8)
 music = (pad * 0.9 + pl + kick * 0.6) * fadeout
+if LOOP:  # wrap everything that rings past the loop point back onto the start -> circular, seamless repeat
+    def wrap(b): o = b[:L].copy(); o[:N - L] += b[L:]; return o
+    music, ui = wrap(music), wrap(ui)
 music /= max(1e-6, np.abs(music).max()); ui = np.clip(ui, -1, 1)
-sf.write(O + "music.wav", music * 0.9, SR); sf.write(O + "ui.wav", ui, SR)
+sf.write(O + f"music{SUF}.wav", music * 0.9, SR); sf.write(O + f"ui{SUF}.wav", ui, SR)
 print("ok", T)

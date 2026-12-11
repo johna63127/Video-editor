@@ -1,6 +1,6 @@
 """APX BIKE — editorial / magazine-style ad with motion graphics. 1080x1920 @ 60fps.
 Key content kept in the Meta Reels safe zone (y 270..1250, x 65..1015); masthead/footer are decorative."""
-import json, math, subprocess, sys
+import json, math, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
@@ -12,10 +12,13 @@ SERIF = O + "fonts/InstrumentSerif-Regular.ttf"; SERIF_I = O + "fonts/Instrument
 SANS = O + "fonts/Inter%5Bopsz,wght%5D.ttf"
 ML, MR = 80, 1000
 
-words = json.load(open(O + "words.json"))
+SUF = os.environ.get("SUF", ""); LOOP = SUF == "_loop"
+words = json.load(open(O + f"words{SUF}.json"))
 def w(i): return words[i]["s"]
 T_END = words[-1]["e"] + 1.4
 NF = int(math.ceil(T_END * FPS))
+if LOOP:  # loop: video ends exactly where the voice file ends (cut before "six")
+    import soundfile as _sf; NF = int(round(_sf.info(O + "voice_raw_loop.wav").duration * FPS)); T_END = NF / FPS
 PREVIEW = [float(x) for x in sys.argv[1:]]
 
 # ---------------------------------------------------------------- easing
@@ -77,9 +80,9 @@ def reveal(fr, img, x, y, g, t_in, t_out=None, dur=0.7, align="l", out_dur=0.45)
         dy = -p * h * 1.05
     paste_clip(fr, img, x, int(y + dy), (0, y, W, y + h))
 
-def hline(fr, x0, x1, y, g, t_in, dur=0.8, width=2, color=RULE, t_out=None):
-    if g < t_in: return
-    p = eo((g - t_in) / dur); a = 1.0
+def hline(fr, x0, x1, y, g, t_in, dur=0.8, width=2, color=RULE, t_out=None, static=False):
+    if g < t_in and not static: return
+    p = 1.0 if static else eo((g - t_in) / dur); a = 1.0
     if t_out is not None and g >= t_out: a = 1 - clamp((g - t_out) / 0.35)
     if a <= 0: return
     d = ImageDraw.Draw(fr)
@@ -193,6 +196,7 @@ T7 = w(22) - 0.18                     # Tubeless or tubes,
 T7b = w(25) - 0.1                     # you're covered.
 T8 = w(27) - 0.2                      # price
 T9 = w(29) - 0.2                      # apxbike.com
+TC = words[-3]["e"] - 0.05 if LOOP else None   # loop: end card clears on "before you're"
 for name, a, b in [("ride", T1, T2), ("tire", T2, T3), ("walk", T3, T4 + 0.6)]: prep(name, b - a + 0.5)
 
 # pre-typeset lines
@@ -235,6 +239,7 @@ def section(fr, key, g, t_in, t_out=None):
 
 def page_num(fr, g):
     k = sum(1 for t in (T1, T5, T8, T9) if g >= t)
+    if LOOP and g >= TC + 0.25: k = 1
     im = caps(f"{k:02d} / 04", 20, 600, GRAY); fr.alpha_composite(im, (MR - im.width, 1752))
 
 SW = [(TP, "kom"), (TT, "tpu"), (TL, "lev")]
@@ -285,8 +290,8 @@ def render(g):
     fr = BG.copy()
     # masthead + footer (decorative)
     fr.alpha_composite(MAST_L, (ML, 150)); fr.alpha_composite(MAST_R, (MR - MAST_R.width, 156))
-    hline(fr, ML, MR, 205, g, 0.0, 1.0)
-    hline(fr, ML, MR, 1730, g, 0.1, 1.0)
+    hline(fr, ML, MR, 205, g, 0.0, 1.0, static=LOOP)
+    hline(fr, ML, MR, 1730, g, 0.1, 1.0, static=LOOP)
     fr.alpha_composite(FOOT_L, (ML, 1752)); page_num(fr, g)
 
     # ---- 01 THE PROBLEM
@@ -346,20 +351,21 @@ def render(g):
         reveal(fr, L["save"], 0, 930, g, T8 + 0.55, T9 - 0.1, 0.6, align="c")
 
     # ---- 04 WHERE
-    section(fr, "s4", g, T9 + 0.15)
-    reveal(fr, L["brand"], 0, 520, g, T9 + 0.2, None, 0.8, align="c")
-    reveal(fr, L["url"], 0, 700, g, T9 + 0.4, None, 0.8, align="c")
-    hline(fr, 300, 780, 870, g, T9 + 0.7, 0.8, 3, RED)
-    reveal(fr, L["shop"], 0, 905, g, T9 + 0.85, None, 0.6, align="c")
-    reveal(fr, L["tag"], 0, 1080, g, T9 + 1.1, None, 0.7, align="c")
+    X = (lambda i: TC + 0.04 * i) if LOOP else (lambda i: None); OD = 0.3
+    section(fr, "s4", g, T9 + 0.15, X(0))
+    reveal(fr, L["brand"], 0, 520, g, T9 + 0.2, X(0), 0.8, align="c", out_dur=OD)
+    reveal(fr, L["url"], 0, 700, g, T9 + 0.4, X(1), 0.8, align="c", out_dur=OD)
+    hline(fr, 300, 780, 870, g, T9 + 0.7, 0.8, 3, RED, t_out=X(2))
+    reveal(fr, L["shop"], 0, 905, g, T9 + 0.85, X(3), 0.6, align="c", out_dur=OD)
+    reveal(fr, L["tag"], 0, 1080, g, T9 + 1.1, X(4), 0.7, align="c", out_dur=OD)
     return fr.convert("RGB")
 
 if PREVIEW:
     for tt in PREVIEW: render(tt).save(O + f"prev_{tt:05.2f}.jpg", quality=90)
     sys.exit(0)
-json.dump({"T": [T1, T2, TF, T3, T4, T5, TP, TT, TL, T7, T7b, T8, T9], "T_END": T_END}, open(O + "timeline.json", "w"))
+json.dump({"T": [T1, T2, TF, T3, T4, T5, TP, TT, TL, T7, T7b, T8, T9], "T_END": T_END, "TC": TC}, open(O + f"timeline{SUF}.json", "w"))
 ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                       "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", O + "video_noaudio.mp4"], stdin=subprocess.PIPE)
+                       "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", O + f"video_noaudio{SUF}.mp4"], stdin=subprocess.PIPE)
 for n in range(NF):
     ff.stdin.write(render(n / FPS).tobytes())
     if n % 120 == 0: print(f"frame {n}/{NF}", flush=True)

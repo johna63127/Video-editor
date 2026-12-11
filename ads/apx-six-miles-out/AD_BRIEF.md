@@ -1,6 +1,11 @@
 # APX BIKE — "Six Miles Out" (Trail Flat Fix Kit)
 
-9:16, 1080×1920, 30 fps, about 20 s. Built in the story/explainer style #2 (crumpled paper, AI "MTB narrator" voice, 1–2 word captions, white flash on every cut).
+9:16, 1080×1920, 30 fps. **v2** (current): real trail footage, product cutouts on blurred trail backgrounds, a natural-sounding voice, 1–2 word captions, white flash on every cut. v1 (paper + clip-art) is kept in `v1/`.
+
+## v2 changes (feedback: "looks cheap / clip-art", "voice sounds robotic")
+- **Footage:** all clip-art and emoji are gone. Every story beat is real mountain-bike footage from Mixkit. Only clips under the **Mixkit Free License** are used: commercial and ad use allowed, no credit needed. Clips marked "Mixkit Restricted License" were skipped. Clips used: 40886, 40887, 44319, 44337, 44331, 44320, 44629, 44330, 44332 (mixkit.co/free-stock-video/…-ID).
+- **Voice:** performed by Chatterbox (Resemble AI, MIT license, commercial use OK). It clones a synthetic Kokoro `am_fenrir` reference, so it keeps the "MTB narrator" sound with natural pacing and emphasis. Every line got 3 takes, and the take with a perfect transcript and the best length was kept. ElevenLabs wasn't used: the account is on the free tier, which doesn't allow commercial use.
+- **Sound:** tire-on-dirt rumble under the riding shots, a hiss and freeze-frame on "flat", the beat cut out on the twist and back on the reveal, a ka-ching on the price.
 
 ## Why this ad, this product
 - **The store has had 2 orders since June.** This ad is for finding new buyers. Upselling isn't the goal yet. It leads with a pain every trail rider has felt and sells one easy, low-risk first purchase.
@@ -11,7 +16,7 @@
 ## What the research changed in the edit
 | Finding | What the ad does |
 |---|---|
-| Meta says brand/product should show within the first few seconds | "APX BIKE" tag on screen from frame 1, and the kit shows up at 7.6 s |
+| Meta says brand/product should show within the first few seconds | "APX BIKE" tag on screen from frame 1, then the kit reveal |
 | Reels where speech starts within 3 s keep viewers longer than music-only ones | The voice starts on frame 1 |
 | Most people watch muted | Every line is captioned, and every visual tells the story without sound |
 | Hook → problem → solution → proof → CTA is the standard shape of a converting ad | Stranded → walk of shame → "a pump can't fix a hole" → kit → $41.99 → CTA |
@@ -21,7 +26,7 @@
 ## Script (spoken)
 1. You're six miles out, and your tire just went flat.
 2. No, seriously. What's the plan?
-3. Most riders just walk it out.
+3. Most riders? They just walk it out.
 4. I used to think a pump was enough.
 5. But a pump can't fix a hole. *(beat cuts out)*
 6. So now I carry this. The Trail Flat Fix Kit. *(beat slams back in)*

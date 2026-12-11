@@ -1,6 +1,6 @@
 # APX BIKE — "Six Miles Out" (Trail Flat Fix Kit)
 
-9:16, 1080×1920, 30 fps. **v2** (current): real trail footage, product cutouts on blurred trail backgrounds, a natural-sounding voice, 1–2 word captions, white flash on every cut. v1 (paper + clip-art) is kept in `v1/`.
+9:16, 1080×1920, 30 fps, 27 s. **v2** (current): real trail footage, product cutouts on blurred trail backgrounds, a natural-sounding voice, 1–2 word captions, white flash on every cut. v1 (paper + clip-art) is kept in `v1/`.
 
 ## v2 changes (feedback: "looks cheap / clip-art", "voice sounds robotic")
 - **Footage:** all clip-art and emoji are gone. Every story beat is real mountain-bike footage from Mixkit. Only clips under the **Mixkit Free License** are used: commercial and ad use allowed, no credit needed. Clips marked "Mixkit Restricted License" were skipped. Clips used: 40886, 40887, 44319, 44337, 44331, 44320, 44629, 44330, 44332 (mixkit.co/free-stock-video/…-ID).
@@ -33,7 +33,7 @@
 7. A plug tool for tubeless punctures.
 8. A light TPU spare tube.
 9. And tire levers to swap it fast.
-10. All three, $41.99.
+10. All three, $41.99. *(a take with a clear pause after "three" was chosen so it can't be heard as "$341.99")*
 11. At APXBIKE.COM.
 12. Don't walk it out. *(the loop goes back to "six miles out")*
 

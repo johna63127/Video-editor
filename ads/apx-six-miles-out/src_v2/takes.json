@@ -1,0 +1,74 @@
+{
+ "hook": {
+  "file": "/tmp/claude-0/s/486157436847/scratchpad/apx2/take_hook_0.wav",
+  "hyp": "You're six miles out, and your tire just went flat.",
+  "dur": 2.9127916666666667,
+  "score": 1.0
+ },
+ "hook2": {
+  "file": "/tmp/claude-0/s/486157436847/scratchpad/apx2/take_hook2_2.wav",
+  "hyp": "No, seriously, what's the plan?",
+  "dur": 1.790625,
+  "score": 1.0
+ },
+ "walk": {
+  "file": "/tmp/claude-0/s/486157436847/scratchpad/apx2/take_walk_1.wav",
+  "hyp": "Most riders, they just walk it out.",
+  "dur": 1.8575833333333334,
+  "score": 1.0
+ },
+ "pump": {
+  "file": "/tmp/claude-0/s/486157436847/scratchpad/apx2/take_pump_0.wav",
+  "hyp": "I used to think a pump was enough.",
+  "dur": 1.8607916666666666,
+  "score": 1.0
+ },
+ "hole": {
+  "file": "/tmp/claude-0/s/486157436847/scratchpad/apx2/take_hole_1.wav",
+  "hyp": "but a pump can't fix a hole.",
+  "dur": 1.513875,
+  "score": 1.0
+ },
+ "reveal": {
+  "file": "/tmp/claude-0/s/486157436847/scratchpad/apx2/take_reveal_1.wav",
+  "hyp": "So now, I carry this, the Trail Flat Fix Kit.",
+  "dur": 3.3615833333333334,
+  "score": 1.0
+ },
+ "plug": {
+  "file": "/tmp/claude-0/s/486157436847/scratchpad/apx2/take_plug_1.wav",
+  "hyp": "a plug tool for tubeless punctures.",
+  "dur": 2.2432916666666665,
+  "score": 1.0
+ },
+ "tube": {
+  "file": "/tmp/claude-0/s/486157436847/scratchpad/apx2/take_tube_0.wav",
+  "hyp": "a light, TPU spare tube.",
+  "dur": 1.8217916666666667,
+  "score": 1.0
+ },
+ "levers": {
+  "file": "/tmp/claude-0/s/486157436847/scratchpad/apx2/take_levers_2.wav",
+  "hyp": "and tire levers to swap it fast.",
+  "dur": 2.1790833333333333,
+  "score": 1.0
+ },
+ "price": {
+  "file": "/tmp/claude-0/s/486157436847/scratchpad/apx2/take_price_2.wav",
+  "hyp": "All three forty one ninety nine.",
+  "dur": 2.2483333333333335,
+  "score": 1.0
+ },
+ "url": {
+  "file": "/tmp/claude-0/s/486157436847/scratchpad/apx2/take_url_2.wav",
+  "hyp": "at apxbike.com.",
+  "dur": 2.0645,
+  "score": 1.0
+ },
+ "cta": {
+  "file": "/tmp/claude-0/s/486157436847/scratchpad/apx2/take_cta_1.wav",
+  "hyp": "Don't walk it out.",
+  "dur": 1.172125,
+  "score": 1.0
+ }
+}

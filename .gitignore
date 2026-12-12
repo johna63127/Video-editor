@@ -2,3 +2,6 @@
 *.part
 *.webm
 *.m4a
+raw_clips/
+out/
+work/render/

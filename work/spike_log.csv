@@ -1,0 +1,15 @@
+clip_name,time_s,event,auto_audio_label,strength_db,verified_by
+5897c2e5-PXL_20261210_223824030.mov,1.90,front wheel leaves deck edge,none (quiet mic),,video 8fps sheet
+5897c2e5-PXL_20261210_223824030.mov,2.42,landing (both wheels down),none (quiet mic),,video 8fps sheet
+5424dafa-PXL_20261210_223920471.mov,2.594,pedal/chain chatter on deck,freehub/chatter,8.4,audio + video
+5424dafa-PXL_20261210_223920471.mov,3.30,front wheel leaves deck edge,,,video 8fps sheet
+5424dafa-PXL_20261210_223920471.mov,3.741,landing impact + frame/chain rattle (0.7 s),freehub_buzz(0.7s),23.4,audio + video
+543802b6-PXL_20261210_223645223.mov,3.90,front wheel leaves deck edge,,,video 8fps sheet
+543802b6-PXL_20261210_223645223.mov,4.25,landing,,,video 8fps sheet
+543802b6-PXL_20261210_223645223.mov,4.759,pump/rattle after landing (0.7 s),freehub_buzz(0.7s),24.8,audio + video
+82ae4e4d-copy_CD6776EA-39E4-4E87-A31E-BDAFAE3C4A85.mov,2.25,roller hop,music beat (clip audio is music),11.6,video
+82ae4e4d-copy_CD6776EA-39E4-4E87-A31E-BDAFAE3C4A85.mov,4.60,deck drop (angle 1),music beat,11.3,video
+82ae4e4d-copy_CD6776EA-39E4-4E87-A31E-BDAFAE3C4A85.mov,7.60,deck drop (angle 2),music beat,11.5,video
+82ae4e4d-copy_CD6776EA-39E4-4E87-A31E-BDAFAE3C4A85.mov,11.30,deck drop (angle 3),music beat,,video
+654aa3b6-PXL_20261210_224144616.mov,2.30,jump landing - CASED (excluded),freehub/chatter,10.3,user note
+36982aaa-PXL_20261210_223156980.mov,7.293,jump - CASED (excluded),freehub/chatter,25.9,user note

@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APX BIKE storefront</title>
+<meta name="claude:search" content="A storefront redesign prototype for an MTB and e-moto parts shop, with a dark split hero, category filters, a four-column product grid, a cart drawer with a free-shipping progress bar, and a command-style parts search. It includes a live number plate and top cap customizer, trail bundles, a tabbed will-it-fit reference table and an FAQ. Light industrial look with orange accents, like a Shopify theme mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.16 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-y-0{top:0;bottom:0}.bottom-2\.5{bottom:.625rem}.bottom-6{bottom:1.5rem}.bottom-\[9\%\]{bottom:9%}.left-0{left:0}.left-1\/2{left:50%}.left-2\.5{left:.625rem}.left-5{left:1.25rem}.left-\[7\%\]{left:7%}.right-0{right:0}.right-\[7\%\]{right:7%}.top-0{top:0}.top-2\.5{top:.625rem}.top-5{top:1.25rem}.top-\[9\%\]{top:9%}.z-40{z-index:40}.z-50{z-index:50}.z-\[60\]{z-index:60}.z-\[70\]{z-index:70}.col-span-full{grid-column:1/-1}.m-3{margin:.75rem}.-mx-6{margin-left:-1.5rem;margin-right:-1.5rem}.mx-2{margin-left:.5rem;margin-right:.5rem}.mx-3{margin-left:.75rem;margin-right:.75rem}.mx-auto{margin-left:auto;margin-right:auto}.-mb-px{margin-bottom:-1px}.-ml-2{margin-left:-.5rem}.-mr-2{margin-right:-.5rem}.-mt-1{margin-top:-.25rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-10{margin-top:2.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-20{margin-top:5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mt-\[10vh\]{margin-top:10vh}.mt-auto{margin-top:auto}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-20{height:5rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[72px\]{height:72px}.h-full{height:100%}.max-h-\[50vh\]{max-height:50vh}.min-h-\[2\.6em\]{min-height:2.6em}.min-h-\[340px\]{min-height:340px}.min-h-\[360px\]{min-height:360px}.w-1\.5{width:.375rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-16{width:4rem}.w-20{width:5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[86\%\]{width:86%}.w-\[min\(640px\2c calc\(100\%-32px\)\)\]{width:min(640px,calc(100% - 32px))}.w-full{width:100%}.min-w-\[20px\]{min-width:20px}.min-w-\[640px\]{min-width:640px}.max-w-\[14ch\]{max-width:14ch}.max-w-\[280px\]{max-width:280px}.max-w-\[340px\]{max-width:340px}.max-w-\[34ch\]{max-width:34ch}.max-w-\[460px\]{max-width:460px}.max-w-\[46ch\]{max-width:46ch}.max-w-\[48ch\]{max-width:48ch}.max-w-\[50ch\]{max-width:50ch}.max-w-\[52ch\]{max-width:52ch}.max-w-\[60ch\]{max-width:60ch}.max-w-shell{max-width:1280px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-x-full{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-x-full{--tw-translate-x:-100%}.translate-x-full{--tw-translate-x:100%}.transform,.translate-x-full{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-flow-col{grid-auto-flow:column}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-line>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(229 231 235/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.text-ellipsis{text-overflow:ellipsis}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-\[5px\]{border-radius:5px}.rounded-\[6px\],.rounded-btn{border-radius:6px}.rounded-card{border-radius:8px}.rounded-full{border-radius:9999px}.rounded-hero{border-radius:12px}.border{border-width:1px}.border-y{border-top-width:1px}.border-b,.border-y{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-apx{--tw-border-opacity:1;border-color:rgb(255 77 0/var(--tw-border-opacity,1))}.border-black\/10{border-color:rgba(0,0,0,.1)}.border-ink{--tw-border-opacity:1;border-color:rgb(17 19 24/var(--tw-border-opacity,1))}.border-line{--tw-border-opacity:1;border-color:rgb(229 231 235/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.bg-apx{--tw-bg-opacity:1;background-color:rgb(255 77 0/var(--tw-bg-opacity,1))}.bg-black\/40{background-color:rgba(0,0,0,.4)}.bg-canvas{--tw-bg-opacity:1;background-color:rgb(250 250 250/var(--tw-bg-opacity,1))}.bg-carbon{--tw-bg-opacity:1;background-color:rgb(15 17 21/var(--tw-bg-opacity,1))}.bg-carbon\/50{background-color:rgba(15,17,21,.5)}.bg-concrete{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.bg-frame{--tw-bg-opacity:1;background-color:rgb(244 245 247/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(17 19 24/var(--tw-bg-opacity,1))}.bg-line{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-white\/\[0\.06\]{background-color:hsla(0,0%,100%,.06)}.p-1{padding:.25rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-10{padding-bottom:2.5rem}.pb-5{padding-bottom:1.25rem}.pl-1\.5{padding-left:.375rem}.pl-3{padding-left:.75rem}.pr-3{padding-right:.75rem}.pr-8{padding-right:2rem}.pt-10{padding-top:2.5rem}.pt-2{padding-top:.5rem}.pt-20{padding-top:5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-head{font-family:Space Grotesk,Inter,system-ui,sans-serif}.font-mono{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace}.text-\[10\.5px\]{font-size:10.5px}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[19px\]{font-size:19px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[30px\]{font-size:30px}.text-\[38px\]{font-size:38px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.08\]{line-height:1.08}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.08em\]{letter-spacing:.08em}.tracking-tightest{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-ink{--tw-text-opacity:1;color:rgb(17 19 24/var(--tw-text-opacity,1))}.text-slate{--tw-text-opacity:1;color:rgb(82 88 102/var(--tw-text-opacity,1))}.text-steel{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/40{color:hsla(0,0%,100%,.4)}.text-white\/55{color:hsla(0,0%,100%,.55)}.text-white\/65{color:hsla(0,0%,100%,.65)}.text-white\/75{color:hsla(0,0%,100%,.75)}.text-white\/90{color:hsla(0,0%,100%,.9)}.line-through{text-decoration-line:line-through}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow-\[0_24px_60px_-20px_rgba\(15\2c 17\2c 21\2c \.35\)\]{--tw-shadow:0 24px 60px -20px rgba(15,17,21,.35);--tw-shadow-colored:0 24px 60px -20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:border-ink:hover{--tw-border-opacity:1;border-color:rgb(17 19 24/var(--tw-border-opacity,1))}.hover\:border-white\/30:hover{border-color:hsla(0,0%,100%,.3)}.hover\:bg-\[\#E64500\]:hover{--tw-bg-opacity:1;background-color:rgb(230 69 0/var(--tw-bg-opacity,1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.hover\:bg-canvas:hover{--tw-bg-opacity:1;background-color:rgb(250 250 250/var(--tw-bg-opacity,1))}.hover\:bg-concrete:hover{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.hover\:bg-ink:hover{--tw-bg-opacity:1;background-color:rgb(17 19 24/var(--tw-bg-opacity,1))}.hover\:bg-white\/\[0\.12\]:hover{background-color:hsla(0,0%,100%,.12)}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(17 19 24/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:not-sr-only:focus{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal}.focus\:fixed:focus{position:fixed}.focus\:left-2:focus{left:.5rem}.focus\:top-2:focus{top:.5rem}.focus\:z-\[100\]:focus{z-index:100}.focus\:border-ink:focus{--tw-border-opacity:1;border-color:rgb(17 19 24/var(--tw-border-opacity,1))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:inline{display:inline}.sm\:min-h-\[420px\]{min-height:420px}.sm\:w-\[420px\]{width:420px}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:gap-5{gap:1.25rem}.sm\:p-10{padding:2.5rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:text-\[11px\]{font-size:11px}.sm\:text-\[13px\]{font-size:13px}.sm\:text-\[15px\]{font-size:15px}.sm\:text-\[20px\]{font-size:20px}.sm\:text-\[48px\]{font-size:48px}}@media (min-width:768px){.md\:inline{display:inline}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:text-\[14px\]{font-size:14px}}@media (min-width:1024px){.lg\:m-4{margin:1rem}.lg\:ml-0{margin-left:0}.lg\:mt-12{margin-top:3rem}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:min-h-0{min-height:0}.lg\:min-h-\[520px\]{min-height:520px}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-\[1\.4fr_1fr_1fr_1fr\]{grid-template-columns:1.4fr 1fr 1fr 1fr}.lg\:grid-cols-\[1fr_1fr\]{grid-template-columns:1fr 1fr}.lg\:grid-cols-\[55fr_45fr\]{grid-template-columns:55fr 45fr}.lg\:gap-16{gap:4rem}.lg\:border-l{border-left-width:1px}.lg\:border-t-0{border-top-width:0}.lg\:p-14{padding:3.5rem}.lg\:px-12{padding-left:3rem;padding-right:3rem}.lg\:py-28{padding-top:7rem;padding-bottom:7rem}.lg\:pt-8{padding-top:2rem}.lg\:text-\[17px\]{font-size:17px}.lg\:text-\[38px\]{font-size:38px}.lg\:text-\[40px\]{font-size:40px}.lg\:text-\[56px\]{font-size:56px}}@media (min-width:1280px){.xl\:inline{display:inline}}</style>
+<style>
+  :root { color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+  body { margin: 0; background: #FAFAFA; color: #111318; font: 15px/1.6 Inter, system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  @media (min-width: 768px) { body { font-size: 16px; } }
+  .num { font-variant-numeric: tabular-nums; }
+  .ease { transition: all 150ms ease-out; }
+  .card:hover { border-color: #C9CDD4; }
+  .card:hover .shot svg { transform: scale(1.02); }
+  .shot svg { transition: transform 150ms ease-out; }
+  :focus-visible { outline: 2px solid #FF4D00; outline-offset: 2px; }
+  .grid-fade { transition: opacity 160ms ease-out, transform 160ms ease-out; }
+  .grid-fade.out { opacity: 0; transform: translateY(4px); }
+  .drawer { transition: transform 220ms ease-out; }
+  .scrim { transition: opacity 200ms ease-out; }
+  .bump { animation: bump 300ms ease-out; }
+  @keyframes bump { 50% { transform: scale(1.25); } }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(45deg); }
+  .scroll-x { overflow-x: auto; scrollbar-width: none; }
+  .scroll-x::-webkit-scrollbar { display: none; }
+  .tbl-wrap { overflow-x: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared SVG paint: one set of gradients/patterns for every studio shot -->
+<svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF0F3"/><stop offset=".45" stop-color="#A9AFB8"/><stop offset=".7" stop-color="#D8DCE1"/><stop offset="1" stop-color="#8E959F"/></linearGradient>
+    <linearGradient id="g-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3F48"/><stop offset="1" stop-color="#14171C"/></linearGradient>
+    <linearGradient id="g-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-sheenx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+    <radialGradient id="g-studio" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g-floor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <pattern id="p-carbon" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#1A1D23"/><rect width="6" height="6" fill="#2B3038"/><rect x="6" y="6" width="6" height="6" fill="#2B3038"/></pattern>
+    <pattern id="p-knurl" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"/><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-opacity=".28" stroke-width="1.4"/></pattern>
+    <pattern id="p-rib" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="none"/><line x1="4" y1="0" x2="4" y2="8" stroke="#000" stroke-opacity=".35" stroke-width="2"/></pattern>
+    <pattern id="p-sinter" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#C9A58A" fill-opacity=".55"/><circle cx="6.5" cy="6" r=".8" fill="#E8D3C1" fill-opacity=".4"/></pattern>
+  </defs>
+</svg>
+
+<a href="#shop" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] bg-white px-3 py-2 rounded-btn">Skip to products</a>
+
+<!-- 1. Utility top bar -->
+<div class="bg-carbon text-white/90 h-9 flex items-center justify-center px-4 text-[12px] tracking-wide">
+  <p class="whitespace-nowrap overflow-hidden text-ellipsis font-medium">
+    <span>FREE US SHIPPING ON ORDERS $50+</span><span class="mx-3 text-white/40 hidden sm:inline">•</span><span class="hidden sm:inline">RIDER-RUN IN ATLANTA, GA</span><span class="mx-3 text-white/40 hidden md:inline">•</span><span class="hidden md:inline">100% FITMENT GUARANTEE</span>
+  </p>
+</div>
+
+<!-- 2. Sticky header -->
+<header class="sticky top-0 z-40 h-[72px] border-b border-line" style="background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)">
+  <div class="max-w-shell mx-auto h-full px-6 lg:px-12 flex items-center gap-4">
+    <button id="menuBtn" class="lg:hidden -ml-2 w-11 h-11 grid place-items-center rounded-btn hover:bg-concrete ease" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a href="#top" class="flex items-center gap-2 shrink-0" aria-label="APX BIKE home">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 28H22.5L16 15.2 9.5 28H3Z" fill="#111318"/><path d="M16 21.5 19.2 28h-6.4Z" fill="#FF4D00"/></svg>
+      <span class="font-head font-bold text-[19px] tracking-tightest text-ink">APX&nbsp;BIKE</span>
+    </a>
+    <nav class="hidden lg:flex flex-1 justify-center gap-1" aria-label="Primary">
+      <a href="#shop" data-cat="all" class="navlink px-3 py-2 rounded-btn text-[14px] font-medium text-slate hover:text-ink hover:bg-concrete ease">Shop All</a>
+      <a href="#shop" data-cat="brake" class="navlink px-3 py-2 rounded-btn text-[14px] font-medium text-slate hover:text-ink hover:bg-concrete ease">Brake &amp; Drivetrain</a>
+      <a href="#shop" data-cat="cockpit" class="navlink px-3 py-2 rounded-btn text-[14px] font-medium text-slate hover:text-ink hover:bg-concrete ease">Cockpit</a>
+      <a href="#studio" class="px-3 py-2 rounded-btn text-[14px] font-medium text-slate hover:text-ink hover:bg-concrete ease">Custom 404 &amp; Top Caps</a>
+      <a href="#fitment" class="px-3 py-2 rounded-btn text-[14px] font-medium text-slate hover:text-ink hover:bg-concrete ease">Fitment &amp; Guides</a>
+    </nav>
+    <div class="ml-auto lg:ml-0 flex items-center gap-1">
+      <button id="searchBtn" class="h-11 px-3 grid grid-flow-col place-items-center gap-2 rounded-btn text-slate hover:text-ink hover:bg-concrete ease" aria-label="Search parts">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <kbd class="hidden xl:inline font-mono text-[11px] border border-line rounded px-1.5 py-0.5 text-slate">⌘K</kbd>
+      </button>
+      <a href="#footer" class="w-11 h-11 grid place-items-center rounded-btn text-slate hover:text-ink hover:bg-concrete ease" aria-label="Account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <button id="cartBtn" class="relative h-11 pl-3 pr-3 flex items-center gap-2 rounded-btn bg-ink text-white hover:bg-black ease" aria-label="Open cart">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="text-[14px] font-medium hidden sm:inline">Cart</span>
+        <span id="cartCount" class="num min-w-[20px] h-5 px-1.5 rounded-full bg-apx text-white text-[12px] font-semibold grid place-items-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 3. Split hero -->
+  <section class="max-w-shell mx-auto px-6 lg:px-12 pt-6 lg:pt-8">
+    <div class="bg-carbon rounded-hero overflow-hidden grid lg:grid-cols-[55fr_45fr]">
+      <div class="p-7 sm:p-10 lg:p-14 flex flex-col">
+        <p class="inline-flex self-start items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium tracking-[0.08em] text-white/75">
+          <span class="w-1.5 h-1.5 rounded-full bg-apx"></span>ATLANTA, GA &nbsp;•&nbsp; DIRECT-TO-RIDER COMPONENTS
+        </p>
+        <h1 class="font-head font-bold tracking-tightest text-white text-[38px] leading-[1.05] sm:text-[48px] lg:text-[56px] mt-6 max-w-[14ch]">Pro-Level MTB Parts. Zero Shop Markup.</h1>
+        <p class="mt-5 text-white/65 text-[16px] lg:text-[17px] max-w-[52ch]">Dialed replacement brake pads, tubeless essentials, cockpit upgrades, and custom laser-cut gear—tested on real trails and shipped fast.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#shop" data-cat="all" class="navlink h-12 px-6 inline-flex items-center rounded-btn bg-apx text-white font-semibold text-[15px] hover:bg-[#E64500] ease">Shop Components</a>
+          <a href="#studio" class="h-12 px-6 inline-flex items-center rounded-btn border border-white/15 bg-white/[0.06] text-white font-medium text-[15px] hover:bg-white/[0.12] hover:border-white/30 ease">Customize Top Cap / Plate</a>
+        </div>
+        <dl class="mt-auto pt-10 grid grid-cols-3 border-t border-white/10 lg:mt-12">
+          <div class="pt-5 pr-3"><dt class="sr-only">Rating</dt><dd class="font-head font-semibold text-white text-[18px] sm:text-[20px] num">4.9★</dd><dd class="text-white/55 text-[12px] sm:text-[13px]">Rider Rated</dd></div>
+          <div class="pt-5 px-3 border-l border-white/10"><dt class="sr-only">Dispatch</dt><dd class="font-head font-semibold text-white text-[18px] sm:text-[20px] num">24–48hr</dd><dd class="text-white/55 text-[12px] sm:text-[13px]">ATL Dispatch</dd></div>
+          <div class="pt-5 pl-3 border-l border-white/10"><dt class="sr-only">Fitment</dt><dd class="font-head font-semibold text-white text-[18px] sm:text-[20px]">Exact</dd><dd class="text-white/55 text-[12px] sm:text-[13px]">Fitment Verified</dd></div>
+        </dl>
+      </div>
+      <!-- Studio showcase -->
+      <div class="relative min-h-[340px] sm:min-h-[420px] lg:min-h-0 m-3 lg:m-4 lg:ml-0 rounded-card overflow-hidden" style="background:radial-gradient(120% 90% at 50% 20%,#2A2E36 0%,#171A1F 55%,#0F1115 100%)">
+        <div id="heroArt" class="absolute inset-0"></div>
+        <span class="absolute right-[7%] top-[9%] rounded-full bg-white/10 border border-white/15 backdrop-blur px-3 py-1 font-mono text-[11px] text-white/90">31.8 / 35mm CNC</span>
+        <span class="absolute left-[7%] bottom-[9%] rounded-full bg-white/10 border border-white/15 backdrop-blur px-3 py-1 font-mono text-[11px] text-white/90">Sintered Compound</span>
+        <span class="absolute right-[7%] bottom-[9%] rounded-full bg-white/10 border border-white/15 backdrop-blur px-3 py-1 font-mono text-[11px] text-white/90">Dual-Layer Acrylic</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 + 5. Category bar & grid -->
+  <section id="shop" class="max-w-shell mx-auto px-6 lg:px-12 py-20 lg:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="text-[12px] font-medium tracking-[0.08em] text-slate">SHOP BY CATEGORY &amp; BIKE FITMENT</p>
+        <h2 class="font-head font-semibold tracking-tightest text-[30px] lg:text-[38px] leading-tight mt-2">Parts that fit, first time.</h2>
+      </div>
+      <label class="flex items-center gap-3 text-[14px] text-slate">
+        <span class="whitespace-nowrap">Will it fit my bike?</span>
+        <select id="fitSel" class="h-11 rounded-btn border border-line bg-white px-3 pr-8 text-[16px] md:text-[14px] text-ink focus:border-ink"></select>
+      </label>
+    </div>
+    <div id="pills" class="scroll-x mt-8 -mx-6 px-6 flex gap-2" role="tablist" aria-label="Product categories"></div>
+    <div class="mt-6 flex items-center justify-between text-[13px] text-slate">
+      <p id="resultLine" class="num" aria-live="polite"></p>
+      <button id="clearFit" class="hidden text-steel font-medium hover:underline">Clear fitment filter</button>
+    </div>
+    <div id="grid" class="grid-fade mt-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+    <p class="mt-6 text-[12px] text-slate">Prices, ratings and fitment shown are prototype sample data — the live theme pulls them from Shopify.</p>
+  </section>
+
+  <!-- 6. Custom studio -->
+  <section id="studio" class="max-w-shell mx-auto px-6 lg:px-12">
+    <div class="bg-concrete rounded-hero border border-line grid lg:grid-cols-2 overflow-hidden">
+      <div class="p-7 sm:p-10 lg:p-14 flex flex-col">
+        <p class="text-[12px] font-medium tracking-[0.08em] text-slate">CUSTOM LASER-CUT STUDIO • MADE IN ATL</p>
+        <h2 class="font-head font-semibold tracking-tightest text-[30px] lg:text-[40px] leading-[1.08] mt-3">Your number. Your colors. Cut in Atlanta.</h2>
+        <p class="mt-4 text-slate max-w-[48ch]">Dual-layer acrylic “404” number plates and laser-engraved headset top caps, cut to order in our Atlanta shop and shipped in 3–5 business days.</p>
+
+        <div class="mt-8 inline-flex self-start p-1 rounded-btn bg-white border border-line" role="tablist" aria-label="Custom product">
+          <button class="stTab h-10 px-4 rounded-[5px] text-[14px] font-medium ease" data-kind="plate" role="tab">404 Number Plate</button>
+          <button class="stTab h-10 px-4 rounded-[5px] text-[14px] font-medium ease" data-kind="cap" role="tab">Headset Top Cap</button>
+        </div>
+
+        <fieldset class="mt-7">
+          <legend class="text-[13px] font-medium text-ink">Base color</legend>
+          <div id="swatches" class="mt-3 flex flex-wrap gap-2"></div>
+        </fieldset>
+
+        <label for="stText" class="mt-6 text-[13px] font-medium text-ink">Custom text <span id="stHint" class="text-slate font-normal"></span></label>
+        <input id="stText" type="text" autocomplete="off" spellcheck="false" class="mt-2 h-12 w-full max-w-[280px] rounded-btn border border-line bg-white px-4 font-mono text-[16px] uppercase tracking-wider focus:border-ink outline-none" value="404">
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <button id="stAdd" class="h-12 px-6 rounded-btn bg-apx text-white font-semibold hover:bg-[#E64500] ease">Add to cart — <span id="stPrice" class="num"></span></button>
+          <span class="inline-flex items-center gap-1.5 text-[13px] text-slate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><path d="M5 12.5 10 17 19 7"/></svg>Proof emailed before cutting</span>
+        </div>
+      </div>
+      <div class="relative min-h-[360px] lg:min-h-[520px] bg-white border-t lg:border-t-0 lg:border-l border-line grid place-items-center p-6">
+        <div id="stPreview" class="w-full max-w-[460px] aspect-square"></div>
+        <span id="stTag" class="absolute top-5 left-5 rounded-full bg-concrete border border-line px-3 py-1 font-mono text-[11px] text-slate"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Bundles -->
+  <section id="bundles" class="max-w-shell mx-auto px-6 lg:px-12 py-20 lg:py-28">
+    <p class="text-[12px] font-medium tracking-[0.08em] text-slate">TRAIL-READY BUNDLES</p>
+    <div class="flex flex-wrap items-end justify-between gap-4 mt-2">
+      <h2 class="font-head font-semibold tracking-tightest text-[30px] lg:text-[38px] leading-tight">Kits we actually pack.</h2>
+      <p class="text-slate max-w-[46ch]">Everything in each kit is checked to work together. Buy the kit, save 15% against single parts.</p>
+    </div>
+    <div id="bundleGrid" class="mt-10 grid md:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- 8. Fitment matrix, guides, FAQ -->
+  <section id="fitment" class="bg-white border-y border-line">
+    <div class="max-w-shell mx-auto px-6 lg:px-12 py-20 lg:py-28">
+      <p class="text-[12px] font-medium tracking-[0.08em] text-slate">WILL IT FIT MY BIKE?</p>
+      <div class="flex flex-wrap items-end justify-between gap-4 mt-2">
+        <h2 class="font-head font-semibold tracking-tightest text-[30px] lg:text-[38px] leading-tight">The fitment reference.</h2>
+        <p class="text-slate max-w-[50ch]">Match your exact caliper, clamp, valve or fork before you order. Every part is covered by our 100% fitment guarantee.</p>
+      </div>
+      <div id="fitTabs" class="scroll-x mt-8 flex gap-6 border-b border-line" role="tablist" aria-label="Fitment tables"></div>
+      <div id="fitPanel" class="mt-6" role="tabpanel"></div>
+      <p class="mt-3 text-[12px] text-slate">Reference rows are draft fitment data for the prototype — confirm against manufacturer specs before launch.</p>
+
+      <div class="mt-20 grid lg:grid-cols-[1fr_1fr] gap-12 lg:gap-16">
+        <div>
+          <h3 class="font-head font-semibold tracking-tightest text-[24px]">Rider buying guides</h3>
+          <div id="guides" class="mt-6 grid gap-3"></div>
+        </div>
+        <div>
+          <h3 class="font-head font-semibold tracking-tightest text-[24px]">Questions, answered</h3>
+          <div id="faq" class="mt-6 divide-y divide-line border-y border-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 9. Footer -->
+<footer id="footer" class="bg-canvas">
+  <div class="max-w-shell mx-auto px-6 lg:px-12 pt-20 pb-10">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10">
+      <div>
+        <a href="#top" class="flex items-center gap-2"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 28H22.5L16 15.2 9.5 28H3Z" fill="#111318"/><path d="M16 21.5 19.2 28h-6.4Z" fill="#FF4D00"/></svg><span class="font-head font-bold text-[18px] tracking-tightest">APX BIKE</span></a>
+        <p class="mt-4 text-slate text-[14px] max-w-[34ch]">Rider-run in Atlanta, GA. Pro-level MTB and e-moto components shipped direct—no bike shop markup.</p>
+        <form id="newsForm" class="mt-6 flex gap-2 max-w-[340px]">
+          <label for="newsEmail" class="sr-only">Email</label>
+          <input id="newsEmail" type="email" required placeholder="Email for drops & restocks" class="h-11 flex-1 rounded-btn border border-line bg-white px-3 text-[16px] md:text-[14px] focus:border-ink outline-none">
+          <button class="h-11 px-4 rounded-btn bg-ink text-white text-[14px] font-medium hover:bg-black ease">Join</button>
+        </form>
+      </div>
+      <nav aria-label="Shop categories"><h4 class="text-[13px] font-semibold">Shop</h4><ul id="fCats" class="mt-4 grid gap-2.5 text-[14px] text-slate"></ul></nav>
+      <nav aria-label="Guides"><h4 class="text-[13px] font-semibold">Fitment &amp; Guides</h4><ul class="mt-4 grid gap-2.5 text-[14px] text-slate">
+        <li><a class="hover:text-ink" href="#fitment">Brake pad compatibility</a></li><li><a class="hover:text-ink" href="#fitment">Bar clamp sizing</a></li><li><a class="hover:text-ink" href="#fitment">Presta vs Schrader valves</a></li><li><a class="hover:text-ink" href="#fitment">Fork decal sizing</a></li></ul></nav>
+      <nav aria-label="Policies"><h4 class="text-[13px] font-semibold">Shipping &amp; Returns</h4><ul class="mt-4 grid gap-2.5 text-[14px] text-slate">
+        <li>Free US shipping on $50+</li><li>24–48hr dispatch from ATL</li><li>30-day returns on unused parts</li><li>100% fitment guarantee</li></ul></nav>
+    </div>
+    <div class="mt-16 pt-6 border-t border-line flex flex-wrap justify-between gap-3 text-[12px] text-slate">
+      <p>© <span id="yr"></span> APX BIKE · Atlanta, Georgia</p>
+      <p>apxbike.com</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile nav drawer -->
+<div id="navScrim" class="scrim fixed inset-0 z-50 bg-black/40 opacity-0 pointer-events-none"></div>
+<aside id="mobileNav" class="drawer fixed inset-y-0 left-0 z-50 w-[86%] max-w-[340px] bg-white -translate-x-full flex flex-col" aria-label="Menu" aria-hidden="true">
+  <div class="h-[72px] px-5 flex items-center justify-between border-b border-line">
+    <span class="font-head font-bold text-[18px] tracking-tightest">APX BIKE</span>
+    <button class="navClose w-11 h-11 grid place-items-center rounded-btn hover:bg-concrete" aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="p-3 grid text-[16px]" aria-label="Mobile">
+    <a href="#shop" data-cat="all" class="navlink mClose px-3 py-3.5 rounded-btn hover:bg-concrete">Shop All</a>
+    <a href="#shop" data-cat="brake" class="navlink mClose px-3 py-3.5 rounded-btn hover:bg-concrete">Brake &amp; Drivetrain</a>
+    <a href="#shop" data-cat="cockpit" class="navlink mClose px-3 py-3.5 rounded-btn hover:bg-concrete">Cockpit</a>
+    <a href="#studio" class="mClose px-3 py-3.5 rounded-btn hover:bg-concrete">Custom 404 &amp; Top Caps</a>
+    <a href="#fitment" class="mClose px-3 py-3.5 rounded-btn hover:bg-concrete">Fitment &amp; Guides</a>
+  </nav>
+  <p class="mt-auto p-5 text-[13px] text-slate border-t border-line">Rider-run in Atlanta, GA · Free US shipping $50+</p>
+</aside>
+
+<!-- Cart drawer -->
+<div id="cartScrim" class="scrim fixed inset-0 z-50 bg-black/40 opacity-0 pointer-events-none"></div>
+<aside id="cart" class="drawer fixed inset-y-0 right-0 z-50 w-full sm:w-[420px] bg-white translate-x-full flex flex-col border-l border-line" aria-label="Cart" aria-hidden="true">
+  <div class="h-[72px] px-6 flex items-center justify-between border-b border-line">
+    <h2 class="font-head font-semibold text-[18px] tracking-tightest">Your cart <span id="cartHeadCount" class="text-slate font-normal num"></span></h2>
+    <button id="cartClose" class="w-11 h-11 -mr-2 grid place-items-center rounded-btn hover:bg-concrete" aria-label="Close cart"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="px-6 py-4 border-b border-line bg-canvas">
+    <p id="shipMsg" class="text-[13px] text-ink" aria-live="polite"></p>
+    <div class="mt-2 h-1.5 rounded-full bg-line overflow-hidden"><div id="shipBar" class="h-full bg-apx rounded-full ease" style="width:0%"></div></div>
+  </div>
+  <ul id="cartList" class="flex-1 overflow-y-auto px-6 divide-y divide-line"></ul>
+  <div class="p-6 border-t border-line">
+    <div class="flex justify-between text-[15px]"><span class="text-slate">Subtotal</span><span id="subtotal" class="font-mono font-semibold num">$0.00</span></div>
+    <p class="mt-1 text-[12px] text-slate">Taxes calculated at checkout. Ships from Atlanta in 24–48hr.</p>
+    <button id="checkout" class="mt-4 w-full h-12 rounded-btn bg-apx text-white font-semibold hover:bg-[#E64500] ease disabled:opacity-40 disabled:cursor-not-allowed">Checkout</button>
+  </div>
+</aside>
+
+<!-- Search overlay -->
+<div id="search" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true" aria-label="Search parts">
+  <div id="searchScrim" class="absolute inset-0 bg-carbon/50"></div>
+  <div class="relative mx-auto mt-[10vh] w-[min(640px,calc(100%-32px))] bg-white rounded-hero border border-line shadow-[0_24px_60px_-20px_rgba(15,17,21,.35)] overflow-hidden">
+    <div class="flex items-center gap-3 px-5 h-14 border-b border-line">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#525866" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="q" class="sr-only">Search parts</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Search parts, calipers, clamp sizes…" class="flex-1 h-full text-[16px] outline-none bg-transparent">
+      <kbd class="font-mono text-[11px] border border-line rounded px-1.5 py-0.5 text-slate">ESC</kbd>
+    </div>
+    <div class="px-5 py-3 flex flex-wrap gap-2 border-b border-line items-center">
+      <span class="text-[12px] text-slate mr-1">Filter by brand</span>
+      <div id="brandChips" class="flex flex-wrap gap-2"></div>
+    </div>
+    <ul id="results" class="max-h-[50vh] overflow-y-auto py-2"></ul>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-ink text-white text-[14px] rounded-btn px-4 py-3 opacity-0 pointer-events-none ease" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ============================================================
+   DATA  (prototype sample data — replace with Shopify products)
+   ============================================================ */
+const CATS = [
+  ['all', 'All Gear'], ['brake', 'Brake Pads'], ['tubeless', 'Tubeless & Tires'], ['cockpit', 'Cockpit & Grips'],
+  ['protection', 'Frame Protection'], ['custom', 'Custom Laser Parts'], ['emoto', 'E-Moto']
+];
+const FIT = [
+  ['any', 'Any bike'], ['Shimano', 'Shimano brakes'], ['SRAM', 'SRAM brakes'], ['TRP', 'TRP brakes'],
+  ['31.8', '31.8mm bar clamp'], ['35', '35mm bar clamp'], ['Presta', 'Presta valves'], ['Schrader', 'Schrader valves'],
+  ['Fox', 'Fox forks'], ['RockShox', 'RockShox forks']
+];
+const BRANDS = ['Shimano', 'SRAM', 'TRP', 'Fox', 'RockShox'];
+
+const P = [
+  { id: 'pad-shi4', name: 'Sintered Disc Pads — Shimano 4-Piston', cat: 'brake', price: 18.99, rating: 4.9, n: 214, fits: 'FITS: SHIMANO XT / SLX / DEORE 4P', tags: ['Shimano'], badge: 'BESTSELLER', art: 'pads', c: '#B8BEC6', v: true },
+  { id: 'pad-sram', name: 'Organic Disc Pads — SRAM Code / DB8', cat: 'brake', price: 16.99, rating: 4.8, n: 131, fits: 'FITS: SRAM CODE / DB8', tags: ['SRAM'], art: 'pads', c: '#9AA3AE', v: true },
+  { id: 'pad-trp', name: 'Sintered Disc Pads — TRP Quadiem / DH-R EVO', cat: 'brake', price: 19.99, rating: 4.8, n: 76, fits: 'FITS: TRP QUADIEM / DH-R EVO', tags: ['TRP'], art: 'pads', c: '#C9CED4', v: true },
+  { id: 'pad-shi2', name: 'Sintered Disc Pads — Shimano 2-Piston', cat: 'brake', price: 15.99, rating: 4.7, n: 98, fits: 'FITS: SHIMANO 2P (M6100–M9100)', tags: ['Shimano'], art: 'pads', c: '#AEB4BC' },
+  { id: 'sealant', name: 'Trail Tubeless Sealant — 500ml', cat: 'tubeless', price: 14.99, rating: 4.8, n: 162, fits: 'FITS: ALL TUBELESS-READY TIRES', tags: ['Presta', 'Schrader'], badge: 'BESTSELLER', art: 'sealant', c: '#FF4D00' },
+  { id: 'seal120', name: 'Sealant Top-Up — 120ml', cat: 'tubeless', price: 7.99, rating: 4.7, n: 84, fits: 'FITS: ALL TUBELESS-READY TIRES', tags: ['Presta', 'Schrader'], art: 'sealant', c: '#0284C7', label: '120 ML' },
+  { id: 'plug', name: 'Trailside Tire Plug Kit', cat: 'tubeless', price: 13.99, rating: 4.8, n: 119, fits: 'FITS: ALL TUBELESS TIRES · 3.5MM PLUGS', tags: [], art: 'plug', c: '#FF4D00' },
+  { id: 'valves', name: 'Alloy Tubeless Valves — Presta 44mm (Pair)', cat: 'tubeless', price: 12.99, rating: 4.9, n: 188, fits: 'PRESTA · 44MM · 6.5MM RIM HOLE', tags: ['Presta'], art: 'valves', c: '#FF4D00', v: true },
+  { id: 'grips', name: 'Lock-On Trail Grips — 32mm', cat: 'cockpit', price: 24.99, rating: 4.8, n: 143, fits: 'FITS: 22.2MM BARS · ALL CLAMPS', tags: ['31.8', '35'], art: 'grips', c: '#111318' },
+  { id: 'stem35', name: 'CNC Anodized Stem — 35mm Clamp, 40mm', cat: 'cockpit', price: 59.99, rating: 4.9, n: 87, fits: '35MM CLAMP · 1-1/8" STEERER', tags: ['35'], badge: 'NEW', art: 'stem', c: '#1B1E24', v: true },
+  { id: 'stem318', name: 'CNC Anodized Stem — 31.8mm Clamp, 50mm', cat: 'cockpit', price: 54.99, rating: 4.8, n: 64, fits: '31.8MM CLAMP · 1-1/8" STEERER', tags: ['31.8'], art: 'stem', c: '#5B636E', v: true },
+  { id: 'bar', name: 'Alloy Riser Bar — 780mm, 25mm Rise', cat: 'cockpit', price: 49.99, rating: 4.7, n: 59, fits: '31.8MM & 35MM OPTIONS', tags: ['31.8', '35'], art: 'bar', c: '#111318' },
+  { id: 'pedals', name: 'CNC Flat Pedals — Sealed Bearing', cat: 'cockpit', price: 69.99, rating: 4.8, n: 112, fits: '9/16" SPINDLE · 10 PINS / SIDE', tags: [], art: 'pedal', c: '#2A2E36' },
+  { id: 'frameprot', name: 'Matte Frame Protection Kit', cat: 'protection', price: 29.99, rating: 4.7, n: 93, fits: 'UNIVERSAL · 18 PRE-CUT PIECES', tags: [], art: 'film', c: '#FF4D00' },
+  { id: 'decals', name: 'Fork Decal Kit — Fox 34 / 36 / 38', cat: 'protection', price: 34.99, rating: 4.8, n: 51, fits: 'FITS: FOX 34 / 36 / 38 LOWERS', tags: ['Fox'], art: 'decal', c: '#FF4D00', v: true },
+  { id: 'decals-rs', name: 'Fork Decal Kit — RockShox Pike / Lyrik / ZEB', cat: 'protection', price: 34.99, rating: 4.8, n: 38, fits: 'FITS: ROCKSHOX PIKE / LYRIK / ZEB', tags: ['RockShox'], art: 'decal', c: '#0284C7', v: true },
+  { id: 'plate', name: 'Custom Dual-Layer “404” Number Plate', cat: 'custom', price: 29.99, rating: 5.0, n: 66, fits: 'ZIP-TIE MOUNT · ALL BARS', tags: ['31.8', '35'], badge: 'CUSTOM MADE', art: 'plate', c: '#111318', studio: 'plate' },
+  { id: 'topcap', name: 'Custom Laser-Engraved Headset Top Cap', cat: 'custom', price: 16.99, rating: 4.9, n: 74, fits: '1-1/8" STEERER · M6 BOLT', tags: [], badge: 'CUSTOM MADE', art: 'cap', c: '#FF4D00', studio: 'cap' },
+  { id: 'em-guard', name: 'Carbon Swingarm Guard — E-Moto', cat: 'emoto', price: 79.99, rating: 4.7, n: 28, fits: 'FITS: SUR-RON LBX / TALARIA STING', tags: [], art: 'carbon', c: '#1A1D23' },
+  { id: 'em-pegs', name: 'Billet Wide Footpegs — E-Moto', cat: 'emoto', price: 89.99, rating: 4.8, n: 35, fits: 'FITS: SUR-RON LBX / TALARIA STING', tags: [], badge: 'NEW', art: 'pegs', c: '#FF4D00' }
+];
+
+const EXTRA = { // bundle-only items
+  'core-tool': { name: 'Valve Core Tool', price: 6.99 }
+};
+const BUNDLES = [
+  { id: 'b-park', name: 'Bike Park Weekend Survival Kit', blurb: 'Fresh stopping power and spares for two days of laps.', items: [['pad-shi4', 2], ['seal120', 1], ['valves', 1], ['frameprot', 1]], art: 'pads' },
+  { id: 'b-tubeless', name: 'Tubeless Refresh Bundle', blurb: 'Everything for a clean re-seat and trailside fix.', items: [['sealant', 1], ['valves', 1], ['core-tool', 1], ['plug', 1]], art: 'sealant' },
+  { id: 'b-cockpit', name: 'Cockpit Refresh Pack', blurb: 'Matched 35mm bar, stem and grips. One clamp, zero guesswork.', items: [['bar', 1], ['stem35', 1], ['grips', 1]], art: 'stem' }
+];
+
+const FITTABS = [
+  { id: 'brake', label: 'Brake Pad Compatibility', head: ['Caliper family', 'Models', 'Pad shape', 'Compounds'], rows: [
+    ['Shimano 4-piston', 'XT M8120 · SLX M7120 · Deore M6120 · Saint M820 · Zee M640', 'D03S / N03A shape', 'Sintered · Organic'],
+    ['Shimano 2-piston', 'XTR M9100 · XT M8100 · SLX M7100 · Deore M6100', 'G03S / J05A shape', 'Sintered · Organic'],
+    ['SRAM Code / DB8', 'Code R · RSC · Bronze · Silver · DB8', 'Code shape', 'Sintered · Organic'],
+    ['SRAM Guide / G2', 'Guide R · RS · RSC · Ultimate · G2', 'Guide shape', 'Sintered · Organic'],
+    ['TRP 4-piston', 'Quadiem · DH-R EVO · Trail EVO · Slate T4', 'TRP 4P shape', 'Sintered']
+  ]},
+  { id: 'bar', label: 'Bar Clamp Sizing', head: ['Clamp Ø', 'Typical bikes', 'Pairs with', 'How to check'], rows: [
+    ['31.8mm', 'Trail, XC, most kids & entry bikes', '31.8mm stems only', 'Measure bar center with calipers'],
+    ['35mm', 'Enduro, DH, most current trail builds', '35mm stems only', 'Often printed beside the clamp zone'],
+    ['22.2mm', 'Grip area on all MTB bars', 'All lock-on grips', 'Standard on every MTB bar end']
+  ]},
+  { id: 'valve', label: 'Presta vs. Schrader', head: ['Valve', 'Rim hole', 'Where you see it', 'Our pick'], rows: [
+    ['Presta', '6.5mm', 'Almost all MTB tubeless rims', '44mm for rims under 30mm deep'],
+    ['Presta (long)', '6.5mm', 'Deep carbon & DH rims', '60mm for rims 30–45mm deep'],
+    ['Schrader', '8.5mm', 'E-moto, some kids & fat bikes', 'Use rim-matched tubeless stem']
+  ]},
+  { id: 'decal', label: 'Fork Decals', head: ['Fork', 'Stanchion', 'Kit', 'Fit note'], rows: [
+    ['Fox 34', '34mm', 'Fox 34 / 36 / 38 kit', 'Short-leg panels included'],
+    ['Fox 36', '36mm', 'Fox 34 / 36 / 38 kit', 'Fits 2021+ lowers'],
+    ['Fox 38', '38mm', 'Fox 34 / 36 / 38 kit', 'Fits 2021+ lowers'],
+    ['RockShox Pike / Lyrik', '35mm', 'Pike / Lyrik / ZEB kit', 'Fits 2023+ lowers'],
+    ['RockShox ZEB', '38mm', 'Pike / Lyrik / ZEB kit', 'Wide-leg panels included']
+  ]}
+];
+const GUIDES = [
+  ['Sintered vs. organic pads: which compound for your riding?', '4 min read', 'brake'],
+  ['31.8mm or 35mm? Measure your bar clamp in 60 seconds', '2 min read', 'bar'],
+  ['Tubeless setup: valve length, sealant volume, and burping', '5 min read', 'valve'],
+  ['Picking the right fork decal kit for your lowers', '3 min read', 'decal']
+];
+const FAQ = [
+  ['How fast do orders ship?', 'Orders ship from Atlanta within 24–48 hours on business days. US shipping is free on orders of $50 or more; under $50, shipping is calculated at checkout.'],
+  ['What is the 100% fitment guarantee?', 'If a part listed for your caliper, clamp, valve or fork doesn’t fit, we exchange it for the correct part or refund it—return shipping on us.'],
+  ['Can I return a part?', 'Unused parts in original packaging can be returned within 30 days. Custom laser-cut plates and top caps are made to order, so they can only be returned if they arrive damaged or incorrect.'],
+  ['How long do custom plates and top caps take?', 'Custom work is cut and engraved in our Atlanta shop and ships in 3–5 business days. We email a proof before cutting.']
+];
+const STUDIO = {
+  colors: [['Black', '#16181D'], ['Coral Blue', '#0284C7'], ['Orange', '#FF4D00'], ['Purple', '#6D28D9']],
+  plate: { id: 'plate', price: 29.99, max: 4, hint: '(up to 4 characters)', tag: '200 × 150mm · 3mm acrylic' },
+  cap: { id: 'topcap', price: 16.99, max: 3, hint: '(up to 3 characters)', tag: '1-1/8" · 6061 aluminum' }
+};
+const FREE_SHIP = 50;
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const money = n => '$' + n.toFixed(2);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const byId = id => P.find(p => p.id === id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
+};
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.style.opacity = '1';
+  clearTimeout(toastT); toastT = setTimeout(() => { t.style.opacity = '0'; }, 2400);
+}
+const stars = r => `<span class="text-ink" aria-label="${r} out of 5">★</span><span class="num">${r.toFixed(1)}</span>`;
+
+/* ============================================================
+   STUDIO ART  (SVG "product photography")
+   ============================================================ */
+const floor = (cx = 200, cy = 332, rx = 130) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="16" fill="url(#g-floor)"/>`;
+const sheen = (x, y, w, h, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#g-sheen)"/>`;
+const ART = {
+  pads(c) {
+    const pad = (tx, ty, rot) => `<g transform="translate(${tx} ${ty}) rotate(${rot})">
+      <path d="M-34,-112 Q-34,-128 -18,-128 Q-2,-128 -2,-112 L-2,-86 L-34,-86Z" fill="url(#g-steel)"/>
+      <circle cx="-18" cy="-110" r="7" fill="#F4F5F7"/>
+      <path d="M-72,-62 Q-72,-88 -46,-88 L44,-88 Q74,-88 74,-56 L74,52 Q74,84 44,84 L-34,84 Q-72,84 -72,44Z" fill="${c}"/>
+      <path d="M-72,-62 Q-72,-88 -46,-88 L44,-88 Q74,-88 74,-56 L74,52 Q74,84 44,84 L-34,84 Q-72,84 -72,44Z" fill="url(#g-steel)" opacity=".55"/>
+      <path d="M-58,-52 Q-58,-72 -38,-72 L38,-72 Q58,-72 58,-50 L58,44 Q58,68 36,68 L-28,68 Q-58,68 -58,38Z" fill="#3F332D"/>
+      <path d="M-58,-52 Q-58,-72 -38,-72 L38,-72 Q58,-72 58,-50 L58,44 Q58,68 36,68 L-28,68 Q-58,68 -58,38Z" fill="url(#p-sinter)"/>
+      <line x1="0" y1="-72" x2="0" y2="68" stroke="#1F1916" stroke-width="5"/>
+      <path d="M-58,-52 Q-58,-72 -38,-72 L38,-72 Q58,-72 58,-50 L58,-20 L-58,-20Z" fill="url(#g-sheen)" opacity=".5"/>
+    </g>`;
+    return floor(200, 334, 150) + pad(135, 205, -9) + pad(268, 212, 7) +
+      `<polyline points="186,150 196,140 206,152 216,140 226,152" fill="none" stroke="url(#g-steel)" stroke-width="5" stroke-linejoin="round"/>`;
+  },
+  sealant(c, vol = '500 ML') {
+    return floor(200, 336, 95) + `
+      <rect x="183" y="58" width="34" height="34" rx="5" fill="${c}"/><rect x="194" y="40" width="12" height="22" rx="4" fill="${c}"/>
+      ${sheen(183, 58, 34, 34, 5)}
+      <path d="M152,122 Q152,96 178,92 L222,92 Q248,96 248,122 L248,316 Q248,330 234,330 L166,330 Q152,330 152,316Z" fill="#FFFFFF" stroke="#D6DAE0" stroke-width="2"/>
+      <rect x="152" y="176" width="96" height="104" fill="#111318"/>
+      <text x="200" y="222" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="22" fill="#fff" letter-spacing="1">APX</text>
+      <text x="200" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" fill="${c}" letter-spacing="2">SEALANT</text>
+      <text x="200" y="266" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#9AA1AB">${vol}</text>
+      <rect x="160" y="100" width="18" height="222" rx="9" fill="url(#g-sheenx)" opacity=".9"/>
+      <rect x="152" y="96" width="96" height="234" rx="14" fill="url(#g-shade)" opacity=".35"/>`;
+  },
+  valves(c) {
+    const v = (x, rot) => `<g transform="translate(${x} 200) rotate(${rot})">
+      <rect x="-5" y="-150" width="10" height="40" rx="3" fill="url(#g-steel)"/>
+      <rect x="-9" y="-140" width="18" height="24" rx="4" fill="${c}"/>${sheen(-9, -140, 18, 24, 4)}
+      <rect x="-8" y="-112" width="16" height="170" rx="3" fill="url(#g-steel)"/>
+      <rect x="-17" y="-40" width="34" height="22" rx="3" fill="${c}"/><rect x="-17" y="-40" width="34" height="22" rx="3" fill="url(#p-knurl)"/>${sheen(-17, -40, 34, 22, 3)}
+      <path d="M-24,58 L24,58 L14,96 L-14,96Z" fill="#1B1E24"/>
+      <rect x="-24" y="56" width="48" height="8" rx="3" fill="#2A2E36"/>
+    </g>`;
+    return floor(200, 330, 110) + v(170, -8) + v(238, 9);
+  },
+  grips(c) {
+    const g = (y, x) => `<g transform="translate(${x} ${y}) rotate(-18)">
+      <rect x="-118" y="-26" width="236" height="52" rx="22" fill="url(#g-dark)"/>
+      <rect x="-96" y="-26" width="190" height="52" fill="url(#p-rib)"/>
+      <rect x="-118" y="-26" width="236" height="22" rx="16" fill="url(#g-sheen)" opacity=".5"/>
+      <rect x="-132" y="-30" width="24" height="60" rx="6" fill="${c === '#111318' ? '#FF4D00' : c}"/>
+      <rect x="108" y="-30" width="24" height="60" rx="6" fill="${c === '#111318' ? '#FF4D00' : c}"/>
+      ${sheen(-132, -30, 24, 60, 6)}${sheen(108, -30, 24, 60, 6)}
+      <circle cx="-120" cy="0" r="5" fill="#1B1E24"/><circle cx="120" cy="0" r="5" fill="#1B1E24"/>
+    </g>`;
+    return floor(200, 330, 150) + g(160, 205) + g(248, 195);
+  },
+  stem(c) {
+    return floor(200, 330, 140) + `
+      <g transform="translate(200 210)">
+        <rect x="-130" y="-78" width="70" height="150" rx="16" fill="${c}"/>
+        <rect x="-130" y="-78" width="70" height="150" rx="16" fill="url(#g-shade)"/>
+        ${sheen(-130, -78, 70, 60, 16)}
+        <rect x="-62" y="-34" width="110" height="60" rx="10" fill="${c}"/>
+        <rect x="-48" y="-22" width="80" height="12" rx="6" fill="#000" opacity=".28"/>
+        ${sheen(-62, -34, 110, 30, 10)}
+        <circle cx="78" cy="-6" r="62" fill="${c}"/>
+        <circle cx="78" cy="-6" r="62" fill="url(#g-shade)"/>
+        <circle cx="78" cy="-6" r="38" fill="#D9DDE2"/><circle cx="78" cy="-6" r="38" fill="url(#g-steel)" opacity=".8"/>
+        <circle cx="78" cy="-6" r="62" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+        ${[[-38, -46], [38, -46], [-38, 34], [38, 34]].map(([x, y]) => `<circle cx="${78 + x * 1.05}" cy="${-6 + y * .95}" r="7" fill="url(#g-steel)"/><circle cx="${78 + x * 1.05}" cy="${-6 + y * .95}" r="3" fill="#2A2E36"/>`).join('')}
+        <circle cx="-95" cy="-40" r="8" fill="url(#g-steel)"/><circle cx="-95" cy="-40" r="3.5" fill="#2A2E36"/>
+        <circle cx="-95" cy="34" r="8" fill="url(#g-steel)"/><circle cx="-95" cy="34" r="3.5" fill="#2A2E36"/>
+        <text x="-6" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#fff" fill-opacity=".75">APX</text>
+      </g>`;
+  },
+  bar(c) {
+    return floor(200, 316, 170) + `
+      <path d="M28,236 C110,236 118,172 200,172 C282,172 290,236 372,236" fill="none" stroke="#0B0D10" stroke-width="26" stroke-linecap="round"/>
+      <path d="M28,236 C110,236 118,172 200,172 C282,172 290,236 372,236" fill="none" stroke="${c}" stroke-width="22" stroke-linecap="round"/>
+      <path d="M28,230 C110,230 118,166 200,166 C282,166 290,230 372,230" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>
+      <rect x="168" y="158" width="64" height="28" rx="4" fill="url(#p-knurl)"/>
+      ${[176, 184, 192, 208, 216, 224].map(x => `<line x1="${x}" y1="160" x2="${x}" y2="166" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>`).join('')}
+      <text x="200" y="210" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#525866">780 · 25R · 35</text>`;
+  },
+  pedal(c) {
+    const pins = []; for (let i = 0; i < 5; i++) { pins.push([128 + i * 36, 118], [128 + i * 36, 282]); }
+    return floor(200, 336, 130) + `
+      <rect x="40" y="188" width="70" height="24" rx="8" fill="url(#g-steel)"/>
+      <rect x="104" y="96" width="196" height="208" rx="30" fill="${c}"/>
+      <rect x="104" y="96" width="196" height="208" rx="30" fill="url(#g-shade)"/>
+      <rect x="142" y="140" width="120" height="120" rx="20" fill="#F4F5F7"/>
+      <rect x="142" y="140" width="120" height="120" rx="20" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="3"/>
+      <rect x="104" y="186" width="196" height="28" fill="${c}"/>
+      ${sheen(104, 96, 196, 90, 30)}
+      ${pins.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="url(#g-steel)"/>`).join('')}
+      <circle cx="124" cy="200" r="6" fill="url(#g-steel)"/><circle cx="280" cy="200" r="6" fill="url(#g-steel)"/>`;
+  },
+  film(c) {
+    return floor(200, 336, 140) + `
+      <g transform="translate(200 205) rotate(-6)">
+        <rect x="-130" y="-120" width="260" height="240" rx="10" fill="#FFFFFF" stroke="#D6DAE0" stroke-width="2"/>
+        <rect x="-130" y="-120" width="260" height="240" rx="10" fill="url(#g-sheenx)" opacity=".6"/>
+        <rect x="-110" y="-100" width="150" height="46" rx="23" fill="#E9ECEF" stroke="#C9CED4"/>
+        <rect x="54" y="-100" width="56" height="96" rx="14" fill="#E9ECEF" stroke="#C9CED4"/>
+        <rect x="-110" y="-40" width="74" height="74" rx="37" fill="#E9ECEF" stroke="#C9CED4"/>
+        <rect x="-22" y="-40" width="62" height="130" rx="12" fill="#E9ECEF" stroke="#C9CED4"/>
+        <rect x="54" y="10" width="56" height="80" rx="10" fill="#E9ECEF" stroke="#C9CED4"/>
+        <rect x="-110" y="48" width="74" height="42" rx="8" fill="#E9ECEF" stroke="#C9CED4"/>
+        <path d="M130,90 L130,120 L100,120Z" fill="#F4F5F7"/><path d="M100,120 L130,90 L104,94Z" fill="#DADDE2"/>
+        <rect x="-130" y="96" width="44" height="24" fill="${c}"/>
+        <text x="-108" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#fff">APX</text>
+      </g>`;
+  },
+  decal(c) {
+    const leg = x => `<g transform="translate(${x} 0)">
+      <path d="M-34,70 Q-34,52 -16,52 L16,52 Q34,52 34,70 L34,300 Q34,316 18,316 L-18,316 Q-34,316 -34,300Z" fill="url(#g-dark)"/>
+      <rect x="-34" y="52" width="68" height="70" rx="16" fill="url(#g-sheen)" opacity=".4"/>
+      <rect x="-26" y="128" width="52" height="150" rx="6" fill="${c}"/>
+      <rect x="-26" y="128" width="52" height="16" fill="#fff"/>
+      <text transform="translate(6 270) rotate(-90)" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="30" fill="#fff" letter-spacing="2">APX</text>
+      ${sheen(-26, 128, 52, 60, 6)}
+    </g>`;
+    return floor(200, 330, 120) + `<rect x="150" y="40" width="100" height="22" rx="10" fill="url(#g-dark)"/>` + leg(150) + leg(250);
+  },
+  plate(c, txt = '404') {
+    const t = esc(String(txt).toUpperCase().slice(0, 4) || '404');
+    const fs = t.length > 3 ? 92 : 112;
+    return floor(200, 338, 150) + `
+      <g transform="translate(200 205)">
+        <rect x="-52" y="-124" width="14" height="22" rx="7" fill="#C9CED4"/><rect x="38" y="-124" width="14" height="22" rx="7" fill="#C9CED4"/>
+        <path d="M-150,-90 Q-150,-112 -126,-112 Q0,-126 126,-112 Q150,-112 150,-90 L150,82 Q150,112 120,112 L-120,112 Q-150,112 -150,82Z" fill="#0B0D10" transform="translate(6 8)" opacity=".85"/>
+        <path d="M-150,-90 Q-150,-112 -126,-112 Q0,-126 126,-112 Q150,-112 150,-90 L150,82 Q150,112 120,112 L-120,112 Q-150,112 -150,82Z" fill="${c}"/>
+        <path d="M-150,-90 Q-150,-112 -126,-112 Q0,-126 126,-112 Q150,-112 150,-90 L150,-30 L-150,-30Z" fill="url(#g-sheen)" opacity=".55"/>
+        <path d="M-150,-90 Q-150,-112 -126,-112 Q0,-126 126,-112 Q150,-112 150,-90 L150,82 Q150,112 120,112 L-120,112 Q-150,112 -150,82Z" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+        <rect x="-44" y="-100" width="10" height="16" rx="5" fill="#0B0D10" opacity=".6"/><rect x="34" y="-100" width="10" height="16" rx="5" fill="#0B0D10" opacity=".6"/>
+        <text x="4" y="${fs * .36 + 4}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="${fs}" fill="#0B0D10" letter-spacing="-2">${t}</text>
+        <text x="0" y="${fs * .36}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="${fs}" fill="#FFFFFF" letter-spacing="-2">${t}</text>
+        <text x="0" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#fff" fill-opacity=".7" letter-spacing="3">APX BIKE · ATL</text>
+      </g>`;
+  },
+  cap(c, txt = 'APX') {
+    const t = esc(String(txt).toUpperCase().slice(0, 3) || 'APX');
+    return floor(200, 334, 120) + `
+      <g transform="translate(200 200)">
+        <ellipse cx="0" cy="22" rx="118" ry="112" fill="#0B0D10" opacity=".35"/>
+        <circle r="118" fill="${c}"/>
+        <circle r="118" fill="url(#g-shade)"/>
+        <circle r="104" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+        <circle r="118" fill="none" stroke="url(#g-steel)" stroke-width="6"/>
+        <path d="M-118,0 A118,118 0 0 1 118,0 L104,0 A104,104 0 0 0 -104,0Z" fill="url(#g-sheen)" opacity=".7"/>
+        <circle r="26" fill="url(#g-steel)"/><circle r="12" fill="#1B1E24"/>
+        <path d="M-6,-6 L6,6 M6,-6 L-6,6" stroke="#3A3F48" stroke-width="3"/>
+        <text x="0" y="-48" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="44" fill="#E9ECEF" fill-opacity=".92" letter-spacing="2">${t}</text>
+        <text x="0" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" fill="#E9ECEF" fill-opacity=".75" letter-spacing="3">ATL · 404</text>
+      </g>`;
+  },
+  plug(c) {
+    const strip = (rot, col) => `<g transform="rotate(${rot} 200 250)"><rect x="194" y="92" width="12" height="120" rx="5" fill="${col}"/><rect x="194" y="92" width="5" height="120" rx="2.5" fill="#fff" opacity=".18"/></g>`;
+    return floor(200, 336, 120) +
+      strip(-26, '#3A2A22') + strip(-9, '#4A3529') + strip(9, '#3A2A22') + strip(26, '#4A3529') + `
+      <g transform="rotate(14 200 250)">
+        <rect x="170" y="196" width="60" height="132" rx="12" fill="url(#g-dark)"/>
+        <rect x="170" y="196" width="60" height="132" rx="12" fill="url(#p-knurl)"/>
+        <rect x="170" y="196" width="22" height="132" rx="10" fill="url(#g-sheenx)" opacity=".7"/>
+        <rect x="166" y="180" width="68" height="26" rx="6" fill="${c}"/>${sheen(166, 180, 68, 26, 6)}
+        <text x="200" y="268" text-anchor="middle" transform="rotate(-90 200 268)" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#fff" fill-opacity=".85" letter-spacing="2">APX</text>
+      </g>
+      <g transform="translate(296 150) rotate(-30)">
+        <rect x="-6" y="0" width="12" height="70" rx="4" fill="url(#g-steel)"/>
+        <path d="M-7,70 L7,70 L4,118 Q0,126 -4,118Z" fill="url(#g-steel)"/>
+        <rect x="-16" y="-34" width="32" height="40" rx="8" fill="${c}"/>${sheen(-16, -34, 32, 40, 8)}
+      </g>`;
+  },
+  carbon() {
+    return floor(200, 334, 150) + `
+      <path d="M48,250 Q60,150 150,120 L330,92 Q356,90 354,116 L344,170 Q338,196 312,200 L190,216 Q132,226 118,276 Q112,300 86,298 L66,296 Q44,292 48,250Z" fill="url(#p-carbon)"/>
+      <path d="M48,250 Q60,150 150,120 L330,92 Q356,90 354,116 L350,136 L60,214Z" fill="url(#g-sheen)" opacity=".6"/>
+      <path d="M48,250 Q60,150 150,120 L330,92 Q356,90 354,116 L344,170 Q338,196 312,200 L190,216 Q132,226 118,276 Q112,300 86,298 L66,296 Q44,292 48,250Z" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+      <circle cx="320" cy="140" r="8" fill="url(#g-steel)"/><circle cx="96" cy="262" r="8" fill="url(#g-steel)"/>`;
+  },
+  pegs(c) {
+    const peg = (y, rot) => `<g transform="translate(200 ${y}) rotate(${rot})">
+      <rect x="-150" y="-12" width="60" height="24" rx="6" fill="url(#g-steel)"/>
+      <rect x="-96" y="-34" width="236" height="68" rx="10" fill="${c}"/>
+      <rect x="-96" y="-34" width="236" height="68" rx="10" fill="url(#g-shade)"/>
+      ${Array.from({ length: 9 }, (_, i) => `<path d="M${-84 + i * 26},-34 l8,-12 l8,12Z" fill="${c}"/>`).join('')}
+      ${[-60, -20, 20, 60, 100].map(x => `<rect x="${x}" y="-18" width="24" height="36" rx="6" fill="#0B0D10" opacity=".55"/>`).join('')}
+      ${sheen(-96, -34, 236, 30, 10)}
+    </g>`;
+    return floor(200, 334, 150) + peg(150, -6) + peg(254, 4);
+  }
+};
+const shot = (p, cls = '') => `<svg viewBox="0 0 400 400" class="w-full h-full ${cls}" role="img" aria-label="${esc(p.name)}"><rect width="400" height="400" fill="url(#g-studio)"/>${ART[p.art](p.c, p.label)}</svg>`;
+
+/* ============================================================
+   HERO ART
+   ============================================================ */
+$('#heroArt').innerHTML = `<svg viewBox="0 0 500 500" class="w-full h-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <ellipse cx="250" cy="250" rx="230" ry="200" fill="#fff" opacity=".04"/>
+  <g transform="translate(120 8) scale(.66)">${ART.stem('#1B1E24')}</g>
+  <g transform="translate(-4 236) scale(.6)">${ART.pads('#B8BEC6')}</g>
+  <g transform="translate(232 236) scale(.62)">${ART.plate('#FF4D00', '404')}</g>
+</svg>`;
+
+/* ============================================================
+   CART
+   ============================================================ */
+let cart = store.get('apx-cart', []);
+function addToCart(item, qty = 1, open = true) {
+  const hit = cart.find(i => i.key === item.key);
+  if (hit) hit.qty += qty; else cart.push({ ...item, qty });
+  saveCart(); renderCart();
+  const b = $('#cartCount'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+  if (open) openCart(); else toast(`Added ${item.name}`);
+}
+function addProduct(id) {
+  const p = byId(id); if (!p) return;
+  addToCart({ key: p.id, id: p.id, name: p.name, price: p.price, art: p.art, c: p.c, meta: p.fits });
+}
+function saveCart() { store.set('apx-cart', cart); }
+function renderCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const sub = cart.reduce((s, i) => s + i.qty * i.price, 0);
+  $('#cartCount').textContent = count;
+  $('#cartHeadCount').textContent = count ? `(${count})` : '';
+  $('#subtotal').textContent = money(sub);
+  const left = FREE_SHIP - sub;
+  $('#shipMsg').innerHTML = sub === 0 ? `Add <b class="num">${money(FREE_SHIP)}</b> for free US shipping.` :
+    left > 0 ? `You’re <b class="num">${money(left)}</b> away from free US shipping.` :
+    `<span class="text-steel font-semibold">✓ Free US shipping unlocked.</span>`;
+  $('#shipBar').style.width = Math.min(100, sub / FREE_SHIP * 100) + '%';
+  $('#checkout').disabled = !count;
+  $('#cartList').innerHTML = count ? cart.map(i => `
+    <li class="py-4 flex gap-4">
+      <div class="w-20 h-20 shrink-0 rounded-card bg-frame border border-line overflow-hidden">${shot({ name: i.name, art: i.art, c: i.c })}</div>
+      <div class="flex-1 flex flex-col">
+        <div class="flex justify-between gap-3"><p class="text-[14px] font-medium leading-snug">${esc(i.name)}</p><p class="shrink-0 font-mono text-[14px] font-semibold num">${money(i.price * i.qty)}</p></div>
+        <p class="font-mono text-[11px] text-slate mt-1">${esc(i.meta || '')}</p>
+        <div class="mt-auto pt-2 flex items-center justify-between">
+          <div class="inline-flex items-center border border-line rounded-btn">
+            <button class="qty w-9 h-9 grid place-items-center text-slate hover:text-ink" data-k="${esc(i.key)}" data-d="-1" aria-label="Decrease quantity">−</button>
+            <span class="w-8 text-center text-[14px] font-mono num">${i.qty}</span>
+            <button class="qty w-9 h-9 grid place-items-center text-slate hover:text-ink" data-k="${esc(i.key)}" data-d="1" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="rm text-[13px] text-slate hover:text-ink underline-offset-2 hover:underline" data-k="${esc(i.key)}">Remove</button>
+        </div>
+      </div>
+    </li>`).join('') : `
+    <li class="py-16 text-center">
+      <p class="font-head font-semibold text-[18px]">Your cart is empty</p>
+      <p class="text-slate text-[14px] mt-1">Start with the parts riders reorder most.</p>
+      <button class="emptyShop mt-5 h-11 px-5 rounded-btn border border-line hover:border-ink ease text-[14px] font-medium">Shop bestsellers</button>
+    </li>`;
+}
+$('#cartList').addEventListener('click', e => {
+  const q = e.target.closest('.qty'), r = e.target.closest('.rm');
+  if (q) { const i = cart.find(x => x.key === q.dataset.k); if (i) { i.qty += +q.dataset.d; if (i.qty < 1) cart = cart.filter(x => x !== i); } }
+  else if (r) cart = cart.filter(x => x.key !== r.dataset.k);
+  else if (e.target.closest('.emptyShop')) { closeCart(); setCat('all'); location.hash = 'shop'; return; }
+  else return;
+  saveCart(); renderCart();
+});
+function openCart() { $('#cart').style.transform = 'translateX(0)'; $('#cart').setAttribute('aria-hidden', 'false'); showScrim('#cartScrim', true); setTimeout(() => $('#cartClose').focus(), 50); }
+function closeCart() { $('#cart').style.transform = ''; $('#cart').setAttribute('aria-hidden', 'true'); showScrim('#cartScrim', false); }
+function showScrim(s, on) { const el = $(s); el.style.opacity = on ? '1' : '0'; el.style.pointerEvents = on ? 'auto' : 'none'; document.body.style.overflow = on ? 'hidden' : ''; }
+$('#cartBtn').addEventListener('click', openCart);
+$('#cartClose').addEventListener('click', closeCart);
+$('#cartScrim').addEventListener('click', closeCart);
+$('#checkout').addEventListener('click', () => toast('Prototype: Checkout hands off to Shopify checkout in the live theme.'));
+
+/* ============================================================
+   CATEGORY + FITMENT FILTERING
+   ============================================================ */
+let cat = 'all', fit = store.get('apx-fit', 'any');
+$('#fitSel').innerHTML = FIT.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+$('#fitSel').value = FIT.some(f => f[0] === fit) ? fit : 'any';
+function renderPills() {
+  $('#pills').innerHTML = CATS.map(([v, l]) => `<button role="tab" aria-selected="${v === cat}" data-v="${v}"
+    class="pill shrink-0 h-10 px-4 rounded-full border text-[14px] font-medium ease ${v === cat ? 'bg-ink text-white border-ink' : 'bg-white text-slate border-line hover:border-ink hover:text-ink'}">${l}</button>`).join('');
+}
+function card(p) {
+  return `<article class="card ease bg-white border border-line rounded-card p-3 sm:p-4 flex flex-col">
+    <div class="shot relative aspect-square rounded-[6px] bg-frame overflow-hidden">
+      ${shot(p)}
+      ${p.badge ? `<span class="absolute top-2.5 left-2.5 rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide ${p.badge === 'CUSTOM MADE' ? 'bg-ink text-white' : p.badge === 'NEW' ? 'bg-white text-ink border border-line' : 'bg-apx text-white'}">${p.badge}</span>` : ''}
+      ${p.v ? `<span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-white/90 border border-line px-2 py-0.5 text-[10px] font-medium text-steel"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5 10 17 19 7"/></svg>Verified fitment</span>` : ''}
+    </div>
+    <p class="mt-3 font-mono text-[10.5px] sm:text-[11px] tracking-wide text-slate leading-snug">${esc(p.fits)}</p>
+    <h3 class="mt-1.5 text-[14px] sm:text-[15px] font-medium text-ink leading-snug line-clamp-2 min-h-[2.6em]">${esc(p.name)}</h3>
+    <div class="mt-auto pt-3 flex items-end justify-between gap-2">
+      <div>
+        <p class="font-mono font-semibold text-[15px] num">${money(p.price)}</p>
+        <p class="text-[12px] text-slate flex gap-1 items-center">${stars(p.rating)}<span class="num">(${p.n})</span></p>
+      </div>
+      ${p.studio ? `<a href="#studio" data-st="${p.studio}" class="customize h-9 px-3 inline-flex items-center rounded-btn border border-line text-[13px] font-medium hover:border-ink ease whitespace-nowrap">Customize</a>`
+        : `<button data-add="${p.id}" class="h-9 px-3 rounded-btn border border-ink text-[13px] font-medium hover:bg-ink hover:text-white ease whitespace-nowrap">+ Quick Add</button>`}
+    </div>
+  </article>`;
+}
+function renderGrid() {
+  const list = P.filter(p => (cat === 'all' || p.cat === cat) && (fit === 'any' || p.tags.includes(fit)));
+  const g = $('#grid');
+  g.classList.add('out');
+  setTimeout(() => {
+    g.innerHTML = list.length ? list.map(card).join('') :
+      `<div class="col-span-full py-16 text-center border border-dashed border-line rounded-card bg-white">
+        <p class="font-head font-semibold text-[18px]">No parts match that fitment here yet.</p>
+        <p class="text-slate text-[14px] mt-1">Try All Gear, or check the fitment reference below.</p></div>`;
+    g.classList.remove('out');
+  }, 120);
+  const fitLabel = FIT.find(f => f[0] === fit)[1];
+  $('#resultLine').textContent = `${list.length} part${list.length === 1 ? '' : 's'}${fit !== 'any' ? ` · fits ${fitLabel}` : ''}`;
+  $('#clearFit').classList.toggle('hidden', fit === 'any');
+}
+function setCat(v) { cat = v; renderPills(); renderGrid(); }
+$('#pills').addEventListener('click', e => { const b = e.target.closest('.pill'); if (b) setCat(b.dataset.v); });
+$('#fitSel').addEventListener('change', e => { fit = e.target.value; store.set('apx-fit', fit); renderGrid(); });
+$('#clearFit').addEventListener('click', () => { fit = 'any'; $('#fitSel').value = 'any'; store.set('apx-fit', fit); renderGrid(); });
+$('#grid').addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'); if (a) addProduct(a.dataset.add);
+  const c = e.target.closest('.customize'); if (c) setStudio(c.dataset.st);
+});
+$$('.navlink').forEach(a => a.addEventListener('click', () => { if (a.dataset.cat) setCat(a.dataset.cat); }));
+
+/* ============================================================
+   CUSTOM STUDIO PREVIEWER
+   ============================================================ */
+const st = { kind: 'plate', color: STUDIO.colors[0], text: { plate: '404', cap: 'APX' } };
+function renderStudio() {
+  const k = STUDIO[st.kind];
+  $$('.stTab').forEach(b => { const on = b.dataset.kind === st.kind; b.setAttribute('aria-selected', on); b.className = `stTab h-10 px-4 rounded-[5px] text-[14px] font-medium ease ${on ? 'bg-ink text-white' : 'text-slate hover:text-ink'}`; });
+  $('#swatches').innerHTML = STUDIO.colors.map(([n, h]) => `<button class="sw h-10 pl-1.5 pr-3 inline-flex items-center gap-2 rounded-full border bg-white text-[13px] ease ${st.color[0] === n ? 'border-ink text-ink' : 'border-line text-slate hover:border-ink'}" data-n="${n}" aria-pressed="${st.color[0] === n}">
+    <span class="w-7 h-7 rounded-full border border-black/10" style="background:${h}"></span>${n}</button>`).join('');
+  const inp = $('#stText'); inp.maxLength = k.max; inp.value = st.text[st.kind];
+  $('#stHint').textContent = k.hint;
+  $('#stPrice').textContent = money(k.price);
+  $('#stTag').textContent = k.tag;
+  drawStudio();
+}
+function drawStudio() {
+  const fn = st.kind === 'plate' ? ART.plate : ART.cap;
+  $('#stPreview').innerHTML = `<svg viewBox="0 0 400 400" class="w-full h-full" role="img" aria-label="Live preview"><rect width="400" height="400" fill="url(#g-studio)"/>${fn(st.color[1], st.text[st.kind])}</svg>`;
+}
+function setStudio(kind) { st.kind = kind; renderStudio(); }
+$$('.stTab').forEach(b => b.addEventListener('click', () => setStudio(b.dataset.kind)));
+$('#swatches').addEventListener('click', e => { const b = e.target.closest('.sw'); if (!b) return; st.color = STUDIO.colors.find(c => c[0] === b.dataset.n); renderStudio(); });
+$('#stText').addEventListener('input', e => {
+  const clean = e.target.value.toUpperCase().replace(/[^A-Z0-9#]/g, '').slice(0, STUDIO[st.kind].max);
+  if (clean !== e.target.value) e.target.value = clean;
+  st.text[st.kind] = clean; drawStudio();
+});
+$('#stAdd').addEventListener('click', () => {
+  const k = STUDIO[st.kind], p = byId(k.id), txt = st.text[st.kind] || (st.kind === 'plate' ? '404' : 'APX');
+  addToCart({ key: `${p.id}|${st.color[0]}|${txt}`, id: p.id, name: p.name, price: k.price, art: p.art, c: st.color[1], meta: `${st.color[0].toUpperCase()} · “${txt}”` });
+});
+
+/* ============================================================
+   BUNDLES
+   ============================================================ */
+const itemInfo = ([id, q]) => { const p = byId(id) || EXTRA[id]; return { name: p.name, price: p.price, q }; };
+$('#bundleGrid').innerHTML = BUNDLES.map(b => {
+  const items = b.items.map(itemInfo);
+  const full = items.reduce((s, i) => s + i.price * i.q, 0);
+  const price = Math.round(full * 0.85 * 100) / 100;
+  b.price = price;
+  return `<article class="card ease bg-white border border-line rounded-card p-5 sm:p-6 flex flex-col">
+    <div class="flex items-start justify-between gap-3">
+      <div class="w-16 h-16 rounded-card bg-frame border border-line overflow-hidden shrink-0">${shot({ name: b.name, art: b.art, c: b.art === 'stem' ? '#1B1E24' : b.art === 'pads' ? '#B8BEC6' : '#FF4D00' })}</div>
+      <span class="rounded-full bg-apx text-white text-[11px] font-semibold px-2.5 py-1">Save 15%</span>
+    </div>
+    <h3 class="mt-5 font-head font-semibold text-[20px] tracking-tightest leading-snug">${b.name}</h3>
+    <p class="mt-1 text-[14px] text-slate">${b.blurb}</p>
+    <ul class="mt-5 grid gap-2 text-[14px] border-t border-line pt-4">
+      ${items.map(i => `<li class="flex justify-between gap-3"><span><span class="font-mono text-slate num">${i.q}×</span> ${esc(i.name)}</span><span class="shrink-0 font-mono text-slate num">${money(i.price * i.q)}</span></li>`).join('')}
+    </ul>
+    <div class="mt-auto pt-6 flex items-end justify-between gap-3">
+      <div><p class="font-mono text-[13px] text-slate line-through num">${money(full)}</p><p class="font-mono font-semibold text-[22px] num">${money(price)}</p></div>
+      <button data-bundle="${b.id}" class="h-11 px-5 rounded-btn bg-ink text-white text-[14px] font-medium hover:bg-black ease">Add kit</button>
+    </div>
+  </article>`;
+}).join('');
+$('#bundleGrid').addEventListener('click', e => {
+  const btn = e.target.closest('[data-bundle]'); if (!btn) return;
+  const b = BUNDLES.find(x => x.id === btn.dataset.bundle);
+  addToCart({ key: b.id, id: b.id, name: b.name, price: b.price, art: b.art, c: b.art === 'stem' ? '#1B1E24' : b.art === 'pads' ? '#B8BEC6' : '#FF4D00', meta: `KIT · ${b.items.length} PARTS · SAVE 15%` });
+});
+
+/* ============================================================
+   FITMENT MATRIX · GUIDES · FAQ
+   ============================================================ */
+let fitTab = 'brake';
+function renderFit() {
+  $('#fitTabs').innerHTML = FITTABS.map(t => `<button role="tab" aria-selected="${t.id === fitTab}" data-t="${t.id}"
+    class="ftab shrink-0 h-12 -mb-px border-b-2 text-[14px] font-medium ease ${t.id === fitTab ? 'border-apx text-ink' : 'border-transparent text-slate hover:text-ink'}">${t.label}</button>`).join('');
+  const t = FITTABS.find(x => x.id === fitTab);
+  $('#fitPanel').innerHTML = `<div class="tbl-wrap rounded-card border border-line bg-white"><table class="w-full min-w-[640px] text-left text-[14px]">
+    <thead class="bg-concrete"><tr>${t.head.map(h => `<th scope="col" class="px-4 py-3 font-medium text-slate text-[12px] tracking-wide">${h}</th>`).join('')}</tr></thead>
+    <tbody class="divide-y divide-line">${t.rows.map(r => `<tr class="hover:bg-canvas">${r.map((c, i) => `<td class="px-4 py-3.5 ${i === 0 ? 'font-medium text-ink' : i === 2 ? 'font-mono text-[13px] text-ink num' : 'text-slate'}">${c}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table></div>`;
+}
+$('#fitTabs').addEventListener('click', e => { const b = e.target.closest('.ftab'); if (b) { fitTab = b.dataset.t; renderFit(); } });
+$('#guides').innerHTML = GUIDES.map(([t, m, tab]) => `<button data-g="${tab}" class="guide card ease text-left bg-canvas border border-line rounded-card p-4 flex items-center justify-between gap-4">
+  <span><span class="block text-[15px] font-medium text-ink">${t}</span><span class="block text-[12px] text-slate mt-1 font-mono">${m}</span></span>
+  <svg class="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#525866" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>`).join('');
+$('#guides').addEventListener('click', e => { const g = e.target.closest('.guide'); if (!g) return; fitTab = g.dataset.g; renderFit(); $('#fitTabs').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+$('#faq').innerHTML = FAQ.map(([q, a], i) => `<details class="group" ${i === 0 ? 'open' : ''}>
+  <summary class="py-4 flex items-center justify-between gap-4 text-[15px] font-medium text-ink">${q}
+    <svg class="chev shrink-0 ease" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#525866" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+  <p class="pb-5 -mt-1 text-[14px] text-slate max-w-[60ch]">${a}</p></details>`).join('');
+
+/* ============================================================
+   SEARCH OVERLAY  (⌘K / Ctrl+K / "/")
+   ============================================================ */
+let brand = null;
+function renderSearch() {
+  const q = $('#q').value.trim().toLowerCase();
+  $('#brandChips').innerHTML = BRANDS.map(b => `<button data-b="${b}" class="chip h-8 px-3 rounded-full border text-[13px] ease ${brand === b ? 'bg-ink text-white border-ink' : 'border-line text-slate hover:border-ink hover:text-ink'}">${b}</button>`).join('');
+  const list = P.filter(p => (!brand || p.tags.includes(brand)) &&
+    (!q || (p.name + ' ' + p.fits + ' ' + p.tags.join(' ')).toLowerCase().includes(q)));
+  $('#results').innerHTML = list.length ? list.map(p => `<li>
+    <div class="mx-2 px-3 py-2.5 rounded-btn flex items-center gap-3 hover:bg-concrete">
+      <div class="w-12 h-12 shrink-0 rounded-[6px] bg-frame border border-line overflow-hidden">${shot(p)}</div>
+      <div class="flex-1"><p class="text-[14px] font-medium leading-snug">${esc(p.name)}</p><p class="font-mono text-[11px] text-slate">${esc(p.fits)}</p></div>
+      <span class="font-mono text-[14px] font-semibold num">${money(p.price)}</span>
+      ${p.studio ? `<a href="#studio" data-st="${p.studio}" class="sGo h-9 px-3 inline-flex items-center rounded-btn border border-line text-[13px] hover:border-ink">Customize</a>`
+        : `<button data-add="${p.id}" class="h-9 px-3 rounded-btn border border-ink text-[13px] font-medium hover:bg-ink hover:text-white ease">Add</button>`}
+    </div></li>`).join('') : `<li class="px-5 py-10 text-center text-slate text-[14px]">No parts match. Try a caliper model like “M8120” or a size like “35mm”.</li>`;
+}
+function openSearch() { $('#search').classList.remove('hidden'); document.body.style.overflow = 'hidden'; renderSearch(); setTimeout(() => $('#q').focus(), 20); }
+function closeSearch() { $('#search').classList.add('hidden'); document.body.style.overflow = ''; }
+$('#searchBtn').addEventListener('click', openSearch);
+$('#searchScrim').addEventListener('click', closeSearch);
+$('#q').addEventListener('input', renderSearch);
+$('#brandChips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { brand = brand === c.dataset.b ? null : c.dataset.b; renderSearch(); } });
+$('#results').addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'); if (a) { addProduct(a.dataset.add); closeSearch(); }
+  const s = e.target.closest('.sGo'); if (s) { setStudio(s.dataset.st); closeSearch(); }
+});
+document.addEventListener('keydown', e => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); openSearch(); }
+  if (e.key === 'Escape') { closeSearch(); closeCart(); closeNav(); }
+});
+
+/* ============================================================
+   MOBILE NAV
+   ============================================================ */
+function openNav() { $('#mobileNav').style.transform = 'translateX(0)'; $('#mobileNav').setAttribute('aria-hidden', 'false'); $('#menuBtn').setAttribute('aria-expanded', 'true'); showScrim('#navScrim', true); }
+function closeNav() { $('#mobileNav').style.transform = ''; $('#mobileNav').setAttribute('aria-hidden', 'true'); $('#menuBtn').setAttribute('aria-expanded', 'false'); showScrim('#navScrim', false); }
+$('#menuBtn').addEventListener('click', openNav);
+$('#navScrim').addEventListener('click', closeNav);
+$$('.navClose, .mClose').forEach(el => el.addEventListener('click', closeNav));
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+$('#fCats').innerHTML = CATS.slice(1).map(([v, l]) => `<li><a href="#shop" data-cat="${v}" class="fcat hover:text-ink">${l}</a></li>`).join('');
+$('#fCats').addEventListener('click', e => { const a = e.target.closest('.fcat'); if (a) setCat(a.dataset.cat); });
+$('#yr').textContent = new Date().getFullYear();
+$('#newsForm').addEventListener('submit', e => { e.preventDefault(); e.target.reset(); toast('Prototype: signup connects to Shopify Customer list in the live theme.'); });
+
+/* ---------- boot ---------- */
+renderPills(); renderGrid(); renderCart(); renderStudio(); renderFit();
+}
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>APX BIKE storefront</title>
-<meta name="claude:search" content="A storefront redesign prototype for an MTB and e-moto parts shop, with a dark split hero, category filters, a four-column product grid, a cart drawer with a free-shipping progress bar, and a command-style parts search. It includes a live number plate and top cap customizer, trail bundles, a tabbed will-it-fit reference table and an FAQ. Light industrial look with orange accents, like a Shopify theme mock-up.">
+<meta name="claude:search" content="A storefront redesign prototype for an MTB and e-moto parts shop, with a dark split hero, category filters, a four-column product grid, a cart drawer with a free-shipping progress bar, and a command-style parts search. It includes a live custom number plate customizer, trail bundles, a tabbed will-it-fit reference table and an FAQ. Light industrial look with orange accents, like a Shopify theme mock-up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -102,7 +102,7 @@ tailwind.config = {
       <a href="#shop" data-cat="all" class="navlink px-3 py-2 rounded-btn text-[14px] font-medium text-slate hover:text-ink hover:bg-concrete ease">Shop All</a>
       <a href="#shop" data-cat="brake" class="navlink px-3 py-2 rounded-btn text-[14px] font-medium text-slate hover:text-ink hover:bg-concrete ease">Brake &amp; Drivetrain</a>
       <a href="#shop" data-cat="cockpit" class="navlink px-3 py-2 rounded-btn text-[14px] font-medium text-slate hover:text-ink hover:bg-concrete ease">Cockpit</a>
-      <a href="#studio" class="px-3 py-2 rounded-btn text-[14px] font-medium text-slate hover:text-ink hover:bg-concrete ease">Custom 404 &amp; Top Caps</a>
+      <a href="#studio" class="px-3 py-2 rounded-btn text-[14px] font-medium text-slate hover:text-ink hover:bg-concrete ease">Custom 404 Plates</a>
       <a href="#fitment" class="px-3 py-2 rounded-btn text-[14px] font-medium text-slate hover:text-ink hover:bg-concrete ease">Fitment &amp; Guides</a>
     </nav>
     <div class="ml-auto lg:ml-0 flex items-center gap-1">
@@ -134,7 +134,7 @@ tailwind.config = {
         <p class="mt-5 text-white/65 text-[16px] lg:text-[17px] max-w-[52ch]">Dialed replacement brake pads, tubeless essentials, cockpit upgrades, and custom laser-cut gear—tested on real trails and shipped fast.</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="#shop" data-cat="all" class="navlink h-12 px-6 inline-flex items-center rounded-btn bg-apx text-white font-semibold text-[15px] hover:bg-[#E64500] ease">Shop Components</a>
-          <a href="#studio" class="h-12 px-6 inline-flex items-center rounded-btn border border-white/15 bg-white/[0.06] text-white font-medium text-[15px] hover:bg-white/[0.12] hover:border-white/30 ease">Customize Top Cap / Plate</a>
+          <a href="#studio" class="h-12 px-6 inline-flex items-center rounded-btn border border-white/15 bg-white/[0.06] text-white font-medium text-[15px] hover:bg-white/[0.12] hover:border-white/30 ease">Customize Your 404 Plate</a>
         </div>
         <dl class="mt-auto pt-10 grid grid-cols-3 border-t border-white/10 lg:mt-12">
           <div class="pt-5 pr-3"><dt class="sr-only">Rating</dt><dd class="font-head font-semibold text-white text-[18px] sm:text-[20px] num">4.9★</dd><dd class="text-white/55 text-[12px] sm:text-[13px]">Rider Rated</dd></div>
@@ -179,14 +179,9 @@ tailwind.config = {
       <div class="p-7 sm:p-10 lg:p-14 flex flex-col">
         <p class="text-[12px] font-medium tracking-[0.08em] text-slate">CUSTOM LASER-CUT STUDIO • MADE IN ATL</p>
         <h2 class="font-head font-semibold tracking-tightest text-[30px] lg:text-[40px] leading-[1.08] mt-3">Your number. Your colors. Cut in Atlanta.</h2>
-        <p class="mt-4 text-slate max-w-[48ch]">Dual-layer acrylic “404” number plates and laser-engraved headset top caps, cut to order in our Atlanta shop and shipped in 3–5 business days.</p>
+        <p class="mt-4 text-slate max-w-[48ch]">Dual-layer acrylic “404” number plates with your number, cut to order in our Atlanta shop and shipped in 3–5 business days.</p>
 
-        <div class="mt-8 inline-flex self-start p-1 rounded-btn bg-white border border-line" role="tablist" aria-label="Custom product">
-          <button class="stTab h-10 px-4 rounded-[5px] text-[14px] font-medium ease" data-kind="plate" role="tab">404 Number Plate</button>
-          <button class="stTab h-10 px-4 rounded-[5px] text-[14px] font-medium ease" data-kind="cap" role="tab">Headset Top Cap</button>
-        </div>
-
-        <fieldset class="mt-7">
+        <fieldset class="mt-8">
           <legend class="text-[13px] font-medium text-ink">Base color</legend>
           <div id="swatches" class="mt-3 flex flex-wrap gap-2"></div>
         </fieldset>
@@ -279,7 +274,7 @@ tailwind.config = {
     <a href="#shop" data-cat="all" class="navlink mClose px-3 py-3.5 rounded-btn hover:bg-concrete">Shop All</a>
     <a href="#shop" data-cat="brake" class="navlink mClose px-3 py-3.5 rounded-btn hover:bg-concrete">Brake &amp; Drivetrain</a>
     <a href="#shop" data-cat="cockpit" class="navlink mClose px-3 py-3.5 rounded-btn hover:bg-concrete">Cockpit</a>
-    <a href="#studio" class="mClose px-3 py-3.5 rounded-btn hover:bg-concrete">Custom 404 &amp; Top Caps</a>
+    <a href="#studio" class="mClose px-3 py-3.5 rounded-btn hover:bg-concrete">Custom 404 Plates</a>
     <a href="#fitment" class="mClose px-3 py-3.5 rounded-btn hover:bg-concrete">Fitment &amp; Guides</a>
   </nav>
   <p class="mt-auto p-5 text-[13px] text-slate border-t border-line">Rider-run in Atlanta, GA · Free US shipping $50+</p>
@@ -359,7 +354,6 @@ const P = [
   { id: 'decals', name: 'Fork Decal Kit — Fox 34 / 36 / 38', cat: 'protection', price: 34.99, rating: 4.8, n: 51, fits: 'FITS: FOX 34 / 36 / 38 LOWERS', tags: ['Fox'], art: 'decal', c: '#FF4D00', v: true },
   { id: 'decals-rs', name: 'Fork Decal Kit — RockShox Pike / Lyrik / ZEB', cat: 'protection', price: 34.99, rating: 4.8, n: 38, fits: 'FITS: ROCKSHOX PIKE / LYRIK / ZEB', tags: ['RockShox'], art: 'decal', c: '#0284C7', v: true },
   { id: 'plate', name: 'Custom Dual-Layer “404” Number Plate', cat: 'custom', price: 29.99, rating: 5.0, n: 66, fits: 'ZIP-TIE MOUNT · ALL BARS', tags: ['31.8', '35'], badge: 'CUSTOM MADE', art: 'plate', c: '#111318', studio: 'plate' },
-  { id: 'topcap', name: 'Custom Laser-Engraved Headset Top Cap', cat: 'custom', price: 16.99, rating: 4.9, n: 74, fits: '1-1/8" STEERER · M6 BOLT', tags: [], badge: 'CUSTOM MADE', art: 'cap', c: '#FF4D00', studio: 'cap' },
   { id: 'em-guard', name: 'Carbon Swingarm Guard — E-Moto', cat: 'emoto', price: 79.99, rating: 4.7, n: 28, fits: 'FITS: SUR-RON LBX / TALARIA STING', tags: [], art: 'carbon', c: '#1A1D23' },
   { id: 'em-pegs', name: 'Billet Wide Footpegs — E-Moto', cat: 'emoto', price: 89.99, rating: 4.8, n: 35, fits: 'FITS: SUR-RON LBX / TALARIA STING', tags: [], badge: 'NEW', art: 'pegs', c: '#FF4D00' }
 ];
@@ -408,13 +402,12 @@ const GUIDES = [
 const FAQ = [
   ['How fast do orders ship?', 'Orders ship from Atlanta within 24–48 hours on business days. US shipping is free on orders of $50 or more; under $50, shipping is calculated at checkout.'],
   ['What is the 100% fitment guarantee?', 'If a part listed for your caliper, clamp, valve or fork doesn’t fit, we exchange it for the correct part or refund it—return shipping on us.'],
-  ['Can I return a part?', 'Unused parts in original packaging can be returned within 30 days. Custom laser-cut plates and top caps are made to order, so they can only be returned if they arrive damaged or incorrect.'],
-  ['How long do custom plates and top caps take?', 'Custom work is cut and engraved in our Atlanta shop and ships in 3–5 business days. We email a proof before cutting.']
+  ['Can I return a part?', 'Unused parts in original packaging can be returned within 30 days. Custom laser-cut number plates are made to order, so they can only be returned if they arrive damaged or incorrect.'],
+  ['How long do custom number plates take?', 'Custom plates are cut in our Atlanta shop and ships in 3–5 business days. We email a proof before cutting.']
 ];
 const STUDIO = {
   colors: [['Black', '#16181D'], ['Coral Blue', '#0284C7'], ['Orange', '#FF4D00'], ['Purple', '#6D28D9']],
-  plate: { id: 'plate', price: 29.99, max: 4, hint: '(up to 4 characters)', tag: '200 × 150mm · 3mm acrylic' },
-  cap: { id: 'topcap', price: 16.99, max: 3, hint: '(up to 3 characters)', tag: '1-1/8" · 6061 aluminum' }
+  plate: { id: 'plate', price: 29.99, max: 4, hint: '(up to 4 characters)', tag: '200 × 150mm · 3mm acrylic' }
 };
 const FREE_SHIP = 50;
 
@@ -574,22 +567,6 @@ const ART = {
         <text x="4" y="${fs * .36 + 4}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="${fs}" fill="#0B0D10" letter-spacing="-2">${t}</text>
         <text x="0" y="${fs * .36}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="${fs}" fill="#FFFFFF" letter-spacing="-2">${t}</text>
         <text x="0" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#fff" fill-opacity=".7" letter-spacing="3">APX BIKE · ATL</text>
-      </g>`;
-  },
-  cap(c, txt = 'APX') {
-    const t = esc(String(txt).toUpperCase().slice(0, 3) || 'APX');
-    return floor(200, 334, 120) + `
-      <g transform="translate(200 200)">
-        <ellipse cx="0" cy="22" rx="118" ry="112" fill="#0B0D10" opacity=".35"/>
-        <circle r="118" fill="${c}"/>
-        <circle r="118" fill="url(#g-shade)"/>
-        <circle r="104" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
-        <circle r="118" fill="none" stroke="url(#g-steel)" stroke-width="6"/>
-        <path d="M-118,0 A118,118 0 0 1 118,0 L104,0 A104,104 0 0 0 -104,0Z" fill="url(#g-sheen)" opacity=".7"/>
-        <circle r="26" fill="url(#g-steel)"/><circle r="12" fill="#1B1E24"/>
-        <path d="M-6,-6 L6,6 M6,-6 L-6,6" stroke="#3A3F48" stroke-width="3"/>
-        <text x="0" y="-48" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="44" fill="#E9ECEF" fill-opacity=".92" letter-spacing="2">${t}</text>
-        <text x="0" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" fill="#E9ECEF" fill-opacity=".75" letter-spacing="3">ATL · 404</text>
       </g>`;
   },
   plug(c) {
@@ -763,10 +740,9 @@ $$('.navlink').forEach(a => a.addEventListener('click', () => { if (a.dataset.ca
 /* ============================================================
    CUSTOM STUDIO PREVIEWER
    ============================================================ */
-const st = { kind: 'plate', color: STUDIO.colors[0], text: { plate: '404', cap: 'APX' } };
+const st = { kind: 'plate', color: STUDIO.colors[0], text: { plate: '404' } };
 function renderStudio() {
   const k = STUDIO[st.kind];
-  $$('.stTab').forEach(b => { const on = b.dataset.kind === st.kind; b.setAttribute('aria-selected', on); b.className = `stTab h-10 px-4 rounded-[5px] text-[14px] font-medium ease ${on ? 'bg-ink text-white' : 'text-slate hover:text-ink'}`; });
   $('#swatches').innerHTML = STUDIO.colors.map(([n, h]) => `<button class="sw h-10 pl-1.5 pr-3 inline-flex items-center gap-2 rounded-full border bg-white text-[13px] ease ${st.color[0] === n ? 'border-ink text-ink' : 'border-line text-slate hover:border-ink'}" data-n="${n}" aria-pressed="${st.color[0] === n}">
     <span class="w-7 h-7 rounded-full border border-black/10" style="background:${h}"></span>${n}</button>`).join('');
   const inp = $('#stText'); inp.maxLength = k.max; inp.value = st.text[st.kind];
@@ -776,11 +752,9 @@ function renderStudio() {
   drawStudio();
 }
 function drawStudio() {
-  const fn = st.kind === 'plate' ? ART.plate : ART.cap;
-  $('#stPreview').innerHTML = `<svg viewBox="0 0 400 400" class="w-full h-full" role="img" aria-label="Live preview"><rect width="400" height="400" fill="url(#g-studio)"/>${fn(st.color[1], st.text[st.kind])}</svg>`;
+  $('#stPreview').innerHTML = `<svg viewBox="0 0 400 400" class="w-full h-full" role="img" aria-label="Live preview"><rect width="400" height="400" fill="url(#g-studio)"/>${ART.plate(st.color[1], st.text[st.kind])}</svg>`;
 }
-function setStudio(kind) { st.kind = kind; renderStudio(); }
-$$('.stTab').forEach(b => b.addEventListener('click', () => setStudio(b.dataset.kind)));
+function setStudio(kind) { if (STUDIO[kind]) st.kind = kind; renderStudio(); }
 $('#swatches').addEventListener('click', e => { const b = e.target.closest('.sw'); if (!b) return; st.color = STUDIO.colors.find(c => c[0] === b.dataset.n); renderStudio(); });
 $('#stText').addEventListener('input', e => {
   const clean = e.target.value.toUpperCase().replace(/[^A-Z0-9#]/g, '').slice(0, STUDIO[st.kind].max);
@@ -788,7 +762,7 @@ $('#stText').addEventListener('input', e => {
   st.text[st.kind] = clean; drawStudio();
 });
 $('#stAdd').addEventListener('click', () => {
-  const k = STUDIO[st.kind], p = byId(k.id), txt = st.text[st.kind] || (st.kind === 'plate' ? '404' : 'APX');
+  const k = STUDIO[st.kind], p = byId(k.id), txt = st.text[st.kind] || '404';
   addToCart({ key: `${p.id}|${st.color[0]}|${txt}`, id: p.id, name: p.name, price: k.price, art: p.art, c: st.color[1], meta: `${st.color[0].toUpperCase()} · “${txt}”` });
 });
 

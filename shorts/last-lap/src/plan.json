@@ -1,0 +1,58 @@
+[
+ {
+  "clip": "02",
+  "in": 0.4,
+  "dur": 3.0,
+  "speed": 1.0,
+  "cap": "ok last lap"
+ },
+ {
+  "clip": "04",
+  "in": 0.9,
+  "dur": 2.0,
+  "speed": 1.0,
+  "cap": "ok ACTUAL|last lap"
+ },
+ {
+  "clip": "10",
+  "in": 0.6,
+  "dur": 3.0,
+  "speed": 0.5,
+  "cap": "last lap. no more."
+ },
+ {
+  "clip": "08",
+  "in": 2.55,
+  "dur": 2.0,
+  "speed": 1.0,
+  "cap": "this one|doesn't count"
+ },
+ {
+  "clip": "07",
+  "in": 2.2,
+  "dur": 2.0,
+  "speed": 1.0,
+  "cap": "my legs have|left the chat"
+ },
+ {
+  "clip": "11",
+  "in": 4.2,
+  "dur": 2.0,
+  "speed": 1.0,
+  "cap": "LAST lap (fr fr)"
+ },
+ {
+  "clip": "09",
+  "in": 7.0,
+  "dur": 2.5,
+  "speed": 1.0,
+  "cap": "ok THAT was|the last lap"
+ },
+ {
+  "clip": "07",
+  "in": 0.0,
+  "dur": 1.5,
+  "speed": 1.0,
+  "cap": "\u2026one more"
+ }
+]

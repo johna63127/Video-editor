@@ -89,8 +89,10 @@ def lower(name, text, sub=None):
 def chapter(name, num, title):
     im = canvas(); d = ImageDraw.Draw(im)
     x, y = 110, 770
-    tracked(d, (x, y), num, mont(40, 400), fill=AMBER, track=0.3)
-    d.rectangle([x + 90, y + 24, x + 190, y + 26], fill=SOFT)
+    fn = mont(40, 400)
+    tracked(d, (x, y), num, fn, fill=AMBER, track=0.3)
+    rx = x + tw(num, fn, 0.3) + 28
+    d.rectangle([rx, y + 24, rx + 100, y + 26], fill=SOFT)
     tracked(d, (x, y + 60), title.upper(), mont(96, 800), track=0.06)
     return save(im, name, grad=True)
 

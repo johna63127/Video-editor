@@ -1,0 +1,568 @@
+/* ==========================================================================
+   APX BIKE / Horizon override layer, v1
+   --------------------------------------------------------------------------
+   Built against the variable names in your current Horizon-based theme
+   ("Updated copy of APX – Riding Kits chips fix 1.8").
+
+   INSTALL (on a DUPLICATE of the live theme, never the live one):
+   1. Online Store > Themes > "..." > Duplicate. Then "..." > Edit code on the copy.
+   2. Assets > Add a new asset > Create blank file > "apx-overrides.css". Paste this file.
+   3. layout/theme.liquid: find the line  {%- render 'color-palette' -%}
+      and paste these 4 lines directly BELOW it:
+
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+      {{ 'apx-overrides.css' | asset_url | stylesheet_tag }}
+
+   4. Preview the copy. Publish it yourself when it looks right.
+
+   It has to load AFTER color-palette and theme-styles-variables. Both set
+   :root variables, and this file wins by coming later in source order.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   0. APX tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --apx-bg: #0B0B0C;          /* matte obsidian */
+  --apx-card: #141416;        /* raised slate */
+  --apx-card-2: #1B1B1E;      /* image wells */
+  --apx-line: #242428;        /* hairline */
+  --apx-line-strong: #3A3A40; /* hover / ghost borders */
+  --apx-text: #F5F5F7;
+  --apx-muted: #8E8E93;
+  --apx-accent: #FF5500;      /* primary buttons + active tags ONLY */
+  --apx-accent-hover: #FF6A1F;
+
+  --apx-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --apx-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --apx-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --apx-radius: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   1. Re-map Horizon's palette (these are the theme's own variable names)
+   -------------------------------------------------------------------------- */
+:root {
+  --color-background: #0B0B0C;
+  --color-background-rgb: 11 11 12;
+  --color-foreground: #F5F5F7;
+  --color-foreground-rgb: 245 245 247;
+  --color-border: #242428;
+  --color-border-rgb: 36 36 40;
+  --palette-lightest: #F5F5F7;
+  --palette-lightest-rgb: 245 245 247;
+  --palette-darkest: #0B0B0C;
+  --palette-darkest-rgb: 11 11 12;
+
+  /* Primary = the only orange on the site. Dark text on orange passes contrast;
+     white on #FF5500 does not (about 3.2:1). */
+  --color-primary-button-text: #0B0B0C;
+  --color-primary-button-background: #FF5500;
+  --color-primary-button-border: #FF5500;
+  --color-primary-button-focus-outline: #FF5500;
+  --color-primary-button-hover-text: #0B0B0C;
+  --color-primary-button-hover-background: #FF6A1F;
+  --color-primary-button-hover-border: #FF6A1F;
+
+  /* Secondary = ghost button */
+  --color-secondary-button-text: #F5F5F7;
+  --color-secondary-button-background: transparent;
+  --color-secondary-button-border: #3A3A40;
+  --color-secondary-button-hover-text: #F5F5F7;
+  --color-secondary-button-hover-background: transparent;
+  --color-secondary-button-hover-border: #F5F5F7;
+
+  --color-input-background: #141416;
+  --color-input-text: #F5F5F7;
+  --color-input-text-rgb: 245 245 247;
+  --color-input-border: #242428;
+
+  /* Variant buttons (clamp size, width...). Selected = active tag, so it gets the accent. */
+  --color-variant-background: #0B0B0C;
+  --color-variant-border: #242428;
+  --color-variant-text: #F5F5F7;
+  --color-variant-text-rgb: 245 245 247;
+  --color-variant-hover-background: #141416;
+  --color-variant-hover-text: #F5F5F7;
+  --color-variant-hover-border: #3A3A40;
+  --color-selected-variant-background: #0B0B0C;
+  --color-selected-variant-border: #FF5500;
+  --color-selected-variant-text: #F5F5F7;
+  --color-selected-variant-text-rgb: 245 245 247;
+  --color-selected-variant-hover-background: #141416;
+  --color-selected-variant-hover-text: #F5F5F7;
+  --color-selected-variant-hover-border: #FF5500;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Kill rounding + shadows everywhere
+   -------------------------------------------------------------------------- */
+:root {
+  --style-border-radius-xs: 2px;
+  --style-border-radius-sm: 2px;
+  --style-border-radius-md: 3px;
+  --style-border-radius-lg: 4px;
+  --style-border-radius-pills: 2px;
+  --style-border-radius-inputs: 2px;
+  --style-border-radius-buttons-primary: 2px;
+  --style-border-radius-buttons-secondary: 2px;
+  --style-border-radius-popover: 2px;
+  --variant-picker-button-radius: 2px;
+  --variant-picker-swatch-radius: 2px;
+  --checkbox-border-radius: 2px;
+
+  --style-border-width: 1px;
+  --style-border-width-primary: 1px;
+  --style-border-width-secondary: 1px;
+  --style-border-width-inputs: 1px;
+
+  --shadow-button: none;
+  --shadow-drawer: none;
+  --shadow-popover: none;
+  --input-box-shadow: none;
+  --input-box-shadow-focus: none;
+}
+
+/* Shadows off, except where a focus ring needs one */
+*:not(:focus-visible),
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Type: condensed display, Inter body, mono for specs + prices
+   -------------------------------------------------------------------------- */
+:root {
+  --font-heading--family: var(--apx-display);
+  --font-heading--weight: 800;
+  --font-body--family: var(--apx-body);
+  --font-subheading--family: var(--apx-mono);
+  --font-accent--family: var(--apx-mono);
+  --button-font-family-primary: var(--apx-body);
+  --button-font-family-secondary: var(--apx-body);
+  --button-font-weight-primary: 600;
+  --button-font-weight-secondary: 600;
+  --button-text-case-primary: uppercase;
+  --button-text-case-secondary: uppercase;
+}
+
+body {
+  font-family: var(--apx-body);
+  background: var(--apx-bg);
+  color: var(--apx-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3,
+.h1, .h2, .h3 {
+  font-family: var(--apx-display) !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+}
+
+h4, h5, h6,
+.h4, .h5, .h6 {
+  font-family: var(--apx-body);
+  font-weight: 600;
+  text-transform: none;
+}
+
+/* Secondary text */
+.rte p,
+.text-block p,
+.product-card__content p,
+.color-foreground-muted {
+  color: var(--apx-muted);
+}
+
+/* Prices are specs: mono, no color shouting */
+.price,
+.price-item__group,
+.compare-at-price,
+.unit-price,
+product-price {
+  font-family: var(--apx-mono) !important;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.compare-at-price {
+  color: var(--apx-muted) !important;
+  font-weight: 400;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Buttons: flat, sharp, uppercase
+   -------------------------------------------------------------------------- */
+.button,
+.button-secondary,
+button.shopify-payment-button__button--unbranded {
+  border-radius: var(--apx-radius) !important;
+  letter-spacing: 0.04em;
+  min-height: 48px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.button-secondary {
+  border: 1px solid var(--apx-line-strong) !important;
+}
+
+.button-secondary:hover {
+  border-color: var(--apx-text) !important;
+}
+
+/* Dynamic checkout (Shop Pay etc.) keeps its brand color, just squares the corners */
+.shopify-payment-button__button {
+  border-radius: var(--apx-radius) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Announcement bar + header
+   -------------------------------------------------------------------------- */
+#header-group [class*='announcement'] {
+  background: var(--apx-bg) !important;
+  color: var(--apx-muted) !important;
+  border-bottom: 1px solid var(--apx-line);
+  font-family: var(--apx-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#header-component {
+  background: var(--apx-bg);
+  border-bottom: 1px solid var(--apx-line);
+}
+
+#header-component nav a,
+#header-component .menu-list a {
+  font-family: var(--apx-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#header-component nav a:hover {
+  color: var(--apx-accent);
+}
+
+/* Cart count bubble: square, not round */
+#header-component [class*='cart-bubble'],
+#header-component [class*='cart-count'] {
+  border-radius: var(--apx-radius) !important;
+  font-family: var(--apx-mono);
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Product card: fitment tag, title, price, swatches. Nothing else.
+   -------------------------------------------------------------------------- */
+product-card,
+.product-card {
+  background: var(--apx-card);
+  border: 1px solid var(--apx-line);
+  border-radius: var(--apx-radius);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+product-card:hover,
+.product-card:hover {
+  border-color: var(--apx-line-strong);
+  --card-bg-hover: transparent;
+}
+
+product-card .product-media,
+.product-card .product-media {
+  background: var(--apx-card-2);
+  border-radius: 0 !important;
+}
+
+.product-card__content {
+  border-top: 1px solid var(--apx-line);
+  padding: 16px 18px 18px;
+  gap: 10px;
+}
+
+/* Card title: body font, not the condensed display face */
+product-card :is(h3, h4, .h3, .h4, .h5, .h6),
+.product-card :is(h3, h4, .h3, .h4, .h5, .h6) {
+  font-family: var(--apx-body) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* No sale badges, no star widgets, no "x sold" noise on cards */
+product-card [class*='badge'],
+.product-card [class*='badge'],
+product-card .rating,
+.product-card .rating,
+product-card [class*='review'],
+.product-card [class*='review'],
+.jdgm-prev-badge,
+.shopify-product-reviews-badge,
+.stamped-product-reviews-badge,
+.loox-rating {
+  display: none !important;
+}
+
+/* Fitment tag: a text block bound to the product metafield custom.fitment_tag.
+   Give it the class apx-fitment (custom liquid) or see the deck for the no-code way. */
+.apx-fitment {
+  display: block;
+  font-family: var(--apx-mono) !important;
+  font-size: 11px !important;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--apx-muted) !important;
+  margin: 0;
+}
+
+/* Swatches: small squares with a hairline. Selected = off-white ring. */
+.swatch {
+  border-radius: var(--apx-radius) !important;
+  border: 1px solid var(--apx-line-strong);
+}
+
+.swatch--pill {
+  border-radius: var(--apx-radius) !important;
+}
+
+input:checked + label .swatch,
+[aria-checked='true'] .swatch,
+.swatch[aria-selected='true'] {
+  outline: 1px solid var(--apx-text);
+  outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Inputs, selects, drawers, popovers
+   -------------------------------------------------------------------------- */
+.field__input,
+input[type='text'],
+input[type='email'],
+input[type='search'],
+input[type='number'],
+select,
+textarea {
+  background: var(--apx-card) !important;
+  border: 1px solid var(--apx-line) !important;
+  border-radius: var(--apx-radius) !important;
+  color: var(--apx-text) !important;
+}
+
+.field__input:focus,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--apx-text) !important;
+  outline: none;
+}
+
+dialog,
+cart-drawer,
+.cart-drawer,
+.search-modal,
+.predictive-search-results__card {
+  background-color: var(--apx-bg);
+  border-color: var(--apx-line) !important;
+  border-radius: var(--apx-radius) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Sections: hairline dividers instead of floating cards + shadows
+   -------------------------------------------------------------------------- */
+.shopify-section + .shopify-section {
+  border-top: 1px solid var(--apx-line);
+}
+
+#header-group .shopify-section + .shopify-section,
+footer .shopify-section + .shopify-section {
+  border-top: 0;
+}
+
+footer {
+  border-top: 1px solid var(--apx-line);
+}
+
+footer a:hover {
+  color: var(--apx-accent);
+}
+
+
+/* --------------------------------------------------------------------------
+   9. APX helper classes for custom-liquid blocks (value strip, spec table,
+      fitment checker, shipping note). Markup is in the copy deck.
+   -------------------------------------------------------------------------- */
+.apx-mono { font-family: var(--apx-mono) !important; }
+.apx-muted { color: var(--apx-muted) !important; }
+
+.apx-num {
+  font-family: var(--apx-mono);
+  font-size: 13px;
+  color: var(--apx-accent);
+}
+
+.apx-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  border-top: 1px solid var(--apx-line);
+  border-bottom: 1px solid var(--apx-line);
+}
+
+.apx-strip > div {
+  padding: 44px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.apx-strip > div + div {
+  border-left: 1px solid var(--apx-line);
+}
+
+@media (max-width: 749px) {
+  .apx-strip > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--apx-line);
+  }
+}
+
+.apx-strip h3 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.apx-strip p {
+  margin: 0;
+  color: var(--apx-muted);
+  line-height: 1.6;
+}
+
+.apx-tag {
+  display: inline-block;
+  font-family: var(--apx-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border: 1px solid var(--apx-line);
+  border-radius: var(--apx-radius);
+  color: var(--apx-muted);
+}
+
+.apx-tag--active {
+  background: var(--apx-accent);
+  border-color: var(--apx-accent);
+  color: #0B0B0C;
+  font-weight: 700;
+}
+
+.apx-spec {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.apx-spec th,
+.apx-spec td {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--apx-line);
+  text-align: left;
+  vertical-align: top;
+  font-family: var(--apx-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.apx-spec th {
+  width: 34%;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--apx-muted);
+}
+
+.apx-fit {
+  background: var(--apx-card);
+  border: 1px solid var(--apx-line);
+  border-radius: var(--apx-radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.apx-fit__opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.apx-fit__opts button {
+  min-width: 76px;
+  height: 44px;
+  padding: 0 12px;
+  background: var(--apx-bg);
+  color: var(--apx-text);
+  border: 1px solid var(--apx-line);
+  border-radius: var(--apx-radius);
+  font-family: var(--apx-mono);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.apx-fit__opts button[aria-pressed='true'] {
+  border-color: var(--apx-accent);
+}
+
+.apx-fit__result {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--apx-line);
+  font-family: var(--apx-mono);
+  font-size: 13px;
+  color: var(--apx-muted);
+}
+
+.apx-fit__result[data-state='yes'],
+.apx-fit__result[data-state='no'] {
+  color: var(--apx-text);
+}
+
+.apx-ship {
+  border: 1px solid var(--apx-line);
+  border-radius: var(--apx-radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.apx-ship strong {
+  font-weight: 600;
+}
+
+.apx-ship span {
+  color: var(--apx-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}

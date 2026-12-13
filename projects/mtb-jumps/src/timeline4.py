@@ -18,7 +18,7 @@ g['m1'] = X.mistake('m1', 1, 'Pulling with your arms', 'ride through your feet a
 g['m2'] = X.mistake('m2', 2, 'Too fast, too soon', 'get clean takeoff timing first')
 g['m3'] = X.mistake('m3', 3, 'Staring at your front tire', 'look ahead to the landing')
 g['t_pedals'] = X.tag('t_pedals', [dict(pt=(994, 668), at=(1260, 820), label='Pedals level')])
-g['t_feet'] = X.tag('t_feet', [dict(pt=(913, 690), at=(1180, 820), label='Push your feet into the transition')])
+g['t_feet'] = X.tag('t_feet', [dict(pt=(913, 690), at=(1120, 840), label='Feet into the transition')])
 g['t_grip'] = X.tag('t_grip', [dict(pt=(786, 429), at=(1150, 300), label='Firm grip, not a death grip')])
 g['t_angle'] = X.tag('t_angle', [dict(pt=(586, 755), at=(900, 900), label='Match the landing angle')])
 for n in (1, 2, 3): g[f'run{n}'] = X.run_tag(f'run{n}', n)

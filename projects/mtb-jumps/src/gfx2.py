@@ -140,8 +140,8 @@ def tag(name, items):
 
 def run_tag(name, n, total=3):
     im = canvas(); d = ImageDraw.Draw(im)
-    tracked(d, (1810, 90), f'RUN {n:02d} / {total:02d}', mont(34, 700), track=0.3, anchor='r')
-    d.rectangle([1810 - 70, 70, 1810, 73], fill=AMBER)
+    tracked(d, (110, 90), f'RUN {n:02d} / {total:02d}', mont(34, 700), track=0.3)
+    d.rectangle([110, 70, 180, 73], fill=AMBER)
     return save(im, name)
 
 

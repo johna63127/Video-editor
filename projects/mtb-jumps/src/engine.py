@@ -27,8 +27,12 @@ TRACK = {
            (4.2, .07, .75), (4.4, 0.0, .80)],
 }
 FPS = 30
+GRADE = ('eq=contrast=1.06:saturation=1.06:gamma=0.98,'
+         'colorbalance=rs=-0.03:gs=0.0:bs=0.035:rm=0.0:bm=-0.01:rh=0.04:gh=0.01:bh=-0.04,'
+         "curves=all='0/0.035 0.25/0.23 0.5/0.5 0.78/0.8 1/0.96',"
+         'vignette=angle=PI/5,noise=alls=5:allf=t')
 W, H = 1920, 1080
-OUT = '/tmp/claude-0/s/472687603859/scratchpad/segs'
+OUT = '/tmp/claude-0/s/472687603859/scratchpad/segs3'
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -124,7 +128,7 @@ def build(s, idx, preview_t=None):
         f.append(f'[{cur}]minterpolate=fps={FPS * k:.4f}:mi_mode={mode}' + (':mc_mode=aobmc:vsbmc=1' if mode == 'mci' else '') +
                  f',setpts={k:.5f}*PTS,fps={FPS}[slow]')
         cur = 'slow'
-    f.append(f"[{cur}]eq=contrast=1.07:saturation=1.32:brightness=0.012,colorbalance=rs=0.045:gs=0.01:bs=-0.045:rm=0.03:bm=-0.03,vignette=angle=PI/6[gr]")
+    f.append(f"[{cur}]" + GRADE + "[gr]")
     cur = 'gr'
     FADE_ONLY = ('profile', 'loose', 'land', 'ladder', 'harsh', 'step', 'title', 'end', 'm1', 'm2', 'm3')
     spans = [(max(0.0, a), min(D, b if b is not None else D)) for (_, a, b) in ovs]
@@ -133,10 +137,10 @@ def build(s, idx, preview_t=None):
         nm = os.path.basename(png)[:-4]
         cont_in = any(abs(bb - a) < 0.02 for j, (aa, bb) in enumerate(spans) if j != i)
         cont_out = any(abs(aa - b) < 0.02 for j, (aa, bb) in enumerate(spans) if j != i)
-        pop = not nm.startswith(FADE_ONLY)
-        fdur = 0.12 if pop else 0.22
+        pop = False
+        fdur = 0.3
         fin = '' if (a <= 0.01 and not pop) or cont_in else f',fade=t=in:st={a:.3f}:d={fdur}:alpha=1'
-        fout = '' if b >= D - 0.01 or cont_out else f',fade=t=out:st={b - 0.15:.3f}:d=0.15:alpha=1'
+        fout = '' if b >= D - 0.01 or cont_out else f',fade=t=out:st={b - 0.3:.3f}:d=0.3:alpha=1'
         f.append(f'[{i + 1}:v]format=rgba{fin}{fout}[o{i}]')
         ypos = f"if(lt(t,{a + 0.16:.3f}),46*({a + 0.16:.3f}-t)/0.16,0)" if pop and not cont_in else '0'
         f.append(f"[{cur}][o{i}]overlay=x=0:y='{ypos}':eval=frame:enable='between(t,{a:.3f},{b:.3f})'[c{i}]")
@@ -146,7 +150,8 @@ def build(s, idx, preview_t=None):
     nat = s.get('nat', False) and speed == 1.0 and freeze is None
     if nat:
         vol = s.get('natvol', 0.35)
-        f.append(f'[0:a]asetpts=PTS-STARTPTS,atrim=0:{Dsrc:.3f},volume={vol},afade=t=in:d=0.06,'
+        afx = s.get('afx', '')
+        f.append(f'[0:a]asetpts=PTS-STARTPTS,atrim=0:{Dsrc:.3f},{afx}volume={vol},afade=t=in:d=0.06,'
                  f'afade=t=out:st={max(0, D - 0.1):.3f}:d=0.1,apad,atrim=0:{D:.3f},aformat=sample_rates=48000:channel_layouts=stereo[a]')
     else:
         f.append(f'anullsrc=r=48000:cl=stereo,atrim=0:{D:.3f}[a]')

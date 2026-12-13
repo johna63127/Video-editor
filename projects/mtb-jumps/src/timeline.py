@@ -8,59 +8,59 @@ def C(name, *a, **k): g[name] = Gx.callout(name, *a, **k); return g[name]
 # ---------- graphics ----------
 g['title'] = Gx.title_card('title')
 g['loc'] = Gx.location_tag('loc')
-for i, s in enumerate(['FEELING SKETCHY?', 'CASING LANDINGS?', 'BIKE DOING ITS OWN THING?']):
+for i, s in enumerate(['FEELING *SKETCHY?* 😬', 'CASING *LANDINGS?* 💀', 'BIKE DOING ITS *OWN THING?* 🤔']):
     g[f'q{i}'] = Gx.chip(f'q{i}', s)
-C('csc', 'CONSISTENT · SMOOTH · CONFIDENT')
-C('notbrute', 'NOT BRUTE STRENGTH. NOT CRAZY SPEED.')
-C('tbh', 'TIMING · BODY POSITION · HABITS')
-C('small', 'SMALL FEATURES FIRST', 'so the big ones feel normal')
+C('csc', '*CONSISTENT* · SMOOTH · CONFIDENT')
+C('notbrute', 'NOT ~BRUTE STRENGTH~. NOT ~CRAZY SPEED~.')
+C('tbh', '*TIMING* · *BODY POSITION* · *HABITS* 🧠')
+C('small', '*SMALL FEATURES* FIRST', 'so the big ones feel normal')
 for n, t in [(1, 'SPEED CONTROL\n& PUMPING'), (2, 'ATTACKING\nTHE LIP'), (3, 'MID-AIR CALM\n& THE LANDING'), (4, 'PROGRESS WITHOUT\nTHE SKETCHY MOMENTS')]:
     g[f'step{n}'] = Gx.step_card(f'step{n}', n, t)
 for s in range(4): g[f'prof{s}'] = Gx.jump_profile(f'profile{s}', s)
 for s in range(2): g[f'loose{s}'] = Gx.loose_stiff(f'loose{s}', s)
 for s in range(2): g[f'land{s}'] = Gx.landing_angle(f'land{s}', s)
 for s in range(3): g[f'lad{s}'] = Gx.ladder(f'ladder{s}', s)
-C('mess', 'MISTAKE #1 HAPPENS BEFORE THE JUMP', 'speed + pumping')
-C('rollers', 'USE THE ROLLERS TO SET YOUR SPEED')
-C('mash', "DON'T MASH THE PEDALS INTO THE LIP", 'unless a flat run-in calls for it')
-C('momentum', 'LET MOMENTUM DO THE WORK')
-C('eyes', 'EYES UP — DOWN THE LINE')
+C('mess', 'PEOPLE MESS UP *BEFORE THE JUMP* 👀', 'speed + pumping')
+C('rollers', 'USE THE *ROLLERS* TO SET YOUR SPEED')
+C('mash', "~DON'T~ MASH THE PEDALS INTO THE LIP ❌", 'unless a flat run-in calls for it')
+C('momentum', 'LET *MOMENTUM* DO THE WORK')
+C('eyes', '*EYES UP* 👀 DOWN THE LINE')
 C('loose_track', 'STAY LOOSE', 'so the bike tracks straight')
-g['pedals'] = Gx.pointer('pedals', [dict(pt=(994, 668), at=(1240, 800), label='PEDALS LEVEL'),
-                                     dict(pt=(1010, 700), at=(1240, 930), label='STRONG FOOT FORWARD', kind='line')])
-g['cranks'] = Gx.callout('cranks', 'CRANKS PARALLEL TO THE GROUND', 'set it BEFORE the transition', pos='tl')
-C('clicks', 'WHERE PROGRESSION CLICKS... OR STALLS')
-g['yank'] = Gx.pointer('yank', [dict(pt=(903, 410), at=(1150, 300), label='YANKING THE BARS = BUCKED / LOOP OUT', color=Gx.RED)])
+g['pedals'] = Gx.pointer('pedals', [dict(pt=(994, 668), at=(1240, 800), label='*PEDALS LEVEL*'),
+                                     dict(pt=(1010, 700), at=(1240, 930), label='STRONG FOOT FORWARD 💪', kind='line')])
+g['cranks'] = Gx.callout('cranks', 'CRANKS *PARALLEL* TO THE GROUND', 'set it before the transition', pos='tl')
+C('clicks', 'WHERE IT *CLICKS*... OR ~STALLS~')
+g['yank'] = Gx.pointer('yank', [dict(pt=(903, 410), at=(1150, 300), label='~YANKING THE BARS~ = BUCKED 💀', color=Gx.RED)])
 g['pushfeet'] = Gx.pointer('pushfeet', [dict(pt=(913, 690), at=(913, 470), kind='arrow'),
-                                         dict(pt=(0, 0), at=(1130, 560), label='PUSH YOUR FEET INTO THE TRANSITION', kind='line')])
+                                         dict(pt=(0, 0), at=(1130, 560), label='*PUSH YOUR FEET* INTO IT', kind='line')])
 g['extend'] = Gx.pointer('extend', [dict(pt=(1000, 380), at=(1000, 620), kind='arrow'),
-                                     dict(pt=(0, 0), at=(1130, 560), label='...THEN EXTEND AS THE LIP LIFTS YOU', kind='line')])
-C('pushext', 'PUSH → EXTEND')
-g['chest'] = Gx.pointer('chest', [dict(pt=(1057, 262), at=(1300, 200), label='CHEST UP'),
-                                   dict(pt=(951, 600), at=(1300, 820), label='CENTERED OVER THE BB')])
-C('arc', 'LET THE JUMP SHAPE YOUR ARC')
-C('bent', 'KNEES & ELBOWS BENT + ACTIVE')
-C('connected', 'STAY CONNECTED TO THE BIKE')
-C('decided', 'THE WORK IS DONE AT THE LIP')
-g['calm'] = Gx.pointer('calm', [dict(pt=(786, 429), at=(1180, 330), label='FIRM GRIP — NOT A DEATH GRIP')],
-                       header='STAY CALM. NO FLAILING.')
+                                     dict(pt=(0, 0), at=(1130, 560), label='THEN *EXTEND* AS IT LIFTS YOU', kind='line')])
+C('pushext', '*PUSH* → *EXTEND*')
+g['chest'] = Gx.pointer('chest', [dict(pt=(1057, 262), at=(1300, 200), label='*CHEST UP*'),
+                                   dict(pt=(951, 600), at=(1300, 820), label='CENTERED OVER *THE BB*')])
+C('arc', 'LET THE JUMP *SHAPE YOUR ARC*')
+C('bent', 'KNEES & ELBOWS *BENT + ACTIVE*')
+C('connected', 'STAY *CONNECTED* TO THE BIKE')
+C('decided', 'THE WORK IS DONE *AT THE LIP*')
+g['calm'] = Gx.pointer('calm', [dict(pt=(786, 429), at=(1180, 330), label='FIRM GRIP, *NOT A DEATH GRIP*')],
+                       header='STAY CALM. NO FLAILING 😤')
 g['spot'] = Gx.pointer('spot', [dict(pt=(560, 560), at=(870, 200), kind='arrow'),
-                                 dict(pt=(0, 0), at=(1060, 200), label='SPOT YOUR LANDING EARLY', kind='line')])
-C('match', 'MATCH THE LANDING ANGLE')
-g['susp'] = Gx.pointer('susp', [dict(pt=(1099, 340), at=(1340, 250), label='LEGS'),
-                                 dict(pt=(729, 448), at=(330, 300), label='ARMS', anchor='r')],
+                                 dict(pt=(0, 0), at=(1060, 200), label='*SPOT YOUR LANDING* EARLY 👀', kind='line')])
+C('match', 'MATCH THE *LANDING ANGLE*')
+g['susp'] = Gx.pointer('susp', [dict(pt=(1099, 340), at=(1340, 250), label='*LEGS*'),
+                                 dict(pt=(729, 448), at=(330, 300), label='*ARMS*', anchor='r')],
                        header='ARMS + LEGS = EXTRA SUSPENSION')
-C('quiet', 'QUIET LANDING = SPEED + TRAJECTORY DIALED')
+C('quiet', '*QUIET LANDING* = YOU DIALED IT ✅')
 for k in range(4):
     g[f'harsh{k}'] = Gx.list_card(f'harsh{k}', 'LANDING HARSH?', ['DIAL IT BACK', 'CHECK YOUR SPEED', 'RE-RUN UNTIL IT FEELS QUIET'], k)
-C('onceno', "CLEARED IT ONCE, BARELY HANGING ON?", 'that is not the time to move up', color=Gx.RED)
+C('onceno', "CLEARED IT ONCE, ~BARELY HANGING ON?~", "that's not the time to move up", color=Gx.RED)
 for n in (1, 2, 3): g[f'rep{n}'] = Gx.rep_tag(f'rep{n}', n)
-C('scr', 'SMOOTH · CONTROLLED · RELAXED')
-C('l1', '1 · SMALL ROLLERS')
-C('l2', '2 · SMALL TABLETOPS', "mistakes don't punish as hard")
-C('consist', 'CONSISTENCY FIRST', 'style, tricks & gaps come easier after')
-C('baseline', 'LOCK IN YOUR BASELINE FORM')
-g['m0'] = Gx.chip('m0', '3 BIGGEST MISTAKES', y=430, color=Gx.RED, size=110)
+C('scr', '*SMOOTH* · *CONTROLLED* · *RELAXED*')
+C('l1', '1. *SMALL ROLLERS*')
+C('l2', '2. *SMALL TABLETOPS*', "mistakes don't punish as hard")
+C('consist', '*CONSISTENCY* FIRST 🎯', 'style, tricks & gaps come easier after')
+C('baseline', 'LOCK IN YOUR *BASELINE FORM* 🔒'.replace(' 🔒',''))
+g['m0'] = Gx.chip('m0', '~3 BIGGEST MISTAKES~ ⚠️', y=430, color=Gx.RED, size=120)
 g['m1'] = Gx.mistake_card('m1', 1, 'PULLING WITH\nYOUR ARMS', 'RIDE THROUGH YOUR FEET & LEGS')
 g['m2'] = Gx.mistake_card('m2', 2, 'TOO FAST,\nTOO SOON', 'GET CLEAN TAKEOFF TIMING FIRST')
 g['m3'] = Gx.mistake_card('m3', 3, 'STARING AT YOUR\nFRONT TIRE', 'LOOK AHEAD TO THE LANDING')

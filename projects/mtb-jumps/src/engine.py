@@ -124,12 +124,22 @@ def build(s, idx, preview_t=None):
         f.append(f'[{cur}]minterpolate=fps={FPS * k:.4f}:mi_mode={mode}' + (':mc_mode=aobmc:vsbmc=1' if mode == 'mci' else '') +
                  f',setpts={k:.5f}*PTS,fps={FPS}[slow]')
         cur = 'slow'
-    for i, (png, a, b) in enumerate(ovs):
-        a = max(0.0, a); b = min(D, b if b is not None else D)
-        fin = '' if a <= 0.01 else f',fade=t=in:st={a:.3f}:d=0.25:alpha=1'
-        fout = '' if b >= D - 0.01 else f',fade=t=out:st={b - 0.25:.3f}:d=0.25:alpha=1'
+    f.append(f"[{cur}]eq=contrast=1.07:saturation=1.32:brightness=0.012,colorbalance=rs=0.045:gs=0.01:bs=-0.045:rm=0.03:bm=-0.03,vignette=angle=PI/6[gr]")
+    cur = 'gr'
+    FADE_ONLY = ('profile', 'loose', 'land', 'ladder', 'harsh', 'step', 'title', 'end', 'm1', 'm2', 'm3')
+    spans = [(max(0.0, a), min(D, b if b is not None else D)) for (_, a, b) in ovs]
+    for i, (png, a0, b0) in enumerate(ovs):
+        a, b = spans[i]
+        nm = os.path.basename(png)[:-4]
+        cont_in = any(abs(bb - a) < 0.02 for j, (aa, bb) in enumerate(spans) if j != i)
+        cont_out = any(abs(aa - b) < 0.02 for j, (aa, bb) in enumerate(spans) if j != i)
+        pop = not nm.startswith(FADE_ONLY)
+        fdur = 0.12 if pop else 0.22
+        fin = '' if (a <= 0.01 and not pop) or cont_in else f',fade=t=in:st={a:.3f}:d={fdur}:alpha=1'
+        fout = '' if b >= D - 0.01 or cont_out else f',fade=t=out:st={b - 0.15:.3f}:d=0.15:alpha=1'
         f.append(f'[{i + 1}:v]format=rgba{fin}{fout}[o{i}]')
-        f.append(f"[{cur}][o{i}]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[c{i}]")
+        ypos = f"if(lt(t,{a + 0.16:.3f}),46*({a + 0.16:.3f}-t)/0.16,0)" if pop and not cont_in else '0'
+        f.append(f"[{cur}][o{i}]overlay=x=0:y='{ypos}':eval=frame:enable='between(t,{a:.3f},{b:.3f})'[c{i}]")
         cur = f'c{i}'
     f.append(f'[{cur}]format=yuv420p[v]')
     # audio

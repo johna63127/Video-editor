@@ -22,4 +22,6 @@ Your intro says "over the next nine minutes". With this cut, say **"in the next 
 - There's no footage of riding stiff, so the loose vs stiff comparison is a diagram, not a fake clip.
 - Next shoot, to make a 9-minute version possible: 3–4 takes per feature (side angle in slow-mo + follow cam + POV), one deliberately stiff run for comparison, and talking-to-camera shots at each step.
 
+Style: vlog look based on the reference (Luke Helmer, "I Tested 1 Star Vs. 5 Star Bike Parks!"): warm, punchy grade, big outlined text with yellow keywords + emojis that pops in, red circles/arrows on freeze-frames, whoosh/pop/shutter SFX.
+
 Music: Mixkit Stock Music Free License ("Hip-Hop Beat", Mauro Urbina; "Like a Loop Machine", Michael Ramir C.; "Hip Hop 02", Lily J), mixed low as a bed under the voice.

@@ -97,11 +97,11 @@ def chapter(name, num, title):
     return save(im, name, grad=True)
 
 
-def title(name):
+def title(name, big='HOW TO JUMP', sub='SMOOTH · CONSISTENT · CONFIDENT'):
     im = canvas(); d = ImageDraw.Draw(im)
     tracked(d, (W / 2, 380), '404.CARVON', mont(34, 500), fill=SOFT, track=0.5, anchor='m')
-    tracked(d, (W / 2, 450), 'HOW TO JUMP', mont(150, 800), track=0.06, anchor='m')
-    tracked(d, (W / 2, 625), 'SMOOTH · CONSISTENT · CONFIDENT', mont(40, 700), fill=AMBER, track=0.3, anchor='m')
+    tracked(d, (W / 2, 450), big, mont(150, 800), track=0.06, anchor='m')
+    tracked(d, (W / 2, 625), sub, mont(40, 700), fill=AMBER, track=0.3, anchor='m')
     return save(im, name, cdim=True)
 
 

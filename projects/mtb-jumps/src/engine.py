@@ -33,7 +33,7 @@ GRADE = ('eq=contrast=1.06:saturation=1.06:gamma=0.98,'
          "curves=all='0/0.035 0.25/0.23 0.5/0.5 0.78/0.8 1/0.96',"
          'vignette=angle=PI/5,noise=alls=5:allf=t')
 W, H = 1920, 1080
-OUT = '/tmp/claude-0/s/472687603859/scratchpad/segs6'
+OUT = os.environ.get('SEGS', '/tmp/claude-0/s/472687603859/scratchpad/segs6')
 os.makedirs(OUT, exist_ok=True)
 
 

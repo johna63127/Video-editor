@@ -1,0 +1,58 @@
+Assets for "How to Jump Farther" (404.carvon). Every image, where it came from, and its license.
+Photos: Wikimedia Commons (free licenses). CC BY / CC BY-SA need credit: paste the CREDITS block below into the YouTube description.
+Cutouts (cutout_*.png) are background-removed versions of the photo with the same subject (rembg, isnet-general-use).
+
+== OWN FOOTAGE ==
+own_frame_rider-with-bike-at-lip.png | frame at 2.3s of IMG_8920.mov (your clip) | yours
+own_cutout_rider-with-bike-at-lip.png | background removed from the frame above | yours
+
+== PHOTOS (Wikimedia Commons) ==
+photo_pump-track-rollers.jpg | https://commons.wikimedia.org/wiki/File:Bicycle_pump_track_-_geograph.org.uk_-_7352017.jpg | author: Jim Smillie | license: CC BY-SA 2.0
+photo_mtb-handlebar-brake-levers.jpg | https://commons.wikimedia.org/wiki/File:Santa_Cruz_2013_Tallboy_Al_17.jpg | author: Ukexpat | license: CC BY-SA 3.0
+photo_suspension-fork-marzocchi-bomber.jpg | https://commons.wikimedia.org/wiki/File:Marzocchi_Bomber_MX_Comp_Mountain_bike_fork.jpg | author: Kozuch | license: CC BY-SA 4.0
+photo_flat-platform-pedals.jpg | https://commons.wikimedia.org/wiki/File:Nylon_Composite_MTB_Wide_Flat_Platform_Pedals.jpg | author: JaredMcKenzie | license: CC0
+cutout_flat-platform-pedals.png | https://commons.wikimedia.org/wiki/File:Nylon_Composite_MTB_Wide_Flat_Platform_Pedals.jpg | author: JaredMcKenzie | license: CC0
+photo_mtb-tire-tread.jpg | https://commons.wikimedia.org/wiki/File:Mountain_bike_tyre_tread_maxxis_assegai.jpg | author: Alextredz | license: CC BY-SA 4.0
+photo_rear-shock-coil.jpg | https://commons.wikimedia.org/wiki/File:Mountain_bike_suspension_rear_ohlins_shock.jpg | author: Alextredz | license: CC BY-SA 4.0
+photo_disc-brake-rotor.jpg | https://commons.wikimedia.org/wiki/File:Magura_Julie_disk_brake_rotor_160_mm.jpg | author: Petar Milošević | license: CC BY-SA 4.0
+cutout_disc-brake-rotor.png | https://commons.wikimedia.org/wiki/File:Magura_Julie_disk_brake_rotor_160_mm.jpg | author: Petar Milošević | license: CC BY-SA 4.0
+photo_spirit-level.jpg | https://commons.wikimedia.org/wiki/File:Tool-level.jpg | author: Evan-Amos | license: Public domain
+cutout_spirit-level.png | https://commons.wikimedia.org/wiki/File:Tool-level.jpg | author: Evan-Amos | license: Public domain
+photo_isaac-newton-kneller-1689.jpg | https://commons.wikimedia.org/wiki/File:GodfreyKneller-IsaacNewton-1689.jpg | author: Godfrey Kneller | license: Public domain
+cutout_isaac-newton.png | https://commons.wikimedia.org/wiki/File:GodfreyKneller-IsaacNewton-1689.jpg | author: Godfrey Kneller | license: Public domain
+photo_muybridge-standing-broad-jump-1887.jpg | https://commons.wikimedia.org/wiki/File:Man_in_pelvis_cloth_jumping,_standing_broad_jump_(rbm-QP301M8-1887-163).jpg | author: Muybridge, Eadweard, 1830-1904 | license: Public domain
+muybridge crop: top row of the plate only (Eadweard Muybridge, Animal Locomotion, 1887).
+
+== MEMES (Imgflip templates) ==
+Not free-licensed. Used briefly as commentary/parody, which is common on YouTube but is a fair-use judgement, not a license.
+Picked only templates of cartoons, animals, or public figures (Drake, Jenna Fischer, Martin Scorsese, Eric Andre): no private people, no minors.
+meme_drake-hotline-bling.jpg | Drake Hotline Bling | https://imgflip.com/memetemplate/181913649 | image: https://i.imgflip.com/30b1gx.jpg | 1200x1200
+meme_theyre-the-same-picture.jpg | They're The Same Picture | https://imgflip.com/memetemplate/180190441 | image: https://i.imgflip.com/2za3u1.jpg | 1363x1524
+meme_surprised-pikachu.jpg | Surprised Pikachu | https://imgflip.com/memetemplate/155067746 | image: https://i.imgflip.com/2kbn1e.jpg | 1893x1893
+meme_absolute-cinema.jpg | Absolute Cinema | https://imgflip.com/memetemplate/505705955 | image: https://i.imgflip.com/8d317n.png | 936x725
+meme_inhaling-seagull.jpg | Inhaling Seagull | https://imgflip.com/memetemplate/114585149 | image: https://i.imgflip.com/1w7ygt.jpg | 1269x2825
+meme_who-killed-hannibal.jpg | Who Killed Hannibal | https://imgflip.com/memetemplate/135678846 | image: https://i.imgflip.com/28s2gu.jpg | 1280x1440
+meme_monkey-puppet.jpg | Monkey Puppet | https://imgflip.com/memetemplate/148909805 | image: https://i.imgflip.com/2gnnjh.jpg | 923x768
+meme_buff-doge-vs-cheems.jpg | Buff Doge vs. Cheems | https://imgflip.com/memetemplate/247375501 | image: https://i.imgflip.com/43a45p.png | 937x720
+
+== SKIPPED (and why) ==
+Freeride-jump.jpg, Airstyle.jpg, Rider on Maine Line Trail at Mt. Abram Bike Park.jpg: photos of private people (riders), rule: no private people.
+Overlook double.jpg: a double jump, not a tabletop: wrong for the line; tabletop shown with a coded diagram instead.
+Pump Track at Smith Field / Leavenworth Pump Track: people (possibly minors) in frame / download failed.
+2018 Diving Boys 3m springboard: minors.
+Coil spring (train), bike-fall meme (500px), This Is Fine (580px), Two Buttons (600px), Panik Kalm Panik (640px): off-topic or under ~800px wide.
+Distracted Boyfriend, Hide the Pain Harold, Disaster Girl, I Bet He's Thinking: private people / a minor.
+
+== CREDITS (paste into the YouTube description) ==
+- Bicycle pump track - geograph.org.uk - 7352017.jpg by Jim Smillie (CC BY-SA 2.0), Wikimedia Commons
+- Magura Julie disk brake rotor 160 mm.jpg by Petar Milošević (CC BY-SA 4.0), Wikimedia Commons
+- Marzocchi Bomber MX Comp Mountain bike fork.jpg by Kozuch (CC BY-SA 4.0), Wikimedia Commons
+- Mountain bike suspension rear ohlins shock.jpg by Alextredz (CC BY-SA 4.0), Wikimedia Commons
+- Mountain bike tyre tread maxxis assegai.jpg by Alextredz (CC BY-SA 4.0), Wikimedia Commons
+- Santa Cruz 2013 Tallboy Al 17.jpg by Ukexpat (CC BY-SA 3.0), Wikimedia Commons
+- Isaac Newton portrait (Godfrey Kneller, 1689) and Eadweard Muybridge, Animal Locomotion (1887): public domain.
+- Music: Mixkit Stock Music Free License.
+
+FONTS (src/fonts)
+fonts/Montserrat-wght.ttf  Montserrat variable font, Google Fonts (github.com/google/fonts, ofl/montserrat). SIL Open Font License 1.1.
+Meme text uses Inter Bold (system font, SIL OFL 1.1).

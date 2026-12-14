@@ -1,0 +1,518 @@
+[
+ {
+  "card": "html:h_farther",
+  "start": {
+   "word": "want"
+  },
+  "end": {
+   "word": "think"
+  }
+ },
+ {
+  "card": "cards/meme_drake.png",
+  "kind": "meme",
+  "start": {
+   "word": "answer"
+  },
+  "end": {
+   "word": "isnt"
+  },
+  "side": "L"
+ },
+ {
+  "card": "cards/own_bike.png",
+  "kind": "photo",
+  "start": {
+   "word": "load"
+  },
+  "end": {
+   "word": "fixing"
+  },
+  "side": "R"
+ },
+ {
+  "card": "html:h_twocurves",
+  "start": {
+   "word": "two"
+  },
+  "end": {
+   "word": "down"
+  },
+  "marks": {
+   "takeoff": {
+    "word": "takeoff"
+   },
+   "landing": {
+    "word": "landing"
+   }
+  }
+ },
+ {
+  "card": "html:h_check2",
+  "start": {
+   "word": "right"
+  },
+  "end": {
+   "word": "fighting"
+  },
+  "marks": {
+   "body": {
+    "word": "centered"
+   }
+  }
+ },
+ {
+  "card": "html:h_tabletop",
+  "start": {
+   "word": "small"
+  },
+  "end": {
+   "word": "deck"
+  },
+  "marks": {
+   "short": {
+    "word": "short"
+   },
+   "deck": {
+    "word": "deck"
+   }
+  }
+ },
+ {
+  "card": "html:h_ch1",
+  "kind": "chapter",
+  "start": {
+   "word": "speed"
+  },
+  "end": {
+   "word": "else"
+  }
+ },
+ {
+  "card": "html:h_speedarcs",
+  "start": {
+   "word": "too"
+  },
+  "end": {
+   "word": "gradually"
+  },
+  "marks": {
+   "slow": {
+    "word": "slow"
+   },
+   "fast": {
+    "word": "fast"
+   },
+   "sweet": {
+    "word": "find"
+   }
+  }
+ },
+ {
+  "card": "cards/pumptrack.png",
+  "kind": "photo",
+  "start": {
+   "word": "pump"
+  },
+  "end": {
+   "word": "speed"
+  },
+  "side": "R"
+ },
+ {
+  "card": "cards/meme_same.png",
+  "kind": "meme",
+  "start": {
+   "word": "same"
+  },
+  "end": {
+   "word": "out"
+  },
+  "side": "L"
+ },
+ {
+  "card": "cards/brakes.png",
+  "kind": "photo",
+  "start": {
+   "word": "braking"
+  },
+  "end": {
+   "word": "face"
+  },
+  "side": "R"
+ },
+ {
+  "card": "cards/fork.png",
+  "kind": "photo",
+  "start": {
+   "word": "compresses"
+  },
+  "end": {
+   "word": "lip"
+  },
+  "side": "L"
+ },
+ {
+  "card": "html:h_ch2",
+  "kind": "chapter",
+  "start": {
+   "word": "before"
+  },
+  "end": {
+   "word": "position"
+  }
+ },
+ {
+  "card": "html:h_weight",
+  "start": {
+   "word": "weight"
+  },
+  "end": {
+   "word": "nosedive"
+  },
+  "marks": {
+   "fwd": {
+    "word": "weight"
+   }
+  }
+ },
+ {
+  "card": "cards/pedals.png",
+  "kind": "photo",
+  "start": {
+   "word": "heels"
+  },
+  "end": {
+   "word": "lip"
+  },
+  "side": "R"
+ },
+ {
+  "card": "html:h_ch3",
+  "kind": "chapter",
+  "start": {
+   "word": "now"
+  },
+  "end": {
+   "word": "preload"
+  }
+ },
+ {
+  "card": "cards/muybridge.png",
+  "kind": "photo",
+  "start": {
+   "word": "jumping"
+  },
+  "end": {
+   "word": "first"
+  },
+  "side": "C"
+ },
+ {
+  "card": "cards/tire.png",
+  "kind": "photo",
+  "start": {
+   "word": "youre"
+  },
+  "end": {
+   "word": "then"
+  },
+  "side": "R"
+ },
+ {
+  "card": "html:h_steps",
+  "start": {
+   "word": "extend"
+  },
+  "end": {
+   "word": "lip"
+  },
+  "marks": {
+   "extend": {
+    "word": "extend"
+   },
+   "lip": {
+    "word": "lip"
+   }
+  }
+ },
+ {
+  "card": "html:h_lift",
+  "start": {
+   "word": "curve"
+  },
+  "end": {
+   "word": "it"
+  },
+  "marks": {
+   "lift": {
+    "word": "lift"
+   }
+  }
+ },
+ {
+  "card": "html:h_timing",
+  "start": {
+   "word": "too"
+  },
+  "end": {
+   "word": "you"
+  },
+  "marks": {
+   "early": {
+    "word": "early"
+   },
+   "late": {
+    "word": "late"
+   }
+  }
+ },
+ {
+  "card": "html:h_ch4",
+  "kind": "chapter",
+  "start": {
+   "word": "at"
+  },
+  "end": {
+   "word": "pop"
+  }
+ },
+ {
+  "card": "html:h_legsarms",
+  "start": {
+   "word": "from"
+  },
+  "end": {
+   "word": "arms",
+   "offset": 0.35
+  },
+  "marks": {
+   "arms": {
+    "word": "arms"
+   }
+  }
+ },
+ {
+  "card": "html:h_yank",
+  "start": {
+   "word": "yanking"
+  },
+  "end": {
+   "word": "front"
+  },
+  "marks": {
+   "front": {
+    "word": "lifts"
+   }
+  }
+ },
+ {
+  "card": "cards/meme_pikachu.png",
+  "kind": "meme",
+  "start": {
+   "word": "thats",
+   "after": "front"
+  },
+  "end": {
+   "word": "out"
+  },
+  "side": "R"
+ },
+ {
+  "card": "cards/level.png",
+  "kind": "photo",
+  "start": {
+   "word": "both"
+  },
+  "end": {
+   "word": "level"
+  },
+  "side": "R"
+ },
+ {
+  "card": "cards/meme_cinema.png",
+  "kind": "meme",
+  "start": {
+   "word": "here"
+  },
+  "end": {
+   "word": "speed"
+  },
+  "side": "L"
+ },
+ {
+  "card": "html:h_ch5",
+  "kind": "chapter",
+  "start": {
+   "word": "in"
+  },
+  "end": {
+   "word": "bend",
+   "at": "start"
+  }
+ },
+ {
+  "card": "cards/newton.png",
+  "kind": "photo",
+  "start": {
+   "word": "because"
+  },
+  "end": {
+   "word": "way"
+  },
+  "side": "R"
+ },
+ {
+  "card": "html:h_ch6",
+  "kind": "chapter",
+  "start": {
+   "word": "for"
+  },
+  "end": {
+   "word": "bike"
+  }
+ },
+ {
+  "card": "cards/soak.png",
+  "kind": "photo",
+  "start": {
+   "word": "soak"
+  },
+  "end": {
+   "word": "suspension"
+  },
+  "side": "L"
+ },
+ {
+  "card": "html:h_downslope",
+  "start": {
+   "word": "why"
+  },
+  "end": {
+   "word": "momentum"
+  },
+  "marks": {
+   "flat": {
+    "word": "flat"
+   }
+  }
+ },
+ {
+  "card": "cards/meme_seagull.png",
+  "kind": "meme",
+  "start": {
+   "word": "whole"
+  },
+  "end": {
+   "word": "knees"
+  },
+  "side": "R"
+ },
+ {
+  "card": "cards/disc.png",
+  "kind": "photo",
+  "start": {
+   "word": "stay"
+  },
+  "end": {
+   "word": "straight"
+  },
+  "side": "R"
+ },
+ {
+  "card": "html:h_ch7",
+  "kind": "chapter",
+  "start": {
+   "word": "straight",
+   "at": "end",
+   "offset": 0.25
+  },
+  "end": {
+   "word": "casing",
+   "at": "start",
+   "offset": -0.15
+  }
+ },
+ {
+  "card": "cards/meme_hannibal.png",
+  "kind": "meme",
+  "start": {
+   "word": "case"
+  },
+  "end": {
+   "word": "let"
+  },
+  "side": "R"
+ },
+ {
+  "card": "cards/meme_monkey.png",
+  "kind": "meme",
+  "start": {
+   "word": "scrub"
+  },
+  "end": {
+   "word": "runin"
+  },
+  "side": "R"
+ },
+ {
+  "card": "cards/meme_doge.png",
+  "kind": "meme",
+  "start": {
+   "word": "keep"
+  },
+  "end": {
+   "word": "soft"
+  },
+  "side": "L"
+ },
+ {
+  "card": "html:h_recap",
+  "start": {
+   "word": "so"
+  },
+  "end": {
+   "word": "landing"
+  },
+  "marks": {
+   "r1": {
+    "word": "speed"
+   },
+   "r2": {
+    "word": "centered"
+   },
+   "r3": {
+    "word": "preload"
+   },
+   "r4": {
+    "word": "loose"
+   },
+   "r5": {
+    "word": "match"
+   }
+  }
+ },
+ {
+  "card": "html:h_fiveruns",
+  "start": {
+   "word": "five"
+  },
+  "end": {
+   "word": "for"
+  },
+  "marks": {
+   "add": {
+    "word": "add"
+   }
+  }
+ },
+ {
+  "card": "html:h_comment",
+  "start": {
+   "word": "comment"
+  },
+  "end": {
+   "word": "one"
+  }
+ }
+]

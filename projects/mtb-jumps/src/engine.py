@@ -33,7 +33,7 @@ GRADE = ('eq=contrast=1.06:saturation=1.06:gamma=0.98,'
          "curves=all='0/0.035 0.25/0.23 0.5/0.5 0.78/0.8 1/0.96',"
          'vignette=angle=PI/5,noise=alls=5:allf=t')
 W, H = 1920, 1080
-OUT = '/tmp/claude-0/s/472687603859/scratchpad/segs5'
+OUT = '/tmp/claude-0/s/472687603859/scratchpad/segs6'
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -67,13 +67,76 @@ def track_at(key, t):
 
 
 def shot_dur(s):
+    if s.get('panels'):
+        return fr(s['dur'])
     if s.get('freeze') is not None:
         return fr(s['dur'])
     return fr((s['out'] - s['ss']) / s.get('speed', 1.0))
 
 
+def overlay_chain(f, ovs, D, cur, base):
+    spans = [(max(0.0, a), min(D, b if b is not None else D)) for (_, a, b) in ovs]
+    for i, (png, a0, b0) in enumerate(ovs):
+        a, b = spans[i]
+        cont_in = any(abs(bb - a) < 0.02 for j, (aa, bb) in enumerate(spans) if j != i)
+        cont_out = any(abs(aa - b) < 0.02 for j, (aa, bb) in enumerate(spans) if j != i)
+        fin = '' if a <= 0.01 or cont_in else f',fade=t=in:st={a:.3f}:d=0.3:alpha=1'
+        fout = '' if b >= D - 0.01 or cont_out else f',fade=t=out:st={b - 0.3:.3f}:d=0.3:alpha=1'
+        f.append(f'[{base + i}:v]format=rgba{fin}{fout}[o{i}]')
+        f.append(f"[{cur}][o{i}]overlay=x=0:y=0:eval=frame:enable='between(t,{a:.3f},{b:.3f})'[c{i}]")
+        cur = f'c{i}'
+    return cur
+
+
+def build_panels(s, idx):
+    """side-by-side split screen of n clips, all running for the shot duration"""
+    P = s['panels']; n = len(P); gap = 8
+    PW = ((W - gap * (n - 1)) // n) // 2 * 2
+    D = shot_dur(s)
+    args = ['ffmpeg', '-v', 'error', '-y']
+    for p in P:
+        args += ['-ss', f"{p['ss']:.3f}", '-i', SRC[p['src']][0]]
+    ovs = s.get('ov', [])
+    for (png, a, b) in ovs:
+        args += ['-loop', '1', '-framerate', str(FPS), '-t', f'{D:.3f}', '-i', png]
+    f = [f'color=black:s={W}x{H}:r={FPS}:d={D:.3f}[bg0]']
+    for i, p in enumerate(P):
+        sp = p.get('speed', 1.0); z = p.get('z', 1.0)
+        cx, cy = p.get('cx', 0.5), p.get('cy', 0.5)
+        Ns = max(int(round(D * sp * FPS)), 1)
+        c = (f'[{i}:v]setpts=PTS-STARTPTS,fps={FPS},trim=end_frame={Ns},'
+             f'scale=w={int(PW * z)}:h={int(H * z)}:force_original_aspect_ratio=increase:flags=lanczos,'
+             f'crop={PW}:{H}:(iw-{PW})*{cx}:(ih-{H})*{cy},setsar=1')
+        if sp != 1.0:
+            k = 1.0 / sp
+            c += f',minterpolate=fps={FPS * k:.4f}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,setpts={k:.5f}*PTS,fps={FPS}'
+        f.append(c + f',trim=end_frame={int(round(D * FPS))}[p{i}]')
+    cur = 'bg0'
+    for i in range(n):
+        f.append(f'[{cur}][p{i}]overlay=x={i * (PW + gap)}:y=0:eof_action=pass[bg{i + 1}]')
+        cur = f'bg{i + 1}'
+    f.append(f'[{cur}]' + GRADE + '[gr]')
+    cur = overlay_chain(f, ovs, D, 'gr', n)
+    f.append(f'[{cur}]format=yuv420p[v]')
+    ap = s.get('natpanel')
+    if ap is not None and P[ap].get('speed', 1.0) == 1.0:
+        f.append(f'[{ap}:a]asetpts=PTS-STARTPTS,atrim=0:{D:.3f},volume={s.get("natvol", 0.6)},afade=t=in:d=0.06,'
+                 f'afade=t=out:st={max(0, D - 0.1):.3f}:d=0.1,apad,atrim=0:{D:.3f},aformat=sample_rates=48000:channel_layouts=stereo[a]')
+    else:
+        f.append(f'anullsrc=r=48000:cl=stereo,atrim=0:{D:.3f}[a]')
+    script = f'{OUT}/s{idx:03d}.fg'
+    open(script, 'w').write(';'.join(f))
+    out = f'{OUT}/s{idx:03d}.mp4'
+    args += ['-filter_complex_script', script, '-map', '[v]', '-map', '[a]', '-t', f'{D:.3f}', '-r', str(FPS),
+             '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-g', '60',
+             '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-video_track_timescale', '15360', out]
+    return args, out
+
+
 def build(s, idx, preview_t=None):
     """return ffmpeg argv for shot s"""
+    if s.get('panels'):
+        return build_panels(s, idx)
     key = s['src']
     path, orient = SRC[key]
     D = shot_dur(s)
@@ -85,6 +148,8 @@ def build(s, idx, preview_t=None):
     z0, z1 = s.get('zoom', (1.0, 1.0))
     layout = s.get('layout', 'land' if orient == 'land' else 'blur')
     T = f'(on/{FPS}+{ss:.4f})'  # absolute source time inside zoompan
+    if s.get('reverse'):
+        T = f'({ss + Dsrc - 1.0 / FPS:.4f}-on/{FPS})'
     Z = f'({z0}+({z1 - z0})*min(on/{max(N - 1, 1)},1))'
     if s.get('track'):
         kf = TRACK[key]
@@ -108,6 +173,8 @@ def build(s, idx, preview_t=None):
         head += f',trim=end_frame=1,loop=loop={N - 1}:size=1:start=0,setpts=N/{FPS}/TB'
     else:
         head += f',trim=end_frame={N}'
+        if s.get('reverse'):
+            head += ',reverse,setpts=PTS-STARTPTS'
 
     zp = lambda sz: (f"zoompan=z='{Z}':x='max(0,min(iw-iw/zoom,({CX})*iw-iw/zoom/2))'"
                      f":y='max(0,min(ih-ih/zoom,({CY})*ih-ih/zoom/2))':d=1:s={sz}:fps={FPS}")
@@ -123,7 +190,10 @@ def build(s, idx, preview_t=None):
         band = s.get('band', 0.5)
         f.append(f"{head},crop=iw:trunc(iw*9/16/2)*2:0:(ih-iw*9/16)*{band},scale=2880:1620:flags=lanczos,{zp('1920x1080')},setsar=1[lay]")
     cur = 'lay'
-    if speed != 1.0 and freeze is None:
+    if speed > 1.0 and freeze is None:
+        f.append(f'[{cur}]setpts={1.0 / speed:.5f}*PTS,fps={FPS}[fast]')
+        cur = 'fast'
+    elif speed != 1.0 and freeze is None:
         k = 1.0 / speed
         mode = s.get('interp', 'mci')
         f.append(f'[{cur}]minterpolate=fps={FPS * k:.4f}:mi_mode={mode}' + (':mc_mode=aobmc:vsbmc=1' if mode == 'mci' else '') +
@@ -152,8 +222,8 @@ def build(s, idx, preview_t=None):
     if nat:
         vol = s.get('natvol', 0.35)
         afx = s.get('afx', '')
-        f.append(f'[0:a]asetpts=PTS-STARTPTS,atrim=0:{Dsrc:.3f},{afx}volume={vol},afade=t=in:d=0.06,'
-                 f'afade=t=out:st={max(0, D - 0.1):.3f}:d=0.1,apad,atrim=0:{D:.3f},aformat=sample_rates=48000:channel_layouts=stereo[a]')
+        f.append(f'[0:a]asetpts=PTS-STARTPTS,atrim=0:{Dsrc:.3f},{afx}volume={vol},afade=t=in:d={s.get("fin", 0.06)},'
+                 f'afade=t=out:st={max(0, D - s.get("fout", 0.1)):.3f}:d={s.get("fout", 0.1)},apad,atrim=0:{D:.3f},aformat=sample_rates=48000:channel_layouts=stereo[a]')
     else:
         f.append(f'anullsrc=r=48000:cl=stereo,atrim=0:{D:.3f}[a]')
     if preview_t is not None:

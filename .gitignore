@@ -2,3 +2,4 @@
 *.part
 *.webm
 *.m4a
+output/*.wav

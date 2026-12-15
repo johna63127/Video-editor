@@ -4,8 +4,8 @@
 Song: A-Wall "Loverboy", taken from the screen recording the user sent (loverboy_src.wav).
 The recording seeks back 10 s at 0.80-0.91 s; the song is used from just after the seek
 (0.93 s) to the end of the recording (21.24 s), untouched.
-  0.93-6.75   ambient sung intro ("thank you / yeah you can call me lover boy") -> slow-mo deck-drop hook
-  6.75, 7.25  two big hits, then a 0.4 s silence  -> landing on the first hit, slow-mo replay in the silence
+  0.93-6.75   ambient sung intro ("thank you / yeah you can call me lover boy") -> slow-mo deck drop, ride to the ramp
+  6.75, 7.25  two big hits, then a 0.4 s silence  -> ramp takeoff on the first hit, slow-mo air through the silence
   7.745       BEAT DROP -> viewers' bikes start; hits every 0.5 s from here
   9.745 / 13.745 / 17.745  vocal phrase starts ("They say I throw..." / "And you can be..." / "I'll pick you up...")
               -> one rating lands on each
@@ -58,10 +58,12 @@ def H(t):
 # ---------- shots ----------
 # (t_out, src, ss, speed, z0, z1, fx, fy)
 SH = [
-    # --- hook: slow-mo approach over the ambient intro, landing on the first big hit ---
-    (0.0,         "dk", 0.080, 0.622, 1.00, 1.10, .5, .5),   # approach -> lands (3.70) exactly on the 6.75 hit
-    (H(6.75),     "dk", 3.700, 1.0,   1.18, 1.26, .5, .55),  # landing impact, ride-out
-    (H(7.25),     "dk", 3.520, 0.38,  1.45, 1.55, .45, .6),  # slow-mo replay of the touchdown through the silence
+    # --- hook: deck drop, then the ramp jump; takeoff on the first big hit, air in slow-mo to the beat drop ---
+    # (t_out, src, ss, speed, z0, z1, cx0, cy0, cx1, cy1)  -> zoom window centred on the rider (fractions of frame)
+    (0.0,         "dk", 0.080, 0.777, 1.00, 1.08, .5, .5),    # slow-mo approach, deck drop, landing (3.70) at the cut
+    (4.686,       "dk", 3.820, 1.0,   1.55, 1.90, .33, .60, .47, .55),  # wide: rider rolls up to the ramp (tracked punch-in)
+    (H(6.75),     "dk", 4.900, 0.6,   2.00, 2.15, .47, .55, .46, .47),  # TAKEOFF on the big hit, slow-mo
+    (H(7.25),     "dk", 5.196, 0.4,   2.40, 2.50, .46, .47, .45, .44),  # punch in: air, slower, through the silence
     # --- B2_User / Silverback (2 bars): name on the drop, rating on "They say I throw my heart around" ---
     (H(7.745),    "sb", 3.00,  1, 1.00, 1.08, .5, .5),       # BEAT DROP: front 3/4 by the tree
     (H(8.745),    "sb", 7.00,  1, 1.00, 1.05, .5, .5),       # drive side
@@ -88,7 +90,7 @@ SH = [
 
 F = lambda x: math.ceil(x * FPS - 0.05)            # first frame at/after time x (never before the hit)
 seg_files = []
-for i, (t0, src, ss, speed, z0, z1, fx, fy) in enumerate(SH):
+for i, (t0, src, ss, speed, z0, z1, *pos) in enumerate(SH):
     t1 = SH[i + 1][0] if i + 1 < len(SH) else END
     n = F(t1) - F(t0); out = os.path.join(WORK, f"seg{i:02d}.mp4"); seg_files.append(out)
     grade = "eq=saturation=1.15:contrast=1.06:gamma=0.98,unsharp=5:5:0.5,format=yuv420p"
@@ -98,9 +100,15 @@ for i, (t0, src, ss, speed, z0, z1, fx, fy) in enumerate(SH):
         tm = f"setpts=(PTS-STARTPTS)/{speed},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,"
     else:
         tm = f"setpts=(PTS-STARTPTS)/{speed},fps={FPS},"
+    if len(pos) == 2:          # anchor fractions (as in pt. 4)
+        fx, fy = pos; xe, ye = f"(iw-iw/zoom)*{fx}", f"(ih-ih/zoom)*{fy}"
+    else:                      # centre on a moving subject: (cx0,cy0) -> (cx1,cy1)
+        cx0, cy0, cx1, cy1 = pos
+        cx = f"({cx0}+({cx1}-{cx0})*on/{n})"; cy = f"({cy0}+({cy1}-{cy0})*on/{n})"
+        xe = f"max(0,min(iw-iw/zoom,{cx}*iw-iw/zoom/2))"; ye = f"max(0,min(ih-ih/zoom,{cy}*ih-ih/zoom/2))"
     vf = (f"{pre}scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{tm}"
           "tpad=stop_mode=clone:stop_duration=2,scale=1620:2880:flags=lanczos,"
-          f"zoompan=z='{z}':d=1:x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}':s=1080x1920:fps={FPS},{grade}")
+          f"zoompan=z='{z}':d=1:x='{xe}':y='{ye}':s=1080x1920:fps={FPS},{grade}")
     need = n / FPS * speed + 0.3
     cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{ss:.3f}", "-t", f"{need:.3f}", "-i", SRC[src], "-an", "-vf", vf,
            "-frames:v", str(n), "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-bf", "0", out]

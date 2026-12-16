@@ -1,6 +1,11 @@
-# Short: "Stop yanking your bars" (0:32, 9:16)
+# Short: "Stop yanking your bars" (0:28, 9:16)
 
 `output/short_stop_yanking.mp4`, built by `src/short.py`, taken from the takeoff section of the long form (2:27–2:58).
+
+**v2 look (less template, still classic Shorts):** hook in the white in-app text box, bold 2–3 word captions
+that pop on, marker circles and arrows drawn on freeze frames (legs ✅ / not arms ❌, the front wheel coming up,
+push and hips up, a dashed level line), a 💀 pop on "loop out". The color is the footage as shot (the old warm grade
+made your skin red), and the slow motion blends real frames instead of inventing them. The dark checklist cards are gone.
 
 ## Why this section
 A Short has to make sense without the rest of the video. Ranked spans from the long form:
@@ -19,25 +24,26 @@ The long form's line ("At the lip, your pop comes from…") assumes you've just 
 - Alt: "If your bike keeps looping out, this is why."
 - Alt: "Your pop doesn't come from your arms."
 
-**On-screen text, first 2 s** (different words from the spoken line): **WHY YOU / LOOP OUT**
+**On-screen text, first 2.4 s** (white box, different words from the spoken line): *why you keep looping out 💀*
 
 **Loop:** the last line, "And it all starts with one thing:", runs straight back into "Stop yanking your bars to jump." The end is a POV run-in, so the loop lands on the takeoff.
 
 **Vertical framing:** the 4K side cams are cropped to 9:16 and follow you (same tracks as the long form), so nothing important is lost. The on-camera clip is 720p cropped to vertical, so it's a little soft, with a punch-in on "That's not what you're supposed to do." The rest are your vertical phone clips at full frame.
 
 ## Voice-over: read each line so it starts at its time
-Your on-camera line plays as is, so don't read over it. Captions already show these words; they get re-timed to your actual read.
+Say it like you'd say it to a friend at the park; change words if they sound wrong in your mouth (if a marker's
+word changes, edit that word in `short.py`). Your on-camera line plays as is, so don't read over it.
 
 | Starts | Window | Line | On screen |
 |---|---|---|---|
-| 0:00.2 | 1.9 s | Stop yanking your bars to jump. | WHY YOU LOOP OUT · J1 takeoff slow-mo |
-| 0:02.5 | 4.2 s | Your pop comes from your legs, not your arms. | ✓ LEGS ✗ ARMS card |
-| 0:06.9 | 5.0 s | *(your on-camera clip: "Most of them, they move back and yank with their arms. That's not what you're supposed to do.")* | Punch-in on the second sentence |
-| 0:12.0 | 0.7 s | *(rewind)* | |
-| 0:12.8 | 5.1 s | Yanking the bars pulls your weight back and lifts the front. That's how riders loop out. | YANK → WEIGHT BACK → LOOP OUT |
-| 0:18.3 | 6.0 s | Instead, drive through your feet and let your hips rise. Your arms just follow the bike up. | Freeze frame, DRIVE THROUGH YOUR FEET |
-| 0:24.8 | 4.5 s | Do it right and both wheels leave together. The bike stays level. | ✓ SAME ARC ✓ BIKE STAYS LEVEL |
-| 0:29.8 | 2.0 s | And it all starts with one thing: | POV run-in → loops to the start |
+| 0:00.1 | 2.2 s | Stop yanking your bars to jump. Seriously. | white box hook · slow-mo takeoff |
+| 0:02.5 | 2.8 s | Your pop comes from your legs, not your arms. | freeze: green circle "legs ✅" on *legs*, red circle "not arms ❌" on *arms* |
+| 0:05.4 | 5.0 s | *(your on-camera clip: "Most of them, they move back and yank with their arms. That's not what you're supposed to do.")* | punch-in on the second sentence |
+| 0:10.5 | 0.7 s | *(rewind)* | |
+| 0:11.3 | 4.6 s | Yank the bars and your weight goes back, the front comes up, and you loop out. | freeze: red circle + arrow on the front wheel on *goes back*; 💀 on *loop* |
+| 0:16.3 | 5.0 s | Push through your feet instead and let your hips come up. Your arms just follow. | freeze: green "push" arrow at the pedals, yellow "hips up" on *hips* |
+| 0:21.7 | 3.0 s | Do that and the whole bike leaves the lip level. | freeze: dashed line through both axles, "level ✅" |
+| 0:25.6 | 2.0 s | And it all starts with one thing: | POV run-in → loops to the start |
 
 **After recording** (one take, starting at 0:00 of the Short; you can talk over the on-camera part or leave it silent):
 ```bash

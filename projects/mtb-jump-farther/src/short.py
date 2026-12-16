@@ -1,16 +1,19 @@
 """YouTube Short (1080x1920) cut from the jump-farther footage: "Stop yanking your bars".
 
-  python3 short.py OUT.mp4 [--words short_words.json] [--vo my_vo.wav]
+  python3 short.py OUT.mp4 [--words short_words.json] [--vo my_vo.wav] [--freezes DIR]
 
-Picture: SEGS below (source clip, in/out, speed, crop). 4K side cams are cropped to 9:16 and follow
-the rider with the same tracks as the long form; vertical clips are used full frame.
-Text: captions (2-3 words, keywords in yellow) come from short_words.json, cards from CARDS, both
-anchored to words. Until the voice-over exists the VO words are estimated from SHORT_VO.md windows;
-your on-camera line uses its real timing. After recording:
-  python3 align_vo.py my_vo.wav --out vo_words.json      (VO recorded from t=0 of the Short)
+Look: classic Shorts, made by hand rather than by template. A white box hook at the top, bold 2-3 word
+captions that pop on, marker circles and arrows drawn on freeze frames, a skull emoji for the punchline,
+and natural phone colour (no grade, no vignette). Slow motion blends real frames instead of inventing
+new ones, so wheels don't warp.
+
+Everything on screen is anchored to words in short_words.json. Until the voice-over exists the VO
+words are estimated from SHORT_VO.md; your on-camera line uses its real timing. After recording:
+  python3 align_vo.py my_vo.wav --out vo_words.json      (VO recorded from 0:00 of the Short)
   python3 short.py OUT.mp4 --vo my_vo.wav --words vo_words.json
+--freezes DIR writes the annotated freeze frames only, to check marker placement.
 """
-import json, os, re, subprocess, sys, tempfile
+import json, math, os, random, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw, ImageFont
 
@@ -32,39 +35,39 @@ TRACK = {   # rider position in the 4K side cams: (source s, x, y) as fractions 
            (4.2, .07, .75), (4.4, 0.0, .80)],
 }
 W, H, FPS = 1080, 1920, 30
-GRADE = ('eq=contrast=1.06:saturation=1.08:gamma=0.98,'
-         'colorbalance=rs=-0.03:bs=0.035:bm=-0.01:rh=0.04:gh=0.01:bh=-0.04,'
-         "curves=all='0/0.035 0.25/0.23 0.5/0.5 0.78/0.8 1/0.96',vignette=angle=PI/5")
+# colour: phone footage as shot, just a touch of contrast. The on-camera clip gets the red pulled out of
+# the skin (cold cheeks + the old warm grade made you look sunburnt).
+LOOK = 'eq=contrast=1.04:saturation=1.0'
+LOOK_STAND = 'colorbalance=rm=-0.05:rh=-0.03:gm=0.015,eq=saturation=0.95'
 
-# ---- picture: one row per shot -------------------------------------------------------------
-# z = zoom of the 9:16 window (1 = full source height); cx = fixed centre if not tracked
+# ---- picture --------------------------------------------------------------------------------
+# z = zoom of the 9:16 window (1 = full source height). freeze = hold that source frame for dur seconds;
+# ann = marker drawings on a freeze, each shown from its word on.
 SEGS = [
-    dict(src='J1', ss=0.55, out=1.21, speed=0.3, track=True, z=1.15),           # hook: takeoff slow-mo
-    dict(src='J2', ss=2.30, out=3.60, track=True, z=1.15, nat=0.7),             # real-speed takeoff
-    dict(src='HIP', ss=0.90, out=2.60, speed=0.5),                              # legs, not arms
-    dict(src='STAND', ss=5.70, out=8.45, cx=0.47, z=1.0, nat=4.0, voice=True),  # your on-camera line
-    dict(src='STAND', ss=8.45, out=10.75, cx=0.48, cy=0.42, z=1.25, nat=4.0, voice=True),  # punch-in
-    dict(src='J2', ss=2.30, out=4.40, speed=3.0, reverse=True, track=True, z=1.15),          # rewind
-    dict(src='J1', ss=1.25, out=1.85, speed=0.3, track=True, z=1.15),           # yank -> loop out
-    dict(src='VPJ', ss=7.50, out=9.25, speed=0.5),
-    dict(src='COMP', ss=2.00, out=4.00, nat=0.6),                               # drive through feet
-    dict(src='J2', freeze=3.20, dur=2.0, track=True, z=1.3),                    # freeze + callout
-    dict(src='J2', ss=3.20, out=3.95, speed=0.3, track=True, z=1.3),
-    dict(src='J1', ss=0.00, out=2.20, track=True, z=1.15, nat=0.8),             # both wheels, level
-    dict(src='HIP', ss=0.90, out=3.70, nat=0.7),
-    dict(src='POV', ss=9.50, out=11.90, nat=0.6),                               # loop line -> hook
+    dict(src='J1', ss=0.45, out=1.30, speed=0.5, track=True, z=1.15),                 # hook
+    dict(src='J2', ss=2.30, out=3.00, track=True, z=1.15, nat=0.7),
+    dict(src='J2', freeze=3.20, dur=3.0, track=True, z=1.3, ann=[('legs', 'legs'), ('arms', 'arms')]),
+    dict(src='STAND', ss=5.70, out=8.45, cx=0.47, nat=4.0, voice=True),               # your line
+    dict(src='STAND', ss=8.45, out=10.75, cx=0.48, cy=0.42, z=1.25, nat=4.0, voice=True),
+    dict(src='J2', ss=2.30, out=4.40, speed=3.0, reverse=True, track=True, z=1.15),   # rewind
+    dict(src='J1', ss=0.30, out=0.78, track=True, z=1.3, nat=0.7),                    # yank -> front up
+    dict(src='J1', freeze=0.78, dur=2.8, track=True, z=1.3, ann=[('frontup', 'goes')]),
+    dict(src='VPJ', ss=7.50, out=9.20, nat=0.6),
+    dict(src='COMP', ss=2.00, out=4.00, nat=0.6),                                     # push through feet
+    dict(src='J2', freeze=3.05, dur=1.6, track=True, z=1.3, ann=[('push', 'feet'), ('hipsup', 'hips')]),
+    dict(src='J2', ss=3.05, out=3.95, speed=0.5, track=True, z=1.3),
+    dict(src='J1', ss=0.00, out=1.30, track=True, z=1.3, nat=0.8),                    # level
+    dict(src='J1', freeze=1.30, dur=1.6, track=True, z=1.3, ann=[('level', 'bike')]),
+    dict(src='J1', ss=1.30, out=2.20, track=True, z=1.3, nat=0.8),
+    dict(src='POV', ss=9.50, out=11.90, nat=0.6),                                     # loop line -> hook
 ]
 
 # ---- text -----------------------------------------------------------------------------------
-HOOK = ('WHY YOU', 'LOOP OUT', 0.0, 2.2)          # top text for the first 2 s (not the spoken words)
-KEY = {'legs', 'arms', 'yank', 'yanking', 'loop', 'feet', 'hips', 'level', 'bars', 'one', 'thing'}
-# cards: (image builder, start word, end word, y centre)   words matched like broll.py, in order
-CARDS = [
-    ('legs', ('pop', None), ('arms', 'end'), 560),
-    ('loop', ('yanking', None), ('out', 'end'), 560),
-    ('feet', ('hips', None), ('up', 'end'), 520),
-    ('level', ('bike', None), ('level', 'end'), 560),
-]
+HOOK = ('why you keep looping out', '💀', 0.0, 2.4)   # white box at the top, first 2.4 s
+KEY = {'yanking', 'yank', 'bars', 'legs', 'arms', 'loop', 'feet', 'hips', 'level', 'one', 'thing'}
+WH, YL, GR, RD = (255, 255, 255, 255), (255, 214, 10, 255), (60, 220, 90, 255), (255, 59, 48, 255)
+EMOJI = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'
+POPS = [('💀', 'loop', 1.3, 560)]                    # emoji pops on the punchline word: (emoji, word, seconds, y)
 
 
 def mont(sz, wt=800):
@@ -77,46 +80,98 @@ def mont(sz, wt=800):
 def norm(w): return re.sub(r"[^\w]", '', w.lower())
 
 
-def text_img(lines, sz=86, stroke=9, pad=30):
-    """lines: [[(text, colour), ...], ...] -> RGBA, centred"""
-    f = mont(sz)
-    d = ImageDraw.Draw(Image.new('RGBA', (1, 1)))
-    rows = [(sum(d.textlength(t, font=f) for t, _ in ln), ln) for ln in lines]
-    lh = int(sz * 1.12)
-    im = Image.new('RGBA', (int(max(w for w, _ in rows)) + 2 * pad, lh * len(rows) + 2 * pad))
-    dr = ImageDraw.Draw(im)
-    for i, (w, ln) in enumerate(rows):
-        x = (im.width - w) / 2
-        for t, c in ln:
-            dr.text((x, pad + i * lh), t, font=f, fill=c, stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
-            x += d.textlength(t, font=f)
+def emoji(ch, size):
+    f = ImageFont.truetype(EMOJI, 109)
+    im = Image.new('RGBA', (136, 128))
+    ImageDraw.Draw(im).text((0, 0), ch, font=f, embedded_color=True)
+    im = im.crop(im.getbbox())
+    return im.resize((size, round(size * im.height / im.width)), Image.LANCZOS)
+
+
+def caption_img(words, sz=84, stroke=9, pad=24):
+    f = mont(sz); d = ImageDraw.Draw(Image.new('RGBA', (1, 1)))
+    parts = [(w.upper() + (' ' if i < len(words) - 1 else ''), YL if norm(w) in KEY else WH) for i, w in enumerate(words)]
+    w = int(sum(d.textlength(t, font=f) for t, _ in parts))
+    im = Image.new('RGBA', (w + 2 * pad, int(sz * 1.25) + 2 * pad)); dr = ImageDraw.Draw(im); x = pad
+    for t, c in parts:
+        dr.text((x, pad), t, font=f, fill=c, stroke_width=stroke, stroke_fill=(0, 0, 0, 255)); x += d.textlength(t, font=f)
     return im
 
 
-SYM = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-
-
-def panel(rows, sz=64, width=860):
-    """dark rounded card like the long-form graphics; rows: [[(text, colour)], ...]"""
-    f = mont(sz); fs = ImageFont.truetype(SYM, sz); lh = int(sz * 1.3); pad = 44
-    im = Image.new('RGBA', (width, lh * len(rows) + 2 * pad))
+def hook_img(text, emo):
+    """the native white text box (sentence case, black text), like the in-app Shorts text tool"""
+    f = mont(58, 700); d = ImageDraw.Draw(Image.new('RGBA', (1, 1)))
+    tw = d.textlength(text, font=f); e = emoji(emo, 62); padx, pady = 30, 20
+    im = Image.new('RGBA', (int(tw + e.width + 12 + 2 * padx), 58 + 2 * pady + 14))
     dr = ImageDraw.Draw(im)
-    dr.rounded_rectangle([0, 0, width - 1, im.height - 1], 34, fill=(14, 14, 14, 215))
-    for i, ln in enumerate(rows):
-        x = pad
-        for t, c in ln:
-            ff = fs if t.strip() in ('✓', '✗') else f
-            dr.text((x, pad + i * lh), t, font=ff, fill=c); x += dr.textlength(t, font=ff)
+    dr.rounded_rectangle([0, 0, im.width - 1, im.height - 1], 20, fill=(255, 255, 255, 255))
+    dr.text((padx, pady - 2), text, font=f, fill=(0, 0, 0, 255))
+    im.alpha_composite(e, (int(padx + tw + 12), (im.height - e.height) // 2))
     return im
 
 
-WH, YL, GR, RD = (255, 255, 255, 255), (242, 193, 78, 255), (124, 217, 146, 255), (255, 107, 94, 255)
-CARD_IMG = {
-    'legs': lambda: panel([[('✓ ', GR), ('LEGS', WH)], [('✗ ', RD), ('ARMS', WH)]], sz=96, width=520),
-    'loop': lambda: panel([[('YANK THE BARS', WH)], [('→ WEIGHT BACK', YL)], [('→ LOOP OUT', RD)]], sz=62, width=640),
-    'feet': lambda: panel([[('DRIVE THROUGH', WH)], [('YOUR FEET', GR)], [('ARMS JUST FOLLOW', YL)]], sz=62, width=700),
-    'level': lambda: panel([[('✓ ', GR), ('SAME ARC', WH)], [('✓ ', GR), ('BIKE STAYS LEVEL', WH)]], sz=58, width=760),
-}
+# ---- hand-drawn markers (drawn on the freeze frame, so they zoom with it) ------------------------
+def _stroke(d, pts, col, w):
+    d.line(pts, fill=(0, 0, 0, 150), width=w + 8, joint='curve')            # soft dark edge
+    d.line(pts, fill=col, width=w, joint='curve')
+    for p in (pts[0], pts[-1]):
+        d.ellipse([p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2], fill=col)
+
+
+def m_circle(d, cx, cy, rx, ry, col, seed=1, w=13):
+    rnd = random.Random(seed); pts = []
+    a0 = rnd.uniform(0, 6.28)
+    for k in range(80):                                   # 1.12 turns, wobbly, like a quick marker loop
+        a = a0 + 2 * math.pi * 1.12 * k / 79
+        r = 1 + 0.06 * math.sin(3 * a + seed) + rnd.uniform(-0.012, 0.012) + 0.05 * k / 79
+        pts.append((cx + rx * r * math.cos(a), cy + ry * r * math.sin(a)))
+    _stroke(d, pts, col, w)
+
+
+def m_arrow(d, p0, p1, bend, col, w=13, head=46):
+    (x0, y0), (x1, y1) = p0, p1
+    mx, my = (x0 + x1) / 2 - bend * (y1 - y0), (y0 + y1) / 2 + bend * (x1 - x0)
+    pts = [((1 - t) ** 2 * x0 + 2 * (1 - t) * t * mx + t * t * x1, (1 - t) ** 2 * y0 + 2 * (1 - t) * t * my + t * t * y1)
+           for t in [i / 30 for i in range(31)]]
+    _stroke(d, pts, col, w)
+    ang = math.atan2(y1 - pts[-4][1], x1 - pts[-4][0])
+    for s in (-1, 1):
+        _stroke(d, [(x1, y1), (x1 - head * math.cos(ang + s * 0.5), y1 - head * math.sin(ang + s * 0.5))], col, w)
+
+
+def m_text(im, text, x, y, col, sz=74, rot=-5, emo=None):
+    f = mont(sz); d = ImageDraw.Draw(Image.new('RGBA', (1, 1))); tw = int(d.textlength(text, font=f))
+    e = emoji(emo, int(sz * 1.05)) if emo else None
+    t = Image.new('RGBA', (tw + 40 + (e.width + 12 if e else 0), int(sz * 1.5) + 20))
+    ImageDraw.Draw(t).text((20, 10), text, font=f, fill=col, stroke_width=9, stroke_fill=(0, 0, 0, 255))
+    if e: t.alpha_composite(e, (tw + 32, (t.height - e.height) // 2))
+    t = t.rotate(rot, expand=True, resample=Image.BICUBIC)
+    im.alpha_composite(t, (int(x - t.width / 2), int(y - t.height / 2)))
+
+
+def m_dashed(d, p0, p1, col, w=10, dash=34, gap=22):
+    (x0, y0), (x1, y1) = p0, p1; L = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / L, (y1 - y0) / L; s = 0
+    while s < L:
+        e = min(L, s + dash)
+        _stroke(d, [(x0 + ux * s, y0 + uy * s), (x0 + ux * e, y0 + uy * e)], col, w); s = e + gap
+
+
+# positions are in the 1080x1920 freeze frame (checked with --freezes)
+def ann_layer(name):
+    im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im)
+    if name == 'legs':      # J2 @3.20: legs driving the bike up the lip
+        m_circle(d, 560, 925, 175, 125, GR, seed=3); m_text(im, 'legs', 860, 1010, GR, emo='✅', rot=-6)
+    elif name == 'arms':    # ...arms just along for the ride
+        m_circle(d, 545, 705, 150, 80, RD, seed=7); m_text(im, 'not arms', 330, 530, RD, emo='❌', rot=4)
+    elif name == 'frontup':  # J1 @0.78: the front wheel coming up
+        m_circle(d, 272, 930, 125, 125, RD, seed=5); m_arrow(d, (470, 1060), (300, 700), 0.35, RD)
+    elif name == 'push':    # J2 @3.05: push down through the feet
+        m_arrow(d, (395, 880), (470, 1135), -0.12, GR); m_text(im, 'push', 250, 850, GR, rot=-6)
+    elif name == 'hipsup':
+        m_arrow(d, (760, 900), (820, 610), 0.15, YL); m_text(im, 'hips up', 870, 480, YL, rot=5)
+    elif name == 'level':   # J1 @1.30: both wheels on one line
+        m_dashed(d, (110, 1088), (960, 1094), WH); m_text(im, 'level', 250, 830, WH, emo='✅', rot=-4)
+    return im
 
 
 # ---- rendering --------------------------------------------------------------------------------
@@ -132,13 +187,9 @@ def seg_dur(s):
     return round((s['out'] - s['ss']) / s.get('speed', 1.0) * FPS) / FPS
 
 
-def render_seg(i, s, tmp):
-    path, orient = SRC[s['src']]
-    D = seg_dur(s); fz = s.get('freeze'); ss = fz if fz is not None else s['ss']
-    N = max(1, round((D if fz is not None else s['out'] - s['ss']) * FPS))
-    head = f'[0:v]setpts=PTS-STARTPTS,fps={FPS}'
-    head += f',trim=end_frame=1,loop=loop={N - 1}:size=1:start=0,setpts=N/{FPS}/TB' if fz is not None else f',trim=end_frame={N}'
-    z = s.get('z', 1.0)
+def picture(s, head):
+    path, orient = SRC[s['src']]; z = s.get('z', 1.0); fz = s.get('freeze')
+    ss = fz if fz is not None else s['ss']
     if orient == 'land':
         T = f'(t+{ss:.4f})' if fz is None else f'{ss:.4f}'
         if s.get('track'):
@@ -146,20 +197,38 @@ def render_seg(i, s, tmp):
             CX, CY = pw([(a, b) for a, b, c in kf], T), pw([(a, c) for a, b, c in kf], T)
         else:
             CX, CY = f"{s.get('cx', .5)}", f"{s.get('cy', .5)}"
-        crop = (f"crop=w=trunc(ih/{z}*9/16/2)*2:h=trunc(ih/{z}/2)*2:"
-                f"x='max(0,min(iw-ow,({CX})*iw-ow/2))':y='max(0,min(ih-oh,({CY})*ih-oh/2))'")
-        v = f'{head},{crop},scale={W}:{H}:flags=lanczos'
-        if 'STAND' in s['src']: v += ',unsharp=5:5:0.6'
+        v = (f"{head},crop=w=trunc(ih/{z}*9/16/2)*2:h=trunc(ih/{z}/2)*2:"
+             f"x='max(0,min(iw-ow,({CX})*iw-ow/2))':y='max(0,min(ih-oh,({CY})*ih-oh/2))',scale={W}:{H}:flags=lanczos")
     else:
         v = f'{head},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})*{s.get("cx", .5)}:(ih-{H})/2'
-        if z != 1.0: v += f',scale={int(W * z)}:{int(H * z)},crop={W}:{H}'
+    v += ',' + (LOOK_STAND + ',unsharp=5:5:0.5' if s['src'] == 'STAND' else LOOK)
+    return v
+
+
+def render_seg(i, s, tmp, ann_t=()):
+    path, orient = SRC[s['src']]
+    D = seg_dur(s); fz = s.get('freeze'); ss = fz if fz is not None else s['ss']
+    N = max(1, round((D if fz is not None else s['out'] - s['ss']) * FPS))
+    head = f'[0:v]setpts=PTS-STARTPTS,fps={FPS}'
+    head += f',trim=end_frame=1,loop=loop={N - 1}:size=1:start=0,setpts=N/{FPS}/TB' if fz is not None else f',trim=end_frame={N}'
+    args = ['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss:.3f}', '-i', path]
+    f = [picture(s, head) + '[p0]']; cur = 'p0'
+    for k, (png, t0) in enumerate(ann_t, 1):          # markers appear on their word, with a 3-frame pop
+        args += ['-loop', '1', '-framerate', str(FPS), '-t', f'{D:.3f}', '-i', png]
+        f.append(f"[{k}:v]format=rgba,fade=t=in:st={t0:.3f}:d=0.1:alpha=1[a{k}]")
+        f.append(f"[{cur}][a{k}]overlay=0:0:enable='gte(t,{t0:.3f})'[p{k}]"); cur = f'p{k}'
+    v = f'[{cur}]'
+    if fz is not None:   # slow push-in so the freeze never sits dead; markers ride along with it
+        v += f"zoompan=z='1+0.07*on/{N}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS}"
+    else:
+        v += 'null'
     if s.get('reverse'): v += ',reverse,setpts=PTS-STARTPTS'
     sp = s.get('speed', 1.0)
     if fz is None and sp > 1: v += f',setpts={1 / sp:.5f}*PTS,fps={FPS}'
-    elif fz is None and sp < 1:
-        k = 1 / sp
-        v += f',minterpolate=fps={FPS * k:.4f}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,setpts={k:.5f}*PTS,fps={FPS}'
-    v += f',{GRADE},trim=end_frame={round(D * FPS)},setsar=1,format=yuv420p[v]'
+    elif fz is None and sp < 1:   # frame blend, not optical flow: honest slow-mo, no warping wheels
+        v += f',setpts={1 / sp:.5f}*PTS,minterpolate=fps={FPS}:mi_mode=blend'
+    v += f',trim=end_frame={round(D * FPS)},setsar=1,format=yuv420p[v]'
+    f.append(v)
     nat = s.get('nat') if sp == 1.0 and fz is None and not s.get('reverse') else None
     if nat:
         a = f'[0:a]asetpts=PTS-STARTPTS,atrim=0:{D:.3f}'
@@ -167,15 +236,15 @@ def render_seg(i, s, tmp):
         a += f',volume={nat},apad,atrim=0:{D:.3f},aformat=sample_rates=48000:channel_layouts=stereo[a]'
     else:
         a = f'anullsrc=r=48000:cl=stereo,atrim=0:{D:.3f}[a]'
+    f.append(a)
     out = f'{tmp}/s{i:02d}.mp4'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss:.3f}', '-i', path, '-filter_complex', v + ';' + a,
-                    '-map', '[v]', '-map', '[a]', '-t', f'{D:.3f}', '-r', str(FPS), '-c:v', 'libx264', '-preset', 'veryfast',
-                    '-crf', '16', '-c:a', 'pcm_s16le', '-ar', '48000', out], check=True)
+    subprocess.run(args + ['-filter_complex', ';'.join(f), '-map', '[v]', '-map', '[a]', '-t', f'{D:.3f}', '-r', str(FPS),
+                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-c:a', 'pcm_s16le', '-ar', '48000', out], check=True)
     return out
 
 
-def words_for(segs, wpath):
-    W_ = json.load(open(wpath))
+def load_words(p):
+    W_ = json.load(open(p))
     if W_ and isinstance(W_[0], list): W_ = [dict(word=a, start=b, end=c) for a, b, c in W_]
     return W_
 
@@ -195,63 +264,65 @@ def chunks(words, maxw=3):
     return res
 
 
-def find(words, key, frm):
-    for j in range(frm, len(words)):
-        if norm(words[j]['word']) == key: return j
-    raise SystemExit(f'card anchor "{key}" not found')
+def find_after(words, key, t0):
+    for w in words:
+        if w['start'] >= t0 - 0.05 and norm(w['word']) == key: return w['start']
+    raise SystemExit(f'anchor word "{key}" not found after {t0:.2f}s')
 
 
 def main():
     a = sys.argv[1:]
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d
-    out = a[0]
-    words = words_for(SEGS, opt('--words', os.path.join(HERE, 'short_words.json')))
+    words = load_words(opt('--words', os.path.join(HERE, 'short_words.json')))
     vo = opt('--vo', None)
     tmp = tempfile.mkdtemp(dir=os.environ.get('TMPDIR_SHORT', '/tmp/claude-0/s/472687603859/scratchpad/short'))
+    # segment start times + marker layers resolved from words
+    starts, t = [], 0.0
+    for s in SEGS: starts.append(t); t += seg_dur(s)
+    total = t
+    anns = []
+    for i, s in enumerate(SEGS):
+        L = []
+        for name, word in s.get('ann', []):
+            p = f'{tmp}/ann_{name}.png'; ann_layer(name).save(p)
+            L.append((p, max(0.0, find_after(words, word, starts[i] - 2.5) - starts[i])))   # word may land just before the freeze
+        anns.append(L)
+    if '--freezes' in a:   # check marker placement on the frozen frames
+        d = opt('--freezes', tmp); os.makedirs(d, exist_ok=True)
+        for i, s in enumerate(SEGS):
+            if s.get('ann'):
+                fr = render_seg(i, dict(s, dur=0.5), tmp, [(p, 0) for p, _ in anns[i]])
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', fr, '-frames:v', '1', f'{d}/freeze_{i:02d}.png'], check=True)
+        print('freezes ->', d); return
+    out = a[0]
     with ThreadPoolExecutor(4) as ex:
-        files = list(ex.map(lambda p: render_seg(*p, tmp), enumerate(SEGS)))
+        files = list(ex.map(lambda i: render_seg(i, SEGS[i], tmp, anns[i]), range(len(SEGS))))
     open(f'{tmp}/list.txt', 'w').write(''.join(f"file '{f}'\n" for f in files))
-    total = sum(seg_dur(s) for s in SEGS)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/list.txt', '-c', 'copy',
                     f'{tmp}/cut.mov'], check=True)
-    # voice windows (your on-camera line) -> duck the music under them
-    t, duck = 0.0, []
-    for s in SEGS:
-        if s.get('voice'): duck.append((t, t + seg_dur(s)))
-        t += seg_dur(s)
+    duck = [(starts[i], starts[i] + seg_dur(s)) for i, s in enumerate(SEGS) if s.get('voice')]
 
-    # overlays: hook text, cards, captions -> PNGs with time windows
-    ov = []
-    hk = text_img([[(HOOK[0], WH)], [(HOOK[1], YL)]], sz=118, stroke=11)
-    ov.append((hk, HOOK[2], HOOK[3], 'pop', 330))
-    cur = 0
-    for name, (sw, _), (ew, _), y in CARDS:
-        js = find(words, sw, cur); je = find(words, ew, js); cur = je
-        ov.append((CARD_IMG[name](), words[js]['start'], words[je]['end'] + 0.35, 'pop', y))
+    # text overlays: (image, start, end, y centre)
+    ov = [(hook_img(HOOK[0], HOOK[1]), HOOK[2], HOOK[3], 300)]
     for c, s0, s1 in chunks(words):
-        ln = []
-        for k, w in enumerate(c):
-            txt = w['word'].upper().strip() + (' ' if k < len(c) - 1 else '')
-            ln.append((txt, YL if norm(w['word']) in KEY else WH))
-        ov.append((text_img([ln], sz=84), s0, s1, 'cap', 1230))
+        ov.append((caption_img([w['word'].strip() for w in c]), s0, s1, 1230))
+    for emo, word, dur, yc in POPS:
+        t0 = find_after(words, word, 0); ov.append((emoji(emo, 260), t0, t0 + dur, yc))
     inputs, fg, last = ['-i', f'{tmp}/cut.mov'], [], '0:v'
-    for i, (im, s0, s1, kind, yc) in enumerate(ov, 1):
+    for i, (im, s0, s1, yc) in enumerate(ov, 1):
         p = f'{tmp}/o{i:03d}.png'; im.save(p)
-        x, y = (W - im.width) // 2, int(yc - im.height / 2)
         inputs += ['-loop', '1', '-framerate', str(FPS), '-t', f'{s1 - s0 + 0.1:.3f}', '-i', p]
-        if kind == 'pop':   # 0.15 s pop in (scale up from 75 %), 0.12 s fade out
-            fg.append(f"[{i}:v]format=rgba,scale=w='iw*min(1,0.75+0.25*t/0.15)':h=-1:eval=frame,"
-                      f"fade=t=out:st={max(0, s1 - s0 - 0.12):.3f}:d=0.12:alpha=1,setpts=PTS-STARTPTS+{s0:.3f}/TB[o{i}]")
-            fg.append(f"[{last}][o{i}]overlay=x='{W // 2}-w/2':y='{yc}-h/2':eval=frame:eof_action=pass:enable='gte(t,{s0:.3f})*lt(t,{s1:.3f})'[v{i}]")
-        else:
-            fg.append(f'[{i}:v]format=rgba,setpts=PTS-STARTPTS+{s0:.3f}/TB[o{i}]')
-            fg.append(f"[{last}][o{i}]overlay=x={x}:y={y}:eof_action=pass:enable='gte(t,{s0:.3f})*lt(t,{s1:.3f})'[v{i}]")
+        # pop on: 80 % -> 108 % -> 100 % over 0.12 s, the classic caption bounce
+        sc = "if(lt(t,0.07),0.8+0.28*t/0.07,if(lt(t,0.12),1.08-0.08*(t-0.07)/0.05,1))"
+        fg.append(f"[{i}:v]format=rgba,scale=w='iw*{sc}':h=-1:eval=frame,setpts=PTS-STARTPTS+{s0:.3f}/TB[o{i}]")
+        fg.append(f"[{last}][o{i}]overlay=x='{W // 2}-w/2':y='{yc}-h/2':eval=frame:eof_action=pass:"
+                  f"enable='gte(t,{s0:.3f})*lt(t,{s1:.3f})'[v{i}]")
         last = f'v{i}'
     fg.append(f'[{last}]format=yuv420p[vout]')
     n = len(ov) + 1
     inputs += ['-ss', f'{MUSIC_IN}', '-i', MUSIC]
     dk = '+'.join(f'between(t,{a0:.2f},{b0:.2f})' for a0, b0 in duck) or '0'
-    fg.append(f"[{n}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,volume='if({dk},0.12,0.55)':eval=frame,"
+    fg.append(f"[{n}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,volume='if({dk},0.12,0.5)':eval=frame,"
               f"afade=t=in:d=0.05,afade=t=out:st={total - 0.25:.3f}:d=0.25[mus]")
     mix = ['[0:a]', '[mus]']
     if vo:

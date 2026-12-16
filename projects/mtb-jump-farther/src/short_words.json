@@ -1,494 +1,494 @@
 [
-{
-"word": "Stop",
-"start": 0.1,
-"end": 0.337,
-"src": "vo-estimate"
-},
-{
-"word": "yanking",
-"start": 0.358,
-"end": 0.714,
-"src": "vo-estimate"
-},
-{
-"word": "your",
-"start": 0.745,
-"end": 0.982,
-"src": "vo-estimate"
-},
-{
-"word": "bars",
-"start": 1.003,
-"end": 1.24,
-"src": "vo-estimate"
-},
-{
-"word": "to",
-"start": 1.261,
-"end": 1.419,
-"src": "vo-estimate"
-},
-{
-"word": "jump.",
-"start": 1.433,
-"end": 1.71,
-"src": "vo-estimate"
-},
-{
-"word": "Seriously.",
-"start": 1.734,
-"end": 2.209,
-"src": "vo-estimate"
-},
-{
-"word": "Your",
-"start": 2.5,
-"end": 2.776,
-"src": "vo-estimate"
-},
-{
-"word": "pop",
-"start": 2.8,
-"end": 3.03,
-"src": "vo-estimate"
-},
-{
-"word": "comes",
-"start": 3.05,
-"end": 3.372,
-"src": "vo-estimate"
-},
-{
-"word": "from",
-"start": 3.4,
-"end": 3.676,
-"src": "vo-estimate"
-},
-{
-"word": "your",
-"start": 3.7,
-"end": 3.976,
-"src": "vo-estimate"
-},
-{
-"word": "legs,",
-"start": 4.0,
-"end": 4.322,
-"src": "vo-estimate"
-},
-{
-"word": "not",
-"start": 4.35,
-"end": 4.58,
-"src": "vo-estimate"
-},
-{
-"word": "your",
-"start": 4.6,
-"end": 4.876,
-"src": "vo-estimate"
-},
-{
-"word": "arms.",
-"start": 4.9,
-"end": 5.222,
-"src": "vo-estimate"
-},
-{
-"word": "Most",
-"start": 5.58,
-"end": 5.96,
-"src": "on-camera"
-},
-{
-"word": "of",
-"start": 5.96,
-"end": 6.1,
-"src": "on-camera"
-},
-{
-"word": "them,",
-"start": 6.1,
-"end": 6.28,
-"src": "on-camera"
-},
-{
-"word": "they",
-"start": 6.28,
-"end": 6.56,
-"src": "on-camera"
-},
-{
-"word": "move",
-"start": 6.56,
-"end": 6.74,
-"src": "on-camera"
-},
-{
-"word": "back",
-"start": 6.74,
-"end": 7.04,
-"src": "on-camera"
-},
-{
-"word": "and",
-"start": 7.04,
-"end": 7.98,
-"src": "on-camera"
-},
-{
-"word": "yank",
-"start": 7.98,
-"end": 8.3,
-"src": "on-camera"
-},
-{
-"word": "with",
-"start": 8.3,
-"end": 8.48,
-"src": "on-camera"
-},
-{
-"word": "their",
-"start": 8.48,
-"end": 8.62,
-"src": "on-camera"
-},
-{
-"word": "arms.",
-"start": 8.62,
-"end": 8.86,
-"src": "on-camera"
-},
-{
-"word": "That's",
-"start": 9.16,
-"end": 9.44,
-"src": "on-camera"
-},
-{
-"word": "not",
-"start": 9.44,
-"end": 9.54,
-"src": "on-camera"
-},
-{
-"word": "what",
-"start": 9.54,
-"end": 9.66,
-"src": "on-camera"
-},
-{
-"word": "you're",
-"start": 9.66,
-"end": 9.76,
-"src": "on-camera"
-},
-{
-"word": "supposed",
-"start": 9.76,
-"end": 9.9,
-"src": "on-camera"
-},
-{
-"word": "to",
-"start": 9.9,
-"end": 10.06,
-"src": "on-camera"
-},
-{
-"word": "do.",
-"start": 10.06,
-"end": 10.24,
-"src": "on-camera"
-},
-{
-"word": "Yank",
-"start": 11.25,
-"end": 11.52,
-"src": "vo-estimate"
-},
-{
-"word": "the",
-"start": 11.544,
-"end": 11.769,
-"src": "vo-estimate"
-},
-{
-"word": "bars",
-"start": 11.788,
-"end": 12.059,
-"src": "vo-estimate"
-},
-{
-"word": "and",
-"start": 12.082,
-"end": 12.307,
-"src": "vo-estimate"
-},
-{
-"word": "your",
-"start": 12.327,
-"end": 12.597,
-"src": "vo-estimate"
-},
-{
-"word": "weight",
-"start": 12.621,
-"end": 12.981,
-"src": "vo-estimate"
-},
-{
-"word": "goes",
-"start": 13.012,
-"end": 13.282,
-"src": "vo-estimate"
-},
-{
-"word": "back,",
-"start": 13.306,
-"end": 13.621,
-"src": "vo-estimate"
-},
-{
-"word": "the",
-"start": 13.648,
-"end": 13.874,
-"src": "vo-estimate"
-},
-{
-"word": "front",
-"start": 13.893,
-"end": 14.208,
-"src": "vo-estimate"
-},
-{
-"word": "comes",
-"start": 14.236,
-"end": 14.551,
-"src": "vo-estimate"
-},
-{
-"word": "up,",
-"start": 14.578,
-"end": 14.804,
-"src": "vo-estimate"
-},
-{
-"word": "and",
-"start": 14.823,
-"end": 15.048,
-"src": "vo-estimate"
-},
-{
-"word": "you",
-"start": 15.068,
-"end": 15.293,
-"src": "vo-estimate"
-},
-{
-"word": "loop",
-"start": 15.313,
-"end": 15.583,
-"src": "vo-estimate"
-},
-{
-"word": "out.",
-"start": 15.606,
-"end": 15.877,
-"src": "vo-estimate"
-},
-{
-"word": "Push",
-"start": 16.3,
-"end": 16.588,
-"src": "vo-estimate"
-},
-{
-"word": "through",
-"start": 16.613,
-"end": 17.044,
-"src": "vo-estimate"
-},
-{
-"word": "your",
-"start": 17.081,
-"end": 17.369,
-"src": "vo-estimate"
-},
-{
-"word": "feet",
-"start": 17.394,
-"end": 17.681,
-"src": "vo-estimate"
-},
-{
-"word": "instead",
-"start": 17.706,
-"end": 18.137,
-"src": "vo-estimate"
-},
-{
-"word": "and",
-"start": 18.175,
-"end": 18.415,
-"src": "vo-estimate"
-},
-{
-"word": "let",
-"start": 18.435,
-"end": 18.675,
-"src": "vo-estimate"
-},
-{
-"word": "your",
-"start": 18.696,
-"end": 18.983,
-"src": "vo-estimate"
-},
-{
-"word": "hips",
-"start": 19.008,
-"end": 19.296,
-"src": "vo-estimate"
-},
-{
-"word": "come",
-"start": 19.321,
-"end": 19.608,
-"src": "vo-estimate"
-},
-{
-"word": "up.",
-"start": 19.633,
-"end": 19.873,
-"src": "vo-estimate"
-},
-{
-"word": "Your",
-"start": 19.894,
-"end": 20.181,
-"src": "vo-estimate"
-},
-{
-"word": "arms",
-"start": 20.206,
-"end": 20.494,
-"src": "vo-estimate"
-},
-{
-"word": "just",
-"start": 20.519,
-"end": 20.806,
-"src": "vo-estimate"
-},
-{
-"word": "follow.",
-"start": 20.831,
-"end": 21.263,
-"src": "vo-estimate"
-},
-{
-"word": "Do",
-"start": 21.65,
-"end": 21.84,
-"src": "vo-estimate"
-},
-{
-"word": "that",
-"start": 21.857,
-"end": 22.142,
-"src": "vo-estimate"
-},
-{
-"word": "and",
-"start": 22.167,
-"end": 22.405,
-"src": "vo-estimate"
-},
-{
-"word": "the",
-"start": 22.425,
-"end": 22.663,
-"src": "vo-estimate"
-},
-{
-"word": "whole",
-"start": 22.684,
-"end": 23.017,
-"src": "vo-estimate"
-},
-{
-"word": "bike",
-"start": 23.046,
-"end": 23.331,
-"src": "vo-estimate"
-},
-{
-"word": "leaves",
-"start": 23.356,
-"end": 23.736,
-"src": "vo-estimate"
-},
-{
-"word": "the",
-"start": 23.769,
-"end": 24.007,
-"src": "vo-estimate"
-},
-{
-"word": "lip",
-"start": 24.028,
-"end": 24.266,
-"src": "vo-estimate"
-},
-{
-"word": "level.",
-"start": 24.286,
-"end": 24.667,
-"src": "vo-estimate"
-},
-{
-"word": "And",
-"start": 25.6,
-"end": 25.824,
-"src": "vo-estimate"
-},
-{
-"word": "it",
-"start": 25.844,
-"end": 26.023,
-"src": "vo-estimate"
-},
-{
-"word": "all",
-"start": 26.039,
-"end": 26.263,
-"src": "vo-estimate"
-},
-{
-"word": "starts",
-"start": 26.283,
-"end": 26.642,
-"src": "vo-estimate"
-},
-{
-"word": "with",
-"start": 26.673,
-"end": 26.942,
-"src": "vo-estimate"
-},
-{
-"word": "one",
-"start": 26.966,
-"end": 27.19,
-"src": "vo-estimate"
-},
-{
-"word": "thing:",
-"start": 27.21,
-"end": 27.569,
-"src": "vo-estimate"
-}
+ {
+  "word": "Stop",
+  "start": 0.1,
+  "end": 0.337,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "yanking",
+  "start": 0.358,
+  "end": 0.714,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "your",
+  "start": 0.745,
+  "end": 0.982,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "bars",
+  "start": 1.003,
+  "end": 1.24,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "to",
+  "start": 1.261,
+  "end": 1.419,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "jump.",
+  "start": 1.433,
+  "end": 1.71,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "Seriously.",
+  "start": 1.734,
+  "end": 2.209,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "Your",
+  "start": 2.5,
+  "end": 2.776,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "pop",
+  "start": 2.8,
+  "end": 3.03,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "comes",
+  "start": 3.05,
+  "end": 3.372,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "from",
+  "start": 3.4,
+  "end": 3.676,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "your",
+  "start": 3.7,
+  "end": 3.976,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "legs,",
+  "start": 4.0,
+  "end": 4.322,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "not",
+  "start": 4.35,
+  "end": 4.58,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "your",
+  "start": 4.6,
+  "end": 4.876,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "arms.",
+  "start": 4.9,
+  "end": 5.222,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "Most",
+  "start": 5.58,
+  "end": 5.96,
+  "src": "on-camera"
+ },
+ {
+  "word": "of",
+  "start": 5.96,
+  "end": 6.1,
+  "src": "on-camera"
+ },
+ {
+  "word": "them,",
+  "start": 6.1,
+  "end": 6.28,
+  "src": "on-camera"
+ },
+ {
+  "word": "they",
+  "start": 6.28,
+  "end": 6.56,
+  "src": "on-camera"
+ },
+ {
+  "word": "move",
+  "start": 6.56,
+  "end": 6.74,
+  "src": "on-camera"
+ },
+ {
+  "word": "back",
+  "start": 6.74,
+  "end": 7.04,
+  "src": "on-camera"
+ },
+ {
+  "word": "and",
+  "start": 7.04,
+  "end": 7.98,
+  "src": "on-camera"
+ },
+ {
+  "word": "yank",
+  "start": 7.98,
+  "end": 8.3,
+  "src": "on-camera"
+ },
+ {
+  "word": "with",
+  "start": 8.3,
+  "end": 8.48,
+  "src": "on-camera"
+ },
+ {
+  "word": "their",
+  "start": 8.48,
+  "end": 8.62,
+  "src": "on-camera"
+ },
+ {
+  "word": "arms.",
+  "start": 8.62,
+  "end": 8.86,
+  "src": "on-camera"
+ },
+ {
+  "word": "That's",
+  "start": 9.16,
+  "end": 9.44,
+  "src": "on-camera"
+ },
+ {
+  "word": "not",
+  "start": 9.44,
+  "end": 9.54,
+  "src": "on-camera"
+ },
+ {
+  "word": "what",
+  "start": 9.54,
+  "end": 9.66,
+  "src": "on-camera"
+ },
+ {
+  "word": "you're",
+  "start": 9.66,
+  "end": 9.76,
+  "src": "on-camera"
+ },
+ {
+  "word": "supposed",
+  "start": 9.76,
+  "end": 9.9,
+  "src": "on-camera"
+ },
+ {
+  "word": "to",
+  "start": 9.9,
+  "end": 10.06,
+  "src": "on-camera"
+ },
+ {
+  "word": "do.",
+  "start": 10.06,
+  "end": 10.24,
+  "src": "on-camera"
+ },
+ {
+  "word": "Yank",
+  "start": 10.55,
+  "end": 10.82,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "the",
+  "start": 10.844,
+  "end": 11.069,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "bars",
+  "start": 11.088,
+  "end": 11.359,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "and",
+  "start": 11.382,
+  "end": 11.607,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "your",
+  "start": 11.627,
+  "end": 11.897,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "weight",
+  "start": 11.921,
+  "end": 12.281,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "goes",
+  "start": 12.312,
+  "end": 12.582,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "back,",
+  "start": 12.606,
+  "end": 12.921,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "the",
+  "start": 12.948,
+  "end": 13.174,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "front",
+  "start": 13.193,
+  "end": 13.508,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "comes",
+  "start": 13.536,
+  "end": 13.851,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "up,",
+  "start": 13.878,
+  "end": 14.104,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "and",
+  "start": 14.123,
+  "end": 14.348,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "you",
+  "start": 14.368,
+  "end": 14.593,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "loop",
+  "start": 14.613,
+  "end": 14.883,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "out.",
+  "start": 14.906,
+  "end": 15.177,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "Push",
+  "start": 15.6,
+  "end": 15.888,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "through",
+  "start": 15.913,
+  "end": 16.344,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "your",
+  "start": 16.381,
+  "end": 16.669,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "feet",
+  "start": 16.694,
+  "end": 16.981,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "instead",
+  "start": 17.006,
+  "end": 17.437,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "and",
+  "start": 17.475,
+  "end": 17.715,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "let",
+  "start": 17.735,
+  "end": 17.975,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "your",
+  "start": 17.996,
+  "end": 18.283,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "hips",
+  "start": 18.308,
+  "end": 18.596,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "come",
+  "start": 18.621,
+  "end": 18.908,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "up.",
+  "start": 18.933,
+  "end": 19.173,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "Your",
+  "start": 19.194,
+  "end": 19.481,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "arms",
+  "start": 19.506,
+  "end": 19.794,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "just",
+  "start": 19.819,
+  "end": 20.106,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "follow.",
+  "start": 20.131,
+  "end": 20.563,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "Do",
+  "start": 20.95,
+  "end": 21.14,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "that",
+  "start": 21.157,
+  "end": 21.442,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "and",
+  "start": 21.467,
+  "end": 21.705,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "the",
+  "start": 21.725,
+  "end": 21.963,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "whole",
+  "start": 21.984,
+  "end": 22.317,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "bike",
+  "start": 22.346,
+  "end": 22.631,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "leaves",
+  "start": 22.656,
+  "end": 23.036,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "the",
+  "start": 23.069,
+  "end": 23.307,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "lip",
+  "start": 23.328,
+  "end": 23.566,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "level.",
+  "start": 23.586,
+  "end": 23.967,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "And",
+  "start": 24.9,
+  "end": 25.124,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "it",
+  "start": 25.144,
+  "end": 25.323,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "all",
+  "start": 25.339,
+  "end": 25.563,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "starts",
+  "start": 25.583,
+  "end": 25.942,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "with",
+  "start": 25.973,
+  "end": 26.242,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "one",
+  "start": 26.266,
+  "end": 26.49,
+  "src": "vo-estimate"
+ },
+ {
+  "word": "thing:",
+  "start": 26.51,
+  "end": 26.869,
+  "src": "vo-estimate"
+ }
 ]

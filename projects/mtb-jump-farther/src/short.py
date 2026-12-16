@@ -38,7 +38,10 @@ W, H, FPS = 1080, 1920, 30
 # colour: phone footage as shot, just a touch of contrast. The on-camera clip gets the red pulled out of
 # the skin (cold cheeks + the old warm grade made you look sunburnt).
 LOOK = 'eq=contrast=1.04:saturation=1.0'
-LOOK_STAND = 'colorbalance=rm=-0.05:rh=-0.03:gm=0.015,eq=saturation=0.95'
+# STAND is 720p and gets upscaled ~2.7x: denoise first, then CAS sharpen (cleaner than unsharp),
+# lift exposure a touch for the overcast light, keep skin neutral (no red push).
+LOOK_STAND = ('hqdn3d=1.5:1.5:4:4,colorbalance=rm=-0.04:rh=-0.02:gm=0.01:bh=-0.01,'
+              'eq=brightness=0.025:gamma=1.06:contrast=0.98:saturation=0.97,cas=0.55')
 
 # ---- picture --------------------------------------------------------------------------------
 # z = zoom of the 9:16 window (1 = full source height). freeze = hold that source frame for dur seconds;
@@ -48,8 +51,7 @@ SEGS = [
     dict(src='J2', ss=2.30, out=3.00, track=True, z=1.15, nat=0.7),
     dict(src='J2', freeze=3.20, dur=3.0, track=True, z=1.3, ann=[('legs', 'legs'), ('arms', 'arms')]),
     dict(src='STAND', ss=5.70, out=8.45, cx=0.47, nat=4.0, voice=True),               # your line
-    dict(src='STAND', ss=8.45, out=10.75, cx=0.48, cy=0.42, z=1.25, nat=4.0, voice=True),
-    dict(src='J2', ss=2.30, out=4.40, speed=3.0, reverse=True, track=True, z=1.15),   # rewind
+    dict(src='STAND', ss=8.45, out=10.75, cx=0.50, cy=0.42, z=1.08, nat=4.0, voice=True),  # gentle punch-in: 720p source, more zoom = mush
     dict(src='J1', ss=0.30, out=0.78, track=True, z=1.3, nat=0.7),                    # yank -> front up
     dict(src='J1', freeze=0.78, dur=2.8, track=True, z=1.3, ann=[('frontup', 'goes')]),
     dict(src='VPJ', ss=7.50, out=9.20, nat=0.6),
@@ -201,7 +203,7 @@ def picture(s, head):
              f"x='max(0,min(iw-ow,({CX})*iw-ow/2))':y='max(0,min(ih-oh,({CY})*ih-oh/2))',scale={W}:{H}:flags=lanczos")
     else:
         v = f'{head},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})*{s.get("cx", .5)}:(ih-{H})/2'
-    v += ',' + (LOOK_STAND + ',unsharp=5:5:0.5' if s['src'] == 'STAND' else LOOK)
+    v += ',' + (LOOK_STAND if s['src'] == 'STAND' else LOOK)
     return v
 
 

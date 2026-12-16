@@ -1,4 +1,4 @@
-# Short: "Stop yanking your bars" (0:28, 9:16)
+# Short: "Stop yanking your bars" (0:27, 9:16)
 
 `output/short_stop_yanking.mp4`, built by `src/short.py`, taken from the takeoff section of the long form (2:27–2:58).
 
@@ -28,7 +28,7 @@ The long form's line ("At the lip, your pop comes from…") assumes you've just 
 
 **Loop:** the last line, "And it all starts with one thing:", runs straight back into "Stop yanking your bars to jump." The end is a POV run-in, so the loop lands on the takeoff.
 
-**Vertical framing:** the 4K side cams are cropped to 9:16 and follow you (same tracks as the long form), so nothing important is lost. The on-camera clip is 720p cropped to vertical, so it's a little soft, with a punch-in on "That's not what you're supposed to do." The rest are your vertical phone clips at full frame.
+**Vertical framing:** the 4K side cams are cropped to 9:16 and follow you (same tracks as the long form), so nothing important is lost. The on-camera clip is 720p, so the vertical crop is already upscaled ~2.7x. It's denoised and sharpened, the exposure is lifted a touch for the overcast light, and the punch-in on "That's not what you're supposed to do." is only 8% so your face stays sharp (the old 25% punch-in turned it to mush). The rest are your vertical phone clips at full frame.
 
 ## Voice-over: read each line so it starts at its time
 Say it like you'd say it to a friend at the park; change words if they sound wrong in your mouth (if a marker's
@@ -38,12 +38,11 @@ word changes, edit that word in `short.py`). Your on-camera line plays as is, so
 |---|---|---|---|
 | 0:00.1 | 2.2 s | Stop yanking your bars to jump. Seriously. | white box hook · slow-mo takeoff |
 | 0:02.5 | 2.8 s | Your pop comes from your legs, not your arms. | freeze: green circle "legs ✅" on *legs*, red circle "not arms ❌" on *arms* |
-| 0:05.4 | 5.0 s | *(your on-camera clip: "Most of them, they move back and yank with their arms. That's not what you're supposed to do.")* | punch-in on the second sentence |
-| 0:10.5 | 0.7 s | *(rewind)* | |
-| 0:11.3 | 4.6 s | Yank the bars and your weight goes back, the front comes up, and you loop out. | freeze: red circle + arrow on the front wheel on *goes back*; 💀 on *loop* |
-| 0:16.3 | 5.0 s | Push through your feet instead and let your hips come up. Your arms just follow. | freeze: green "push" arrow at the pedals, yellow "hips up" on *hips* |
-| 0:21.7 | 3.0 s | Do that and the whole bike leaves the lip level. | freeze: dashed line through both axles, "level ✅" |
-| 0:25.6 | 2.0 s | And it all starts with one thing: | POV run-in → loops to the start |
+| 0:05.4 | 5.0 s | *(your on-camera clip: "Most of them, they move back and yank with their arms. That's not what you're supposed to do.")* | gentle punch-in on the second sentence, then straight into the next line (no rewind) |
+| 0:10.6 | 4.6 s | Yank the bars and your weight goes back, the front comes up, and you loop out. | freeze: red circle + arrow on the front wheel on *goes back*; 💀 on *loop* |
+| 0:15.6 | 5.0 s | Push through your feet instead and let your hips come up. Your arms just follow. | freeze: green "push" arrow at the pedals, yellow "hips up" on *hips* |
+| 0:21.0 | 3.0 s | Do that and the whole bike leaves the lip level. | freeze: dashed line through both axles, "level ✅" |
+| 0:24.9 | 2.0 s | And it all starts with one thing: | POV run-in → loops to the start |
 
 **After recording** (one take, starting at 0:00 of the Short; you can talk over the on-camera part or leave it silent):
 ```bash

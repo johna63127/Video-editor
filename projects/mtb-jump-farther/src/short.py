@@ -58,7 +58,7 @@ SEGS = [
     dict(src='COMP', ss=2.00, out=4.00, nat=0.6),                                     # push through feet
     dict(src='J2', freeze=3.05, dur=2.05, track=True, z=1.3, ann=[('push', 'feet'), ('hipsup', 'hips')]),
     dict(src='J2', ss=3.05, out=4.40, track=True, z=1.3),                            # real speed: 30 fps sources can't do smooth slow-mo
-    dict(src='J1', ss=0.00, out=1.30, track=True, z=1.3, nat=0.8),                    # level
+    dict(src='VPJ', ss=4.80, out=6.10, nat=0.6),     # other angle: cutting J2 -> J1 (same camera) looked like a rewind
     dict(src='J1', freeze=1.30, dur=1.6, track=True, z=1.3, ann=[('level', 'bike')]),
     dict(src='J1', ss=1.30, out=2.20, track=True, z=1.3, nat=0.8),
     dict(src='POV', ss=9.50, out=11.90, nat=0.6),                                     # loop line -> hook

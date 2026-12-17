@@ -47,7 +47,7 @@ LOOK_STAND = ('hqdn3d=1.5:1.5:4:4,huesaturation=hue=15:saturation=-0.25:colors=r
 # z = zoom of the 9:16 window (1 = full source height). freeze = hold that source frame for dur seconds;
 # ann = marker drawings on a freeze, each shown from its word on.
 SEGS = [
-    dict(src='J1', ss=0.45, out=1.30, speed=0.5, track=True, z=1.15),                 # hook
+    dict(src='HIP', ss=1.10, out=2.80, z=1.3, cx=0.55, cy=0.30),                     # hook: a jump not used again, real speed
     dict(src='J2', ss=2.30, out=3.00, track=True, z=1.15, nat=0.7),
     dict(src='J2', freeze=3.20, dur=3.0, track=True, z=1.3, ann=[('legs', 'legs'), ('arms', 'arms')]),
     dict(src='STAND', ss=5.70, out=8.45, cx=0.47, nat=5.1, voice=True),               # your line
@@ -56,8 +56,8 @@ SEGS = [
     dict(src='J1', freeze=0.78, dur=2.8, track=True, z=1.3, ann=[('frontup', 'goes')]),
     dict(src='VPJ', ss=7.50, out=9.20, nat=0.6),
     dict(src='COMP', ss=2.00, out=4.00, nat=0.6),                                     # push through feet
-    dict(src='J2', freeze=3.05, dur=1.6, track=True, z=1.3, ann=[('push', 'feet'), ('hipsup', 'hips')]),
-    dict(src='J2', ss=3.05, out=3.95, speed=0.5, track=True, z=1.3),
+    dict(src='J2', freeze=3.05, dur=2.05, track=True, z=1.3, ann=[('push', 'feet'), ('hipsup', 'hips')]),
+    dict(src='J2', ss=3.05, out=4.40, track=True, z=1.3),                            # real speed: 30 fps sources can't do smooth slow-mo
     dict(src='J1', ss=0.00, out=1.30, track=True, z=1.3, nat=0.8),                    # level
     dict(src='J1', freeze=1.30, dur=1.6, track=True, z=1.3, ann=[('level', 'bike')]),
     dict(src='J1', ss=1.30, out=2.20, track=True, z=1.3, nat=0.8),
@@ -227,7 +227,9 @@ def picture(s, head):
         v = (f"{head},crop=w=trunc(ih/{z}*9/16/2)*2:h=trunc(ih/{z}/2)*2:"
              f"x='max(0,min(iw-ow,({CX})*iw-ow/2))':y='max(0,min(ih-oh,({CY})*ih-oh/2))',scale={W}:{H}:flags=lanczos")
     else:
-        v = f'{head},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})*{s.get("cx", .5)}:(ih-{H})/2'
+        zw, zh = round(W * z / 2) * 2, round(H * z / 2) * 2
+        v = (f'{head},scale={zw}:{zh}:force_original_aspect_ratio=increase:flags=lanczos,'
+             f'crop={W}:{H}:(iw-{W})*{s.get("cx", .5)}:(ih-{H})*{s.get("cy", .5)}')
     v += ',' + {'STAND': LOOK_STAND, 'STAND_SR': LOOK_STAND_SR}.get(s['src'], LOOK)
     return v
 

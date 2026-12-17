@@ -5,7 +5,7 @@
 **v2 look (less template, still classic Shorts):** hook in the white in-app text box, bold 2–3 word captions
 that pop on, marker circles and arrows drawn on freeze frames (legs ✅ / not arms ❌, the front wheel coming up,
 push and hips up, a dashed level line), a 💀 pop on "loop out". The color is the footage as shot (the old warm grade
-made your skin red), and the slow motion blends real frames instead of inventing them. The dark checklist cards are gone.
+made your skin red). Everything plays at real speed: all the clips are 30 fps, so half-speed slow-mo only had 15 real frames a second and looked choppy. The hook is a jump (`HIP`) that isn't reused later, so the opening never seems to rewind. The dark checklist cards are gone.
 
 ## Why this section
 A Short has to make sense without the rest of the video. Ranked spans from the long form:
@@ -38,7 +38,7 @@ word changes, edit that word in `short.py`). Your on-camera line plays as is, so
 
 | Starts | Window | Line | On screen |
 |---|---|---|---|
-| 0:00.1 | 2.2 s | Stop yanking your bars to jump. Seriously. | white box hook · slow-mo takeoff |
+| 0:00.1 | 2.2 s | Stop yanking your bars to jump. Seriously. | white box hook · jump at real speed |
 | 0:02.5 | 2.8 s | Your pop comes from your legs, not your arms. | freeze: green circle "legs ✅" on *legs*, red circle "not arms ❌" on *arms* |
 | 0:05.4 | 5.0 s | *(your on-camera clip: "Most of them, they move back and yank with their arms. That's not what you're supposed to do.")* | gentle punch-in on the second sentence, then straight into the next line (no rewind) |
 | 0:10.6 | 4.6 s | Yank the bars and your weight goes back, the front comes up, and you loop out. | freeze: red circle + arrow on the front wheel on *goes back*; 💀 on *loop* |

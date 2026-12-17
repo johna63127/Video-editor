@@ -40,7 +40,7 @@ W, H, FPS = 1080, 1920, 30
 LOOK = 'eq=contrast=1.04:saturation=1.0'
 # STAND is 720p and gets upscaled ~2.7x: denoise first, then CAS sharpen (cleaner than unsharp),
 # lift exposure a touch for the overcast light, keep skin neutral (no red push).
-LOOK_STAND = ('hqdn3d=1.5:1.5:4:4,colorbalance=rm=-0.04:rh=-0.02:gm=0.01:bh=-0.01,'
+LOOK_STAND = ('hqdn3d=1.5:1.5:4:4,huesaturation=hue=15:saturation=-0.25:colors=r+m:strength=3,colorbalance=rm=-0.04:rh=-0.02:gm=0.01:bh=-0.01,'
               'eq=brightness=0.025:gamma=1.06:contrast=0.98:saturation=0.97,cas=0.55')
 
 # ---- picture --------------------------------------------------------------------------------
@@ -50,8 +50,8 @@ SEGS = [
     dict(src='J1', ss=0.45, out=1.30, speed=0.5, track=True, z=1.15),                 # hook
     dict(src='J2', ss=2.30, out=3.00, track=True, z=1.15, nat=0.7),
     dict(src='J2', freeze=3.20, dur=3.0, track=True, z=1.3, ann=[('legs', 'legs'), ('arms', 'arms')]),
-    dict(src='STAND', ss=5.70, out=8.45, cx=0.47, nat=4.3, voice=True),               # your line
-    dict(src='STAND', ss=8.45, out=10.75, cx=0.50, cy=0.42, z=1.08, nat=4.3, voice=True),  # gentle punch-in: 720p source, more zoom = mush
+    dict(src='STAND', ss=5.70, out=8.45, cx=0.47, nat=5.1, voice=True),               # your line
+    dict(src='STAND', ss=8.45, out=10.75, cx=0.50, cy=0.42, z=1.08, nat=5.1, voice=True),  # gentle punch-in: 720p source, more zoom = mush
     dict(src='J1', ss=0.30, out=0.78, track=True, z=1.3, nat=0.7),                    # yank -> front up
     dict(src='J1', freeze=0.78, dur=2.8, track=True, z=1.3, ann=[('frontup', 'goes')]),
     dict(src='VPJ', ss=7.50, out=9.20, nat=0.6),
@@ -187,7 +187,8 @@ def pw(kf, T):
 # The talking clip, AI-upscaled by make_stand_sr.py (region x 390-840 of the 720p frame, source time from 5.6 s).
 # If it's there, STAND segments read from it; crop centres are remapped into the region.
 STAND_SR = os.path.join(HERE, 'build', 'stand_sr.mp4')
-LOOK_STAND_SR = ('colorbalance=rm=-0.04:rh=-0.02:gm=0.01:bh=-0.01,'
+# skin: cold cheeks read pink-red (hue ~10deg, R/G 1.33); shift reds toward peach (~21deg, R/G 1.22)
+LOOK_STAND_SR = ('huesaturation=hue=15:saturation=-0.25:colors=r+m:strength=3,colorbalance=rm=-0.04:rh=-0.02:gm=0.01:bh=-0.01,'
                  'eq=brightness=0.025:gamma=1.06:contrast=0.98:saturation=0.97,cas=0.2,noise=alls=3:allf=t')
 if os.path.exists(STAND_SR) and '--no-sr' not in sys.argv:
     SRC['STAND_SR'] = (STAND_SR, 'land')
@@ -203,6 +204,9 @@ if os.path.exists(STAND_SR) and '--no-sr' not in sys.argv:
 VOICE = ('highpass=f=120:p=2,highpass=f=120:p=2,afftdn=nf=-25,equalizer=f=300:t=q:w=1.2:g=-2,'
          'equalizer=f=2500:t=q:w=1.2:g=5,lowpass=f=7500:p=2,'
          'acompressor=threshold=-24dB:ratio=3:attack=5:release=120:makeup=3')
+# when the voice was already cleaned by clean_voice.py (DPDFNet) only shape it, no more denoise
+VOICE_CLEAN = ('highpass=f=90:p=2,equalizer=f=300:t=q:w=1.2:g=-2,equalizer=f=2500:t=q:w=1.2:g=4,'
+               'acompressor=threshold=-24dB:ratio=3:attack=5:release=120:makeup=3')
 MUSIC_UNDER_VOICE = 0.05     # music almost out while you talk on camera
 
 def seg_dur(s):
@@ -255,7 +259,7 @@ def render_seg(i, s, tmp, ann_t=()):
     nat = s.get('nat') if sp == 1.0 and fz is None and not s.get('reverse') else None
     if nat:
         a = f'[0:a]asetpts=PTS-STARTPTS,atrim=0:{D:.3f}'
-        if s.get('voice'): a += ',' + VOICE
+        if s.get('voice'): a += ',' + (VOICE_CLEAN if s['src'] == 'STAND_SR' else VOICE)
         a += f',volume={nat}' + (',alimiter=limit=0.89:level=false' if s.get('voice') else '') + f',apad,atrim=0:{D:.3f},aformat=sample_rates=48000:channel_layouts=stereo[a]'
     else:
         a = f'anullsrc=r=48000:cl=stereo,atrim=0:{D:.3f}[a]'

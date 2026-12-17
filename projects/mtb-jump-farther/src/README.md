@@ -37,6 +37,8 @@ Animation: 0.15 s pop in (overshoot) and 0.15 s shrink/fade out. Photos drift-zo
 pip install onnxruntime
 # model: realesr-general-x4v3 ONNX (BSD-3), e.g. huggingface.co/CoderViking/realesr-general-x4v3-onnx
 python3 make_stand_sr.py realesr-general-x4v3.onnx   # ~9 min on 4 CPU cores, writes build/stand_sr.mp4
+pip install sherpa-onnx soundfile
+python3 clean_voice.py dpdfnet2_48khz_hr.onnx         # huggingface.co/Ceva-IP/DPDFNet (Apache-2.0): wind/hiss out of the on-camera voice
 python3 short.py ../../../output/short_stop_yanking.mp4 --words short_words.json
 ```
 

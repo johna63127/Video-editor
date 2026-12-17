@@ -1,0 +1,488 @@
+[
+ {
+  "word": "Stop",
+  "start": 0.1,
+  "end": 0.54,
+  "src": "vo"
+ },
+ {
+  "word": "yanking",
+  "start": 0.54,
+  "end": 0.8,
+  "src": "vo"
+ },
+ {
+  "word": "your",
+  "start": 0.8,
+  "end": 1.06,
+  "src": "vo"
+ },
+ {
+  "word": "bars",
+  "start": 1.06,
+  "end": 1.28,
+  "src": "vo"
+ },
+ {
+  "word": "to",
+  "start": 1.28,
+  "end": 1.5,
+  "src": "vo"
+ },
+ {
+  "word": "jump.",
+  "start": 1.5,
+  "end": 1.7,
+  "src": "vo"
+ },
+ {
+  "word": "Seriously.",
+  "start": 1.82,
+  "end": 2.2,
+  "src": "vo"
+ },
+ {
+  "word": "Your",
+  "start": 3.0,
+  "end": 3.14,
+  "src": "vo"
+ },
+ {
+  "word": "pop",
+  "start": 3.14,
+  "end": 3.34,
+  "src": "vo"
+ },
+ {
+  "word": "comes",
+  "start": 3.34,
+  "end": 3.56,
+  "src": "vo"
+ },
+ {
+  "word": "from",
+  "start": 3.56,
+  "end": 3.74,
+  "src": "vo"
+ },
+ {
+  "word": "your",
+  "start": 3.74,
+  "end": 3.9,
+  "src": "vo"
+ },
+ {
+  "word": "legs,",
+  "start": 3.9,
+  "end": 4.1,
+  "src": "vo"
+ },
+ {
+  "word": "not",
+  "start": 4.24,
+  "end": 4.36,
+  "src": "vo"
+ },
+ {
+  "word": "your",
+  "start": 4.36,
+  "end": 4.54,
+  "src": "vo"
+ },
+ {
+  "word": "arms.",
+  "start": 4.54,
+  "end": 4.78,
+  "src": "vo"
+ },
+ {
+  "word": "Most",
+  "start": 5.58,
+  "end": 5.96,
+  "src": "on-camera"
+ },
+ {
+  "word": "of",
+  "start": 5.96,
+  "end": 6.1,
+  "src": "on-camera"
+ },
+ {
+  "word": "them,",
+  "start": 6.1,
+  "end": 6.28,
+  "src": "on-camera"
+ },
+ {
+  "word": "they",
+  "start": 6.28,
+  "end": 6.56,
+  "src": "on-camera"
+ },
+ {
+  "word": "move",
+  "start": 6.56,
+  "end": 6.74,
+  "src": "on-camera"
+ },
+ {
+  "word": "back",
+  "start": 6.74,
+  "end": 7.04,
+  "src": "on-camera"
+ },
+ {
+  "word": "and",
+  "start": 7.04,
+  "end": 7.98,
+  "src": "on-camera"
+ },
+ {
+  "word": "yank",
+  "start": 7.98,
+  "end": 8.3,
+  "src": "on-camera"
+ },
+ {
+  "word": "with",
+  "start": 8.3,
+  "end": 8.48,
+  "src": "on-camera"
+ },
+ {
+  "word": "their",
+  "start": 8.48,
+  "end": 8.62,
+  "src": "on-camera"
+ },
+ {
+  "word": "arms.",
+  "start": 8.62,
+  "end": 8.86,
+  "src": "on-camera"
+ },
+ {
+  "word": "That's",
+  "start": 9.16,
+  "end": 9.44,
+  "src": "on-camera"
+ },
+ {
+  "word": "not",
+  "start": 9.44,
+  "end": 9.54,
+  "src": "on-camera"
+ },
+ {
+  "word": "what",
+  "start": 9.54,
+  "end": 9.66,
+  "src": "on-camera"
+ },
+ {
+  "word": "you're",
+  "start": 9.66,
+  "end": 9.76,
+  "src": "on-camera"
+ },
+ {
+  "word": "supposed",
+  "start": 9.76,
+  "end": 9.9,
+  "src": "on-camera"
+ },
+ {
+  "word": "to",
+  "start": 9.9,
+  "end": 10.06,
+  "src": "on-camera"
+ },
+ {
+  "word": "do.",
+  "start": 10.06,
+  "end": 10.24,
+  "src": "on-camera"
+ },
+ {
+  "word": "Yank",
+  "start": 10.74,
+  "end": 11.18,
+  "src": "vo"
+ },
+ {
+  "word": "the",
+  "start": 11.18,
+  "end": 11.32,
+  "src": "vo"
+ },
+ {
+  "word": "bars",
+  "start": 11.32,
+  "end": 11.52,
+  "src": "vo"
+ },
+ {
+  "word": "and",
+  "start": 11.52,
+  "end": 11.74,
+  "src": "vo"
+ },
+ {
+  "word": "your",
+  "start": 11.74,
+  "end": 11.84,
+  "src": "vo"
+ },
+ {
+  "word": "weight",
+  "start": 11.84,
+  "end": 12.0,
+  "src": "vo"
+ },
+ {
+  "word": "goes",
+  "start": 12.0,
+  "end": 12.2,
+  "src": "vo"
+ },
+ {
+  "word": "back.",
+  "start": 12.2,
+  "end": 12.42,
+  "src": "vo"
+ },
+ {
+  "word": "The",
+  "start": 12.84,
+  "end": 12.94,
+  "src": "vo"
+ },
+ {
+  "word": "front",
+  "start": 12.94,
+  "end": 13.12,
+  "src": "vo"
+ },
+ {
+  "word": "comes",
+  "start": 13.12,
+  "end": 13.44,
+  "src": "vo"
+ },
+ {
+  "word": "up",
+  "start": 13.44,
+  "end": 13.66,
+  "src": "vo"
+ },
+ {
+  "word": "and",
+  "start": 13.66,
+  "end": 13.96,
+  "src": "vo"
+ },
+ {
+  "word": "you",
+  "start": 13.96,
+  "end": 14.06,
+  "src": "vo"
+ },
+ {
+  "word": "loop",
+  "start": 14.06,
+  "end": 14.24,
+  "src": "vo"
+ },
+ {
+  "word": "out.",
+  "start": 14.24,
+  "end": 14.44,
+  "src": "vo"
+ },
+ {
+  "word": "Push",
+  "start": 15.62,
+  "end": 16.06,
+  "src": "vo"
+ },
+ {
+  "word": "through",
+  "start": 16.06,
+  "end": 16.34,
+  "src": "vo"
+ },
+ {
+  "word": "your",
+  "start": 16.34,
+  "end": 16.82,
+  "src": "vo"
+ },
+ {
+  "word": "feet",
+  "start": 16.82,
+  "end": 17.08,
+  "src": "vo"
+ },
+ {
+  "word": "instead.",
+  "start": 17.08,
+  "end": 17.48,
+  "src": "vo"
+ },
+ {
+  "word": "Let",
+  "start": 18.2,
+  "end": 18.5,
+  "src": "vo"
+ },
+ {
+  "word": "your",
+  "start": 18.5,
+  "end": 18.86,
+  "src": "vo"
+ },
+ {
+  "word": "hips",
+  "start": 18.86,
+  "end": 19.08,
+  "src": "vo"
+ },
+ {
+  "word": "come",
+  "start": 19.08,
+  "end": 19.26,
+  "src": "vo"
+ },
+ {
+  "word": "up.",
+  "start": 19.26,
+  "end": 19.44,
+  "src": "vo"
+ },
+ {
+  "word": "Your",
+  "start": 19.68,
+  "end": 19.74,
+  "src": "vo"
+ },
+ {
+  "word": "arms",
+  "start": 19.74,
+  "end": 19.96,
+  "src": "vo"
+ },
+ {
+  "word": "just",
+  "start": 19.96,
+  "end": 20.12,
+  "src": "vo"
+ },
+ {
+  "word": "follow.",
+  "start": 20.12,
+  "end": 20.38,
+  "src": "vo"
+ },
+ {
+  "word": "Do",
+  "start": 21.32,
+  "end": 21.55,
+  "src": "vo"
+ },
+ {
+  "word": "that",
+  "start": 21.6,
+  "end": 21.78,
+  "src": "vo"
+ },
+ {
+  "word": "and",
+  "start": 21.8,
+  "end": 21.98,
+  "src": "vo"
+ },
+ {
+  "word": "the",
+  "start": 22.0,
+  "end": 22.1,
+  "src": "vo"
+ },
+ {
+  "word": "whole",
+  "start": 22.12,
+  "end": 22.22,
+  "src": "vo"
+ },
+ {
+  "word": "bike",
+  "start": 22.24,
+  "end": 22.42,
+  "src": "vo"
+ },
+ {
+  "word": "leaves",
+  "start": 22.44,
+  "end": 22.78,
+  "src": "vo"
+ },
+ {
+  "word": "the",
+  "start": 22.82,
+  "end": 22.96,
+  "src": "vo"
+ },
+ {
+  "word": "lip",
+  "start": 22.98,
+  "end": 23.14,
+  "src": "vo"
+ },
+ {
+  "word": "level.",
+  "start": 23.16,
+  "end": 23.58,
+  "src": "vo"
+ },
+ {
+  "word": "And",
+  "start": 24.88,
+  "end": 25.23,
+  "src": "vo"
+ },
+ {
+  "word": "it",
+  "start": 25.28,
+  "end": 25.36,
+  "src": "vo"
+ },
+ {
+  "word": "all",
+  "start": 25.38,
+  "end": 25.5,
+  "src": "vo"
+ },
+ {
+  "word": "starts",
+  "start": 25.52,
+  "end": 25.72,
+  "src": "vo"
+ },
+ {
+  "word": "with",
+  "start": 25.74,
+  "end": 25.9,
+  "src": "vo"
+ },
+ {
+  "word": "one",
+  "start": 25.92,
+  "end": 26.08,
+  "src": "vo"
+ },
+ {
+  "word": "thing:",
+  "start": 26.1,
+  "end": 26.48,
+  "src": "vo"
+ }
+]

@@ -356,7 +356,13 @@ def main():
     mix = ['[0:a]', '[mus]']
     if vo:
         inputs += ['-i', vo]
-        fg.append(f'[{n + 1}:a]volume=1.0,apad,atrim=0:{total:.3f}[vo]'); mix.append('[vo]')
+        # your VO: light clean-up, then it ducks the music smoothly (sidechain) so the beat dips under every line
+        fg.append(f'[{n + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=80,'
+                  f'acompressor=threshold=-20dB:ratio=2.5:attack=5:release=150:makeup=1.5,volume=1.45,apad,atrim=0:{total:.3f},'
+                  f'asplit[vo][vosc]')
+        mix[1] = '[musd]'
+        fg.append('[mus][vosc]sidechaincompress=threshold=0.02:ratio=5:attack=15:release=350:makeup=1[musd]')
+        mix.append('[vo]')
     fg.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=first,alimiter=limit=0.8:level=false[aout]")
     script = f'{tmp}/fg.txt'; open(script, 'w').write(';\n'.join(fg))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex_script', script, '-map', '[vout]', '-map', '[aout]',

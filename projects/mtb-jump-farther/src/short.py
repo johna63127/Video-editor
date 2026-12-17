@@ -55,7 +55,7 @@ SEGS = [
     dict(src='J1', ss=0.30, out=0.78, track=True, z=1.3, nat=0.7),                    # yank -> front up
     dict(src='J1', freeze=0.78, dur=2.8, track=True, z=1.3, ann=[('frontup', 'goes')]),
     dict(src='VPJ', ss=7.50, out=9.20, nat=0.6),
-    dict(src='COMP', ss=2.00, out=4.00, nat=0.6),                                     # push through feet
+    dict(src='COMP', ss=2.00, out=4.00, reverse=True),   # the COMP file is itself reversed footage (bike faces left, travels right): reverse = real time
     dict(src='J2', freeze=3.05, dur=2.05, track=True, z=1.3, ann=[('push', 'feet'), ('hipsup', 'hips')]),
     dict(src='J2', ss=3.05, out=4.40, track=True, z=1.3),                            # real speed: 30 fps sources can't do smooth slow-mo
     dict(src='VPJ', ss=4.80, out=6.10, nat=0.6),     # other angle: cutting J2 -> J1 (same camera) looked like a rewind

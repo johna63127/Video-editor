@@ -30,6 +30,8 @@ The long form's line ("At the lip, your pop comes from…") assumes you've just 
 
 **Vertical framing:** the 4K side cams are cropped to 9:16 and follow you (same tracks as the long form), so nothing important is lost. The on-camera clip is 720p, so the vertical crop is already upscaled ~2.7x. It's denoised and sharpened, the exposure is lifted a touch for the overcast light, and the punch-in on "That's not what you're supposed to do." is only 8% so your face stays sharp (the old 25% punch-in turned it to mush). The rest are your vertical phone clips at full frame.
 
+**On-camera audio:** the phone mic caught mostly wind rumble and hiss, with your consonants weak. The clip gets a steep low cut, light denoise, a 2.5 kHz lift so words like *not* and *what* cut through, and a hiss cut above 7.5 kHz. The music drops almost to silence while you talk. The picture is AI-upscaled (`src/make_stand_sr.py`), mixed with a plain upscale so skin doesn't look waxy. Re-filming this line closer to the phone, out of the wind, would still beat any cleanup.
+
 ## Voice-over: read each line so it starts at its time
 Say it like you'd say it to a friend at the park; change words if they sound wrong in your mouth (if a marker's
 word changes, edit that word in `short.py`). Your on-camera line plays as is, so don't read over it.

@@ -50,8 +50,8 @@ SEGS = [
     dict(src='J1', ss=0.45, out=1.30, speed=0.5, track=True, z=1.15),                 # hook
     dict(src='J2', ss=2.30, out=3.00, track=True, z=1.15, nat=0.7),
     dict(src='J2', freeze=3.20, dur=3.0, track=True, z=1.3, ann=[('legs', 'legs'), ('arms', 'arms')]),
-    dict(src='STAND', ss=5.70, out=8.45, cx=0.47, nat=4.0, voice=True),               # your line
-    dict(src='STAND', ss=8.45, out=10.75, cx=0.50, cy=0.42, z=1.08, nat=4.0, voice=True),  # gentle punch-in: 720p source, more zoom = mush
+    dict(src='STAND', ss=5.70, out=8.45, cx=0.47, nat=4.3, voice=True),               # your line
+    dict(src='STAND', ss=8.45, out=10.75, cx=0.50, cy=0.42, z=1.08, nat=4.3, voice=True),  # gentle punch-in: 720p source, more zoom = mush
     dict(src='J1', ss=0.30, out=0.78, track=True, z=1.3, nat=0.7),                    # yank -> front up
     dict(src='J1', freeze=0.78, dur=2.8, track=True, z=1.3, ann=[('frontup', 'goes')]),
     dict(src='VPJ', ss=7.50, out=9.20, nat=0.6),
@@ -184,6 +184,27 @@ def pw(kf, T):
     return f'if(lt({T},{kf[0][0]:.4f}),{kf[0][1]:.4f},{e})'
 
 
+# The talking clip, AI-upscaled by make_stand_sr.py (region x 390-840 of the 720p frame, source time from 5.6 s).
+# If it's there, STAND segments read from it; crop centres are remapped into the region.
+STAND_SR = os.path.join(HERE, 'build', 'stand_sr.mp4')
+LOOK_STAND_SR = ('colorbalance=rm=-0.04:rh=-0.02:gm=0.01:bh=-0.01,'
+                 'eq=brightness=0.025:gamma=1.06:contrast=0.98:saturation=0.97,cas=0.2,noise=alls=3:allf=t')
+if os.path.exists(STAND_SR) and '--no-sr' not in sys.argv:
+    SRC['STAND_SR'] = (STAND_SR, 'land')
+    for _s in SEGS:
+        if _s['src'] == 'STAND':
+            _s.update(src='STAND_SR', ss=round(_s['ss'] - 5.6, 3), out=round(_s['out'] - 5.6, 3),
+                      cx=round((_s.get('cx', .5) * 1280 - 390) / 450, 4))
+
+# On-camera mic: wind rumble is most of the energy and above ~7 kHz it's nearly all hiss (the two mics
+# don't agree there), while the consonants at 1-4 kHz are weak. So: steep low cut, light spectral denoise,
+# trim the boxy 300 Hz, lift 2.5 kHz for the consonants, cut the hiss. Heavy neural denoise (RNNoise)
+# made the gaps silent but ate consonants ("not what you're" became "how we're"), so it's not used.
+VOICE = ('highpass=f=120:p=2,highpass=f=120:p=2,afftdn=nf=-25,equalizer=f=300:t=q:w=1.2:g=-2,'
+         'equalizer=f=2500:t=q:w=1.2:g=5,lowpass=f=7500:p=2,'
+         'acompressor=threshold=-24dB:ratio=3:attack=5:release=120:makeup=3')
+MUSIC_UNDER_VOICE = 0.05     # music almost out while you talk on camera
+
 def seg_dur(s):
     if s.get('freeze') is not None: return s['dur']
     return round((s['out'] - s['ss']) / s.get('speed', 1.0) * FPS) / FPS
@@ -203,7 +224,7 @@ def picture(s, head):
              f"x='max(0,min(iw-ow,({CX})*iw-ow/2))':y='max(0,min(ih-oh,({CY})*ih-oh/2))',scale={W}:{H}:flags=lanczos")
     else:
         v = f'{head},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})*{s.get("cx", .5)}:(ih-{H})/2'
-    v += ',' + (LOOK_STAND if s['src'] == 'STAND' else LOOK)
+    v += ',' + {'STAND': LOOK_STAND, 'STAND_SR': LOOK_STAND_SR}.get(s['src'], LOOK)
     return v
 
 
@@ -234,8 +255,8 @@ def render_seg(i, s, tmp, ann_t=()):
     nat = s.get('nat') if sp == 1.0 and fz is None and not s.get('reverse') else None
     if nat:
         a = f'[0:a]asetpts=PTS-STARTPTS,atrim=0:{D:.3f}'
-        if s.get('voice'): a += ',highpass=f=110,afftdn=nf=-25,acompressor=threshold=-20dB:ratio=3:makeup=2'
-        a += f',volume={nat},apad,atrim=0:{D:.3f},aformat=sample_rates=48000:channel_layouts=stereo[a]'
+        if s.get('voice'): a += ',' + VOICE
+        a += f',volume={nat}' + (',alimiter=limit=0.89:level=false' if s.get('voice') else '') + f',apad,atrim=0:{D:.3f},aformat=sample_rates=48000:channel_layouts=stereo[a]'
     else:
         a = f'anullsrc=r=48000:cl=stereo,atrim=0:{D:.3f}[a]'
     f.append(a)
@@ -324,13 +345,13 @@ def main():
     n = len(ov) + 1
     inputs += ['-ss', f'{MUSIC_IN}', '-i', MUSIC]
     dk = '+'.join(f'between(t,{a0:.2f},{b0:.2f})' for a0, b0 in duck) or '0'
-    fg.append(f"[{n}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,volume='if({dk},0.12,0.5)':eval=frame,"
+    fg.append(f"[{n}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,volume='if({dk},{MUSIC_UNDER_VOICE},0.5)':eval=frame,"
               f"afade=t=in:d=0.05,afade=t=out:st={total - 0.25:.3f}:d=0.25[mus]")
     mix = ['[0:a]', '[mus]']
     if vo:
         inputs += ['-i', vo]
         fg.append(f'[{n + 1}:a]volume=1.0,apad,atrim=0:{total:.3f}[vo]'); mix.append('[vo]')
-    fg.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=first,alimiter=limit=0.9[aout]")
+    fg.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=first,alimiter=limit=0.8:level=false[aout]")
     script = f'{tmp}/fg.txt'; open(script, 'w').write(';\n'.join(fg))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex_script', script, '-map', '[vout]', '-map', '[aout]',
                     '-t', f'{total:.3f}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',

@@ -30,3 +30,15 @@ If you ad-lib and an anchor word disappears, it names the word: change that entr
 To pick the second occurrence of a repeated word, add `"after": "<earlier word>"`.
 
 Animation: 0.15 s pop in (overshoot) and 0.15 s shrink/fade out. Photos drift-zoom ~3.5 %; memes shake on arrival, then punch in 7 %.
+
+## Short (`short.py`)
+
+```bash
+pip install onnxruntime
+# model: realesr-general-x4v3 ONNX (BSD-3), e.g. huggingface.co/CoderViking/realesr-general-x4v3-onnx
+python3 make_stand_sr.py realesr-general-x4v3.onnx   # ~9 min on 4 CPU cores, writes build/stand_sr.mp4
+python3 short.py ../../../output/short_stop_yanking.mp4 --words short_words.json
+```
+
+`make_stand_sr.py` AI-upscales the 720p talking clip so it's sharp cropped to 9:16. `short.py` uses it when
+`build/stand_sr.mp4` exists (add `--no-sr` to use the plain clip). See `../SHORT_VO.md` for the voice-over.

@@ -2,7 +2,7 @@
 
 `output/short_stop_yanking.mp4`, built by `src/short.py`, taken from the takeoff section of the long form (2:27–2:58).
 
-**v2 look (less template, still classic Shorts):** hook in the white in-app text box, bold 2–3 word captions
+**Look (v11: less template, still classic Shorts):** no emoji anywhere, markers are plain hand-drawn circles/arrows (green = do this, red = not this) with no labels, only 7 yellow caption words, the talking clip is the real footage (no AI upscale) with the voice cleaned. Earlier: hook in the white in-app text box, bold 2–3 word captions
 that pop on, marker circles and arrows drawn on freeze frames (legs ✅ / not arms ❌, the front wheel coming up,
 push and hips up, a dashed level line), a 💀 pop on "loop out". The color is the footage as shot (the old warm grade
 made your skin red). Everything plays at real speed: all the clips are 30 fps, so half-speed slow-mo only had 15 real frames a second and looked choppy. The hook is a jump (`HIP`) that isn't reused later, so the opening never seems to rewind. The dark checklist cards are gone.
@@ -24,7 +24,7 @@ The long form's line ("At the lip, your pop comes from…") assumes you've just 
 - Alt: "If your bike keeps looping out, this is why."
 - Alt: "Your pop doesn't come from your arms."
 
-**On-screen text, first 2.4 s** (white box, different words from the spoken line): *why you keep looping out 💀*
+**On-screen text, first 2.4 s** (white box, different words from the spoken line): *why you keep looping out*
 
 **Loop:** the last line, "And it all starts with one thing:", runs straight back into "Stop yanking your bars to jump." The end is a POV run-in, so the loop lands on the takeoff.
 
@@ -39,11 +39,11 @@ word changes, edit that word in `short.py`). Your on-camera line plays as is, so
 | Starts | Window | Line | On screen |
 |---|---|---|---|
 | 0:00.1 | 2.2 s | Stop yanking your bars to jump. Seriously. | white box hook · jump at real speed |
-| 0:02.5 | 2.8 s | Your pop comes from your legs, not your arms. | freeze: green circle "legs ✅" on *legs*, red circle "not arms ❌" on *arms* |
+| 0:02.5 | 2.8 s | Your pop comes from your legs, not your arms. | freeze: green circle on *legs*, red circle on *arms* |
 | 0:05.4 | 5.0 s | *(your on-camera clip: "Most of them, they move back and yank with their arms. That's not what you're supposed to do.")* | gentle punch-in on the second sentence, then straight into the next line (no rewind) |
-| 0:10.6 | 4.6 s | Yank the bars and your weight goes back, the front comes up, and you loop out. | freeze: red circle + arrow on the front wheel on *goes back*; 💀 on *loop* |
-| 0:15.6 | 5.0 s | Push through your feet instead and let your hips come up. Your arms just follow. | freeze: green "push" arrow at the pedals, yellow "hips up" on *hips* |
-| 0:21.0 | 3.0 s | Do that and the whole bike leaves the lip level. | freeze: dashed line through both axles, "level ✅" |
+| 0:10.6 | 4.6 s | Yank the bars and your weight goes back, the front comes up, and you loop out. | freeze: red circle + arrow on the front wheel on *goes back* |
+| 0:15.6 | 5.0 s | Push through your feet instead and let your hips come up. Your arms just follow. | freeze: green arrow down at the pedals on *feet*, green arrow up on *hips* |
+| 0:21.0 | 3.0 s | Do that and the whole bike leaves the lip level. | freeze: dashed line through both axles on *bike* |
 | 0:24.9 | 2.0 s | And it all starts with one thing: | POV run-in → loops to the start |
 
 **After recording** (one take, starting at 0:00 of the Short; you can talk over the on-camera part or leave it silent):

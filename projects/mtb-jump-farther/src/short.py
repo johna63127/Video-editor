@@ -40,7 +40,7 @@ W, H, FPS = 1080, 1920, 30
 LOOK = 'eq=contrast=1.04:saturation=1.0'
 # STAND is 720p and gets upscaled ~2.7x: denoise first, then CAS sharpen (cleaner than unsharp),
 # lift exposure a touch for the overcast light, keep skin neutral (no red push).
-LOOK_STAND = ('hqdn3d=1.5:1.5:4:4,huesaturation=hue=15:saturation=-0.25:colors=r+m:strength=3,colorbalance=rm=-0.04:rh=-0.02:gm=0.01:bh=-0.01,'
+LOOK_STAND = ('hqdn3d=1.5:1.5:4:4,huesaturation=hue=8:saturation=-0.12:colors=r+m:strength=2,colorbalance=rm=-0.04:rh=-0.02:gm=0.01:bh=-0.01,'
               'eq=brightness=0.025:gamma=1.06:contrast=0.98:saturation=0.97,cas=0.55')
 
 # ---- picture --------------------------------------------------------------------------------
@@ -65,11 +65,11 @@ SEGS = [
 ]
 
 # ---- text -----------------------------------------------------------------------------------
-HOOK = ('why you keep looping out', '💀', 0.0, 2.4)   # white box at the top, first 2.4 s
-KEY = {'yanking', 'yank', 'bars', 'legs', 'arms', 'loop', 'feet', 'hips', 'level', 'one', 'thing'}
+HOOK = ('why you keep looping out', None, 0.0, 2.4)   # white box at the top, first 2.4 s
+KEY = {'yanking', 'legs', 'arms', 'loop', 'feet', 'hips', 'level'}   # few yellow words: busier reads as template
 WH, YL, GR, RD = (255, 255, 255, 255), (255, 214, 10, 255), (60, 220, 90, 255), (255, 59, 48, 255)
 EMOJI = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'
-POPS = [('💀', 'loop', 1.3, 560)]                    # emoji pops on the punchline word: (emoji, word, seconds, y)
+POPS = []   # no emoji pops: they read as AI template                    # emoji pops on the punchline word: (emoji, word, seconds, y)
 
 
 def mont(sz, wt=800):
@@ -103,12 +103,12 @@ def caption_img(words, sz=84, stroke=9, pad=24):
 def hook_img(text, emo):
     """the native white text box (sentence case, black text), like the in-app Shorts text tool"""
     f = mont(58, 700); d = ImageDraw.Draw(Image.new('RGBA', (1, 1)))
-    tw = d.textlength(text, font=f); e = emoji(emo, 62); padx, pady = 30, 20
-    im = Image.new('RGBA', (int(tw + e.width + 12 + 2 * padx), 58 + 2 * pady + 14))
+    tw = d.textlength(text, font=f); e = emoji(emo, 62) if emo else None; padx, pady = 30, 20
+    im = Image.new('RGBA', (int(tw + (e.width + 12 if e else 0) + 2 * padx), 58 + 2 * pady + 14))
     dr = ImageDraw.Draw(im)
     dr.rounded_rectangle([0, 0, im.width - 1, im.height - 1], 20, fill=(255, 255, 255, 255))
     dr.text((padx, pady - 2), text, font=f, fill=(0, 0, 0, 255))
-    im.alpha_composite(e, (int(padx + tw + 12), (im.height - e.height) // 2))
+    if e: im.alpha_composite(e, (int(padx + tw + 12), (im.height - e.height) // 2))
     return im
 
 
@@ -162,17 +162,17 @@ def m_dashed(d, p0, p1, col, w=10, dash=34, gap=22):
 def ann_layer(name):
     im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im)
     if name == 'legs':      # J2 @3.20: legs driving the bike up the lip
-        m_circle(d, 560, 925, 175, 125, GR, seed=3); m_text(im, 'legs', 860, 1010, GR, emo='✅', rot=-6)
+        m_circle(d, 560, 925, 175, 125, GR, seed=3)
     elif name == 'arms':    # ...arms just along for the ride
-        m_circle(d, 545, 705, 150, 80, RD, seed=7); m_text(im, 'not arms', 330, 530, RD, emo='❌', rot=4)
+        m_circle(d, 545, 705, 150, 80, RD, seed=7)
     elif name == 'frontup':  # J1 @0.78: the front wheel coming up
         m_circle(d, 272, 930, 125, 125, RD, seed=5); m_arrow(d, (470, 1060), (300, 700), 0.35, RD)
     elif name == 'push':    # J2 @3.05: push down through the feet
-        m_arrow(d, (395, 880), (470, 1135), -0.12, GR); m_text(im, 'push', 250, 850, GR, rot=-6)
+        m_arrow(d, (395, 880), (470, 1135), -0.12, GR)
     elif name == 'hipsup':
-        m_arrow(d, (760, 900), (820, 610), 0.15, YL); m_text(im, 'hips up', 870, 480, YL, rot=5)
+        m_arrow(d, (760, 900), (820, 610), 0.15, GR)
     elif name == 'level':   # J1 @1.30: both wheels on one line
-        m_dashed(d, (110, 1088), (960, 1094), WH); m_text(im, 'level', 250, 830, WH, emo='✅', rot=-4)
+        m_dashed(d, (110, 1088), (960, 1094), WH)
     return im
 
 
@@ -186,9 +186,16 @@ def pw(kf, T):
 
 # The talking clip, AI-upscaled by make_stand_sr.py (region x 390-840 of the 720p frame, source time from 5.6 s).
 # If it's there, STAND segments read from it; crop centres are remapped into the region.
-STAND_SR = os.path.join(HERE, 'build', 'stand_sr.mp4')
+STAND_SR = os.path.join(HERE, 'build', 'stand_sr.mp4' if '--sr' in sys.argv else 'stand_plain.mp4')
+_CLEAN = os.path.join(HERE, 'build', 'stand_clean.wav')
+if '--sr' not in sys.argv and not os.path.exists(STAND_SR) and os.path.exists(_CLEAN):
+    # same region and size as the AI version (x 390-840, x4), plain lanczos, with the DPDFNet-cleaned voice
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '5.6', '-t', '5.3', '-i', SRC['STAND'][0], '-i', _CLEAN,
+                    '-map', '0:v', '-map', '1:a', '-vf', 'crop=450:720:390:0,scale=1800:2880:flags=lanczos',
+                    '-c:v', 'libx264', '-crf', '14', '-preset', 'medium', '-pix_fmt', 'yuv420p',
+                    '-c:a', 'aac', '-b:a', '256k', '-ac', '2', '-shortest', STAND_SR], check=True)
 # skin: cold cheeks read pink-red (hue ~10deg, R/G 1.33); shift reds toward peach (~21deg, R/G 1.22)
-LOOK_STAND_SR = ('huesaturation=hue=15:saturation=-0.25:colors=r+m:strength=3,colorbalance=rm=-0.04:rh=-0.02:gm=0.01:bh=-0.01,'
+LOOK_STAND_SR = ('huesaturation=hue=8:saturation=-0.12:colors=r+m:strength=2,colorbalance=rm=-0.04:rh=-0.02:gm=0.01:bh=-0.01,'
                  'eq=brightness=0.025:gamma=1.06:contrast=0.98:saturation=0.97,cas=0.2,noise=alls=3:allf=t')
 if os.path.exists(STAND_SR) and '--no-sr' not in sys.argv:
     SRC['STAND_SR'] = (STAND_SR, 'land')
@@ -230,7 +237,7 @@ def picture(s, head):
         zw, zh = round(W * z / 2) * 2, round(H * z / 2) * 2
         v = (f'{head},scale={zw}:{zh}:force_original_aspect_ratio=increase:flags=lanczos,'
              f'crop={W}:{H}:(iw-{W})*{s.get("cx", .5)}:(ih-{H})*{s.get("cy", .5)}')
-    v += ',' + {'STAND': LOOK_STAND, 'STAND_SR': LOOK_STAND_SR}.get(s['src'], LOOK)
+    v += ',' + {'STAND': LOOK_STAND, 'STAND_SR': LOOK_STAND_SR if '--sr' in sys.argv else LOOK_STAND}.get(s['src'], LOOK)
     return v
 
 

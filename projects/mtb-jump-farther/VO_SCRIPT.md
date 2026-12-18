@@ -17,6 +17,13 @@ Line 6 loops back into line 1 when the Short repeats, so say it like a cliffhang
 
 **Punch these words** (they get a circle, arrow or emoji on screen): *legs*, *arms*, *goes back*, *loop*, *feet*, *hips*, *level*.
 
+## Easiest: the countdown guide (`short_vo_countdown.mp4`)
+One line at a time: **READ** it (it stays on screen), then **3, 2, 1**, then **GO**: say it while the words light up
+and that part of the Short plays underneath. Then it moves on to the next line. It's silent, so screen-record it on
+your phone with the microphone on (iPhone: hold the Screen Recording button in Control Center, then Microphone On).
+Messed one up? Just say that line again right away; I always use your **last** take of each line.
+Each line gets dropped into its spot automatically (`src/place_vo_lines.py`).
+
 ## How to record while reading
 
 **Best setup: two devices.**

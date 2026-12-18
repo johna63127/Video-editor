@@ -4,7 +4,7 @@ import numpy as np
 import soundfile as sf
 
 SR = 48000
-DUR = 29.10
+DUR = 29.70
 VOICE = sys.argv[1]
 OUT = sys.argv[2]
 rng = np.random.default_rng(7)
@@ -72,18 +72,18 @@ def click(d=0.03, bright=0.6):
     return hp * 1.5 + np.sin(2 * np.pi * 3200 * np.arange(n) / SR) * env(n, 0.0005, 0.006) * 0.5
 
 
-def noise_bed(t0, t1, k, gain, flutter=0.0):
+def noise_bed(t0, t1, k, gain, flutter=0.0, fin=0.15, fout=0.15):
     n = int((t1 - t0) * SR)
     y = lp(rng.standard_normal(n), k)
     tt = np.arange(n) / SR
-    e = np.minimum(1, tt / 0.15) * np.minimum(1, (t1 - t0 - tt) / 0.15)
+    e = np.minimum(1, tt / max(fin, 1e-3)) * np.minimum(1, (t1 - t0 - tt) / max(fout, 1e-3))
     if flutter:
         e *= 1 + flutter * np.sin(2 * np.pi * 0.7 * tt + rng.uniform(0, 6))
     add(t0, y / (np.abs(y).max() + 1e-9) * e, gain)
 
 
 CUTS = [1.95, 2.78, 3.90, 5.45, 6.84, 8.33, 10.48, 11.95, 13.35, 14.80, 16.55, 18.45, 19.58, 21.62, 22.85, 24.12,
-        25.15, 26.35, 27.05]
+        25.15, 26.35, 27.05, 28.65]
 for c in CUTS:
     add(c - 0.16, whoosh(), 0.16)
     add(c, pop(1300, 0.05), 0.07)
@@ -93,12 +93,13 @@ for t, f in [(0.0, 700), (0.15, 900), (1.95, 900), (5.45, 900), (7.0, 800), (8.5
              (13.77, 1000)]:
     add(t, pop(f), 0.22)
 # hook impact on frame 1
-add(0.0, thump(60, 0.5), 0.5)
+add(0.0, thump(60, 0.5), 0.3)
 # rides: wind / tyre roar
-noise_bed(0.0, 1.95, 0.05, 0.10, 0.3)
+noise_bed(0.0, 1.95, 0.05, 0.10, 0.3, fin=0.005)
 noise_bed(2.78, 5.45, 0.04, 0.10, 0.4)
 noise_bed(16.55, 18.45, 0.6, 0.06)            # rain hiss
 noise_bed(25.15, 26.35, 0.06, 0.13, 0.3)
+noise_bed(28.65, DUR, 0.05, 0.10, 0.3, fout=0.005)       # same wind as the opening, so the loop seam is invisible
 # screen: mouse click
 add(13.65, click(0.025, 0.5), 0.5)
 add(12.2, click(0.02, 0.5), 0.15)
@@ -123,21 +124,19 @@ def badd(t, s, g):
     if i < N: bed[i:j] += s[: j - i] * g
 k_s, h_s = thump(55, 0.35), click(0.04, 0.15)
 t = 0.0; b = 0
-while t < 27.2:
+while t < DUR:
     badd(t, k_s, 0.55 if b % 2 == 0 else 0.35)
     badd(t + beat / 2, h_s, 0.12)
     t += beat; b += 1
 chords = [(220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (130.8, 164.8, 196.0), (196.0, 246.9, 293.7)]
 bar = beat * 4; t = 0.0; c = 0
-while t < 27.2:
+while t < DUR:
     n = int(bar * SR); tt = np.arange(n) / SR
     s = sum(np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt) for f in chords[c % 4])
     e = np.minimum(1, tt / 0.3) * np.minimum(1, (bar - tt) / 0.3)
     badd(t, s * e, 0.05)
     t += bar; c += 1
 # end: bed fades out
-fade = np.ones(N); fi = int(27.2 * SR); fade[fi:] = np.linspace(1, 0, N - fi) ** 2
-bed *= fade
 
 v, sr = sf.read(VOICE)
 if v.ndim > 1:

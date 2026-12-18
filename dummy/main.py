@@ -6,7 +6,7 @@ import shots as S
 import overlay as O
 
 FPS = 30
-DUR = 29.10
+DUR = 29.70
 OUT_DIR = sys.argv[1] if len(sys.argv) > 1 else "/tmp/claude-0/s/833245349973/scratchpad/d3/render"
 
 # (start, end, fn(local_t), banner, caption_y)
@@ -30,11 +30,13 @@ CUTS = [
     (24.12, 25.15, lambda t: S.face_shot(t, "smirk", "night"), "ALL SET", 1010),
     (25.15, 26.35, lambda t: S.shot_ride_night(t), None, 864),
     (26.35, 27.05, lambda t: S.face_shot(t, "hype", "night"), "AFTER DARK", 1010),
-    (27.05, DUR + 0.01, lambda t: S.shot_end(t), None, 1085),
+    (27.05, 28.65, lambda t: S.shot_end(t), None, 1085),
+    # story loop: the dusk ride picks up 1.05 s before frame 1, so "...because without it" runs into the hook
+    (28.65, DUR + 0.01, lambda t: S.shot_ride_dusk_chase(t - (DUR - 28.65)), None, 864),
 ]
 
 # caption tokens (start s) from Whisper on the final voice track; each shows until the next one or its sentence end
-SENT_END = [2.726, 6.765, 10.405, 14.686, 18.413, 21.563, 25.072, 27.203, 28.9]
+SENT_END = [2.726, 6.765, 10.405, 14.686, 18.413, 21.563, 25.072, 27.203, 29.62]
 TOKENS = [
     [("winter rides", 0.0), ("end at", 0.52), ("5pm", 0.9), ("not anymore", 2.1)],
     [("the sun", 2.8), ("drops", 3.14), ("the trail", 3.96), ("goes black", 4.2), ("and every", 5.0), ("root", 5.56),
@@ -47,7 +49,7 @@ TOKENS = [
      ("no tools", 20.54)],
     [("usb-c", 21.74), ("charging", 22.28), ("up to", 22.58), ("31.5", 23.18), ("hours", 24.16), ("of runtime", 24.42)],
     [("now my", 25.22), ("ride starts", 25.58), ("when the", 26.06), ("sun", 26.42), ("goes down", 26.62)],
-    [("check out", 27.1), ("the link", 27.6), ("in my bio", 27.84)],
+    [("check out", 27.4), ("the link", 27.62), ("in my bio", 27.86), ("because", 28.7), ("without it", 28.96)],
 ]
 CAPS = []
 for sent, end in zip(TOKENS, SENT_END):

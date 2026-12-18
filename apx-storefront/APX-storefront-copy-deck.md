@@ -36,29 +36,29 @@ Anything in `[BRACKETS]` is a fact I didn't have. Fill it in before launch, and 
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ ATL RIDER-RUN / FACTORY-DIRECT PRICING — NO MIDDLEMAN MARKUP / FREE US $70+  │ utility bar (mono 11px)
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ APX BIKE [ATL]   SHOP PARTS  FRAME KEEPERS  CUSTOM PLATES  BUILDS   [⌕] [CART (0)] │ header 68px
+│ APX BIKE [ATL]   SHOP PARTS  RIDING KITS  FRAME KEEPERS [SOON]  BUILDS  [⌕] [CART (0)] │ header 68px
 ├─────────────────────────────────────┬────────────────────────────────────────┤
 │ APX / ATLANTA, GA / MTB + E-MOTO    │                                        │
 │ FACTORY-DIRECT PARTS.               │          HERO PHOTO (full bleed)       │ hero, 50/50 split
-│ ATL-BUILT PROTECTION.               │                                        │
+│ ATL RIDER-RUN.                      │                                        │
 │ one-line subhead                    │                                        │
-│ [SHOP ALL PARTS] [NEW EVA KEEPERS]  │  [SHOT ON: LOCATION, ATL]              │
+│ [SHOP ALL PARTS] [NEXT: EVA KEEPERS]│  [SHOT ON: LOCATION, ATL]              │
 ├────────────────────────┬────────────┴───────────┬────────────────────────────┤
 │ 01                     │ 02                     │ 03                         │ numbered value strip
 │ CUT OUT THE MIDDLEMAN  │ FITMENT FIRST          │ ATL RIDER-RUN              │ (hairline columns)
 ├────────────────────────┴────────────────────────┴────────────────────────────┤
-│ MADE IN-HOUSE / ATLANTA                                                      │
-│ THE ATL DROP                                     two-line intro              │
-│ ┌──────────────────────────────────┐ ┌──────────────────────────────────┐    │ in-house spotlight
-│ │ photo 4:3                        │ │ photo 4:3                        │    │ (2 cards)
-│ │ [NEW] [IN-HOUSE / 001]           │ │ [IN-HOUSE / 002] [BUILT TO ORDER]│    │
-│ │ EVA FOAM FRAME KEEPERS           │ │ CUSTOM LAYERED NUMBER PLATES     │    │
-│ │ copy / 3-row mono spec list      │ │ copy / 3-row mono spec list      │    │
-│ │ $[PRICE]      [SHOP FRAME KEEPERS]│ │ FROM $[PRICE]  [BUILD YOUR PLATE]│    │
+│ APX / ATLANTA                                                                │
+│ BUILT BY APX                                     one-line intro              │
+│ ┌──────────────────────────────────┐ ┌──────────────────────────────────┐    │ built-by-APX block
+│ │ photo 4:3                        │ │ mockup 4:3  [MOCKUP, NOT FINAL]  │    │ (2 cards)
+│ │ [IN STOCK] [APX KITS]            │ │ [PROTOTYPE] [IN-HOUSE / 001]     │    │
+│ │ APX RIDING KITS                  │ │ EVA FOAM FRAME KEEPERS           │    │
+│ │ copy / 4 kits + prices (mono)    │ │ copy / status, material, TBD     │    │
+│ │ FROM $24.99   [SHOP RIDING KITS] │ │ [email......] [NOTIFY ME]        │    │
 │ └──────────────────────────────────┘ └──────────────────────────────────┘    │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ SHOP BY SYSTEM                                                               │
-│ [01 COCKPIT] [02 FRAME PROTECTION] [03 E-MOTO CARBON] [04 NUMBER PLATES]     │ 4 square tiles
+│ [01 COCKPIT] [02 FRAME PROTECTION] [03 E-MOTO CARBON] [04 RIDING KITS]       │ 4 square tiles
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ COCKPIT, IN STOCK                                          VIEW ALL 14 →     │
 │ [card] [card] [card] [card]                                                  │ product grid
@@ -82,21 +82,21 @@ Mobile: the hero stacks (text first, photo second), the value strip stacks with 
 - Logo: **APX BIKE** + small mono tag `ATL`
 - Nav (4 links only, no mega-menu):
   - **Shop Parts** → `/collections/all`
-  - **Frame Keepers** → `/collections/frame-keepers` (new)
-  - **Custom Plates** → `/collections/custom-plates` (new)
+  - **Riding Kits** → `/collections/riding-kits`
+  - **Frame Keepers** + small mono `SOON` tag → `/pages/frame-keepers` (prototype page with the email signup; switch it to a collection when they're for sale)
   - **Builds** → `/blogs/builds` (rider bikes, build lists, part links)
 - Right side: Search icon, `CART (0)`
 
 ### 2.3 Hero
 - Eyebrow (mono): `APX / ATLANTA, GA / MTB + E-MOTO`
-- **H1:** FACTORY-DIRECT PARTS. ATL-BUILT PROTECTION.
-- Subhead: *Stems, riser bars and carbon e-moto trim at factory-direct rider pricing, plus EVA frame keepers and layered number plates we make in-house in Atlanta.*
+- **H1:** FACTORY-DIRECT PARTS. ATL RIDER-RUN.
+- Subhead: *Stems, riser bars and carbon e-moto trim at factory-direct rider pricing, picked and tested by riders in Atlanta.*
 - Primary button: **SHOP ALL PARTS**
-- Ghost button: `NEW` **EVA FRAME KEEPERS**
+- Ghost button: `NEXT` **EVA FRAME KEEPERS** (goes to the prototype page)
 - Photo tag (mono, bottom-left of image): `SHOT ON: [LOCATION], ATL`
 
 Alt headlines if you want to A/B:
-- BAR, STEM, PLATE. NO MIDDLEMAN.
+- BARS, STEMS, KITS. NO MIDDLEMAN.
 - PRO HARDWARE. NO SHOP MARKUP.
 
 ### 2.4 Numbered value strip
@@ -107,27 +107,29 @@ We buy straight from the factory. No distributor cut, no shop markup, so our hou
 Clamp size, width, rise, material grade and bike compatibility sit at the top of every page. If we can't confirm it fits, we say so.
 
 **03 / ATL RIDER-RUN**
-Tested on Atlanta trails and street lines. Number plates and foam frame keepers are cut and built here, in-house.
+Tested on Atlanta trails and street lines before it goes on the site. Next up: our own EVA frame keepers, in prototype here now.
 
 Long-form pricing line (About page, FAQ, PDP "why the price" block):
 > **Factory-Direct Rider Pricing.** We cut out the middleman and distributor markups, so you get pro-level hardware without shop markups.
 
-### 2.5 In-house drop spotlight
-Section eyebrow: `MADE IN-HOUSE / ATLANTA`
-**H2:** THE ATL DROP
-Intro: *Two products we design, cut and pack ourselves. Small batches, built to order.*
+### 2.5 Built by APX (spotlight)
+Section eyebrow: `APX / ATLANTA`
+**H2:** BUILT BY APX
+Intro: *Kits we put together for the jobs riders actually do, and the first part we're designing ourselves.*
 
-**Card 1**: tags `NEW` (orange, active) · `IN-HOUSE / 001`
+**Card 1**: tags `IN STOCK` · `APX KITS`
+- **APX RIDING KITS**
+- One order, one job done: fix a flat on the trail, go tubeless, or clean and lube a chain.
+- Mono list: `TRAIL FLAT FIX KIT $41.99` · `TUBELESS UPGRADE KIT $38.99` · `CHAIN CARE KIT $49.99` · `SEALANT REFRESH KIT $24.99`
+- `FROM $24.99` · button **SHOP RIDING KITS** (primary)
+
+**Card 2**: tags `PROTOTYPE` (orange, active) · `IN-HOUSE / 001` · label on the image `MOCKUP, NOT FINAL PRODUCT`
 - **EVA FOAM FRAME KEEPERS**
-- Closed-cell EVA that wraps your tubes so racks, tailgate pads and lay-downs don't eat your paint. Cut in Atlanta.
-- `MATERIAL` CLOSED-CELL EVA · `THICKNESS` [__] MM · `FITS TUBES` [__]–[__] MM
-- `$[PRICE]` · button **SHOP FRAME KEEPERS** (primary)
-
-**Card 2**: tags `IN-HOUSE / 002` · `BUILT TO ORDER`
-- **CUSTOM LAYERED NUMBER PLATES**
-- Laser-cut acrylic, stacked in layers so your number stands off the plate. Your number, your font, your colorway.
-- `MATERIAL` CAST ACRYLIC, LAYERED · `LAYERS` [__] · `FITS` [BIKE / PLATE MOUNTS]
-- `FROM $[PRICE]` · button **BUILD YOUR PLATE** (ghost)
+- Closed-cell EVA that wraps your tubes so racks, tailgate pads and lay-downs don't eat your paint. We're prototyping them in Atlanta now.
+- `STATUS` PROTOTYPE · `MATERIAL` CLOSED-CELL EVA · `PRICE / DROP` TBD
+- Email field + **NOTIFY ME** (primary). Label: *Get one email when they drop. Nothing else.*
+- Shopify: use a Newsletter / Email signup block and tag signups `frame-keepers` (Customers › segment by tag) so you can email only that list at launch.
+- Keep the mockup label on every keeper image until real product photos exist.
 
 ### 2.6 Numbered category grid
 **H2:** SHOP BY SYSTEM
@@ -135,9 +137,9 @@ Intro: *Two products we design, cut and pack ourselves. Small batches, built to 
 | # | Tile title | Mono sub-tag | Links to |
 |---|---|---|---|
 | 01 | COCKPIT & CONTROLS | STEMS / BARS | `/collections/saddles-handlebars` (rename to Cockpit & Controls) |
-| 02 | FRAME PROTECTION | EVA KEEPERS | `/collections/frame-bike-protection` |
+| 02 | FRAME PROTECTION | 18 PARTS | `/collections/frame-bike-protection` |
 | 03 | E-MOTO CARBON & TRIM | SUR-RON / TALARIA | `/collections/e-moto-carbon` (new) |
-| 04 | CUSTOM NUMBER PLATES | BUILT TO ORDER | `/collections/custom-plates` (new) |
+| 04 | RIDING KITS | FLAT / TUBELESS / CHAIN | `/collections/riding-kits` |
 
 ### 2.7 Product grid
 **H2:** COCKPIT, IN STOCK · link `VIEW ALL 14 →`
@@ -156,7 +158,7 @@ APX BIKE · `RIDER-RUN / ATLANTA, GA` · Shipping · Returns · Fitment help · 
 
 ### 2.9 SEO
 - Home title (≤60): `APX Bike | Factory-Direct MTB & E-Moto Parts, Atlanta`
-- Meta description (≤155): `Stems, riser bars, carbon e-moto trim and in-house EVA frame keepers and number plates. Factory-direct pricing from an ATL rider-run shop.`
+- Meta description (≤155): `Stems, riser bars, carbon e-moto trim and riding kits at factory-direct pricing, from a rider-run shop in Atlanta.`
 
 ---
 
@@ -218,7 +220,7 @@ Left column: 1:1 main photo + 4 thumbs (clamp close-up, rise profile, width mark
 | `custom.dimensions` | Single-line text | `780MM WIDE / 31.8MM CLAMP / 25MM RISE` |
 | `custom.compatibility` | Multi-line text | `Any stem with a 31.8mm bar clamp…` |
 | `custom.weight` | Single-line text | `340 G` |
-| `custom.fulfillment` | Single-line text | `factory` or `atl` (switches the shipping box) |
+| `custom.fulfillment` | Single-line text | `factory` or `atl` (switches the shipping box; `atl` for anything you pack yourselves) |
 
 ### Snippet: fitment checker (PDP › Add block › Custom Liquid, under the price)
 ```liquid
@@ -278,8 +280,8 @@ Left column: 1:1 main photo + 4 thumbs (clamp close-up, rise profile, width mark
 ```liquid
 <div class="apx-ship">
   {%- if product.metafields.custom.fulfillment == 'atl' -%}
-    <strong>Made in Atlanta: ships in [X]–[X] business days</strong>
-    <span>Cut and packed in-house. Built-to-order items ship once your plate is made.</span>
+    <strong>Ships from Atlanta: [X]–[X] business days</strong>
+    <span>Packed by us in Atlanta.</span>
   {%- else -%}
     <strong>Direct-from-factory batch fulfillment: 5–9 business days</strong>
     <span>That's how we keep prices below shop retail. Orders ship in batches straight from the factory, with tracking from day one.</span>
@@ -293,7 +295,7 @@ Left column: 1:1 main photo + 4 thumbs (clamp close-up, rise profile, width mark
 <div class="apx-strip">
   <div><span class="apx-num">01</span><h3>Cut out the middleman</h3><p>We buy straight from the factory. No distributor cut, no shop markup, so our house lines land 30–40% under what a shop charges for the same spec.</p></div>
   <div><span class="apx-num">02</span><h3>Fitment first</h3><p>Clamp size, width, rise, material grade and bike compatibility sit at the top of every page. If we can't confirm it fits, we say so.</p></div>
-  <div><span class="apx-num">03</span><h3>ATL rider-run</h3><p>Tested on Atlanta trails and street lines. Number plates and foam frame keepers are cut and built here, in-house.</p></div>
+  <div><span class="apx-num">03</span><h3>ATL rider-run</h3><p>Tested on Atlanta trails and street lines before it goes on the site. Next up: our own EVA frame keepers, in prototype here now.</p></div>
 </div>
 ```
 
@@ -317,7 +319,7 @@ If you'd rather pay for a theme that's industrial out of the box, look at **Impa
 | Header | Header: menu = 4 links, logo left, search + cart icons |
 | Hero | Hero, split layout (text left, image right), 2 buttons |
 | Value strip | Custom Liquid section with the `apx-strip` snippet |
-| In-house drop | Section with 2 columns → each: image, text (tags), heading, text, button |
+| Built by APX | Section with 2 columns → each: image, text (tags), heading, text; button on kits, email signup block on keepers |
 | Category grid | Collection list, 4 columns, titles typed with numbers (`01 Cockpit & Controls`) |
 | Product grid | Product list / Featured collection, 4 columns, collection = Cockpit |
 | Footer | Footer: 1 menu, no newsletter clutter, no payment icons row on home |
@@ -328,6 +330,7 @@ If you'd rather pay for a theme that's industrial out of the box, look at **Impa
 
 1. **The 30–40% claim.** Only make it where you can show a comparable shop price for the same spec, and apply it only to your factory-direct house lines. Branded items you stock (ESI, Fenix, ROCKBROS, Shyftworks, Ground Keeper) sell at or near their brand's own price, so the strip says "our house lines" on purpose. Keep 2–3 price screenshots on file.
 2. **The 5–9 day shipping copy** applies to factory-direct items only. Shyftworks ships next day, and Collective vendors set their own times. Use the `custom.fulfillment` metafield switch so the wrong promise doesn't show on those.
-3. **Missing specs:** EVA thickness and tube range, plate layers and fitment, riser-bar alloy grade, rise, sweep and weight, plate and keeper prices, return window.
-4. **New collections to create:** Frame Keepers, Custom Plates, E-Moto Carbon & Trim.
+3. **Missing specs:** riser-bar alloy grade, rise, sweep and weight, and your return window. Frame keeper specs and price stay TBD until the prototype is final.
+4. **To create:** an E-Moto Carbon & Trim collection and a Frame Keepers page with the email signup. Rename Cockpit & Saddle to Cockpit & Controls.
 5. **Contrast:** `#8E8E93` on `#0B0B0C` is about 6:1 and passes. Keep it off `#1B1B1E` image wells below 12px.
+6. **No in-house product is for sale yet.** Copy everywhere says frame keepers are a prototype. Don't switch it to "made in-house" or show a price until you can ship them.

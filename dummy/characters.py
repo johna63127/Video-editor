@@ -176,6 +176,8 @@ def build_human(P, expr="neutral", outfit="dummy", helmet=True, cap_mode=False, 
     skin = SKIN if outfit == "dummy" else (0.82, 0.82, 0.84)
     shirt = SHIRT if outfit == "dummy" else (0.12, 0.2, 0.45)
     pants = DENIM if outfit == "dummy" else (0.3, 0.22, 0.14)
+    if outfit == "mechanic":  # shop mechanic: grey skin, orange work shirt, charcoal pants, red cap
+        shirt, pants = (0.95, 0.45, 0.08), (0.2, 0.2, 0.23)
     sp, fw, lf, up = P.spine, P.fwd, P.left, P.up
     cap = FLESH_CAP if cap_mode else None
     shirt_cap = (0.02, 0.02, 0.02) if cap_mode else None
@@ -227,9 +229,10 @@ def build_human(P, expr="neutral", outfit="dummy", helmet=True, cap_mode=False, 
         M.append(box((0.075, 0.016, 0.2), WHITE, center=pk, R=pr, emissive=0.35))
     elif cap_mode is False and outfit != "dummy":
         # courier cap
+        capc = (0.42, 0.28, 0.12) if outfit == "courier" else (0.75, 0.1, 0.1)
         M.append(loft(P.head_base + P.hu * 0.2, P.head_base + P.hu * 0.3, [(0, 0.115, 0.12), (1, 0.06, 0.065)],
-                      (0.42, 0.28, 0.12), seg=12, p=2.4, front=P.hf))
-        M.append(box((0.1, 0.015, 0.17), (0.42, 0.28, 0.12), center=P.head_base + P.hu * 0.205 + P.hf * 0.14,
+                      capc, seg=12, p=2.4, front=P.hf))
+        M.append(box((0.1, 0.015, 0.17), capc, center=P.head_base + P.hu * 0.205 + P.hf * 0.14,
                      R=frame_R(P.hl, P.hu, P.hf)))
     # arms
     for sh, el, wr, hd, side in ((P.lsh, P.lel, P.lwr, P.hand_dir[0], 1), (P.rsh, P.rel, P.rwr, P.hand_dir[1], -1)):
@@ -285,7 +288,7 @@ FRAME_COL = (0.13, 0.33, 0.85)
 
 
 def build_bike(origin, yaw=0.0, pitch=0.0, spin=0.0, crank=0.0, light_on=False, light=True, frame_col=FRAME_COL,
-               dropper=True):
+               dropper=True, soft=0.0):
     """Bike local: x forward, y up, z left. origin = ground under rear axle.
     Returns meshes, info(dict of world points)."""
     R = rot_y(yaw) @ rot_z(pitch)
@@ -296,7 +299,7 @@ def build_bike(origin, yaw=0.0, pitch=0.0, spin=0.0, crank=0.0, light_on=False, 
 
     M = []
     WR = 0.37
-    ra, fa = np.array([0, WR, 0]), np.array([1.22, WR, 0])
+    ra, fa = np.array([0, WR - soft, 0]), np.array([1.22, WR, 0])  # soft: rear tyre losing air, rim sinks
     bb = np.array([0.44, 0.34, 0])
     st_top = np.array([0.24, 0.86, 0])
     ht_top, ht_bot = np.array([1.0, 0.98, 0]), np.array([1.06, 0.80, 0])
@@ -327,7 +330,10 @@ def build_bike(origin, yaw=0.0, pitch=0.0, spin=0.0, crank=0.0, light_on=False, 
         tire = torus((0, 0, 0), WR - 0.032, 0.032, (0.07, 0.07, 0.07), seg=30, tseg=6)
         rim = torus((0, 0, 0), WR - 0.07, 0.012, (0.2, 0.2, 0.22), seg=24, tseg=4)
         for m in (tire, rim):
-            m.v = (R @ (rot_z(spin) @ m.v.T)).T + c
+            m.v = (rot_z(spin) @ m.v.T).T
+            if soft and ax is ra and m is tire:  # flatten the contact patch onto the ground
+                m.v[:, 1] = np.maximum(m.v[:, 1], -(WR - soft) + 0.004)
+            m.v = (R @ m.v.T).T + c
             M.append(m)
         for k in range(6):
             a = spin + k * np.pi / 3
@@ -352,7 +358,7 @@ def build_bike(origin, yaw=0.0, pitch=0.0, spin=0.0, crank=0.0, light_on=False, 
     M.append(cylinder(W(bb + [0, 0, 0.03]), W(bb + [0, 0, 0.04]), 0.08, (0.2, 0.2, 0.22), seg=12))
     # bike local +z is the rider's RIGHT (rider left = cross(up, fwd) = -z)
     pl, pr_ = (pedals[0], pedals[1]) if (R.T @ (pedals[0] - o))[2] < 0 else (pedals[1], pedals[0])
-    info = {"R": R, "o": o, "bar": W(bar_c), "grip_l": W(bar_c + [0, 0, -0.3]), "grip_r": W(bar_c + [0, 0, 0.3]),
+    info = {"R": R, "o": o, "bar": W(bar_c), "rear_axle": W(ra), "WR": WR, "grip_l": W(bar_c + [0, 0, -0.3]), "grip_r": W(bar_c + [0, 0, 0.3]),
             "pedal_l": pl, "pedal_r": pr_,
             "saddle": W(sp_top + [0, 0.05, 0]), "bb": W(bb), "fwd": R @ np.array([1.0, 0, 0]),
             "left": R @ np.array([0, 0, -1.0]), "up": R @ np.array([0, 1.0, 0])}

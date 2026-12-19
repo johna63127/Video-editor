@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Join per-sentence voice clips: trim to voiced range, atempo 1.12, 0.12 s gaps, 0.7 s tail.
+"""Join per-sentence voice clips: trim to voiced range, atempo 1.12, 0.12 s gaps, 0.7 s tail (TAIL env var; 0 for an invisible loop).
 Writes voice.wav (-14 LUFS) and marks.json (sentence start/end), then Whisper word timings."""
 import json, os, subprocess, sys
 import numpy as np, soundfile as sf
@@ -16,7 +16,7 @@ for i in range(1, 10):
     d = len(a) / SR
     marks.append({"i": i, "start": round(t, 3), "end": round(t + d, 3)})
     parts.append(a); t += d
-    gap = 0.7 if i == 9 else 0.12
+    gap = float(os.environ.get("TAIL", "0.7")) if i == 9 else 0.12
     parts.append(np.zeros(int(gap * SR), np.float32)); t += gap
 sf.write(os.path.join(D, "voice_cat.wav"), np.concatenate(parts), SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(D, "voice_cat.wav"), "-af",

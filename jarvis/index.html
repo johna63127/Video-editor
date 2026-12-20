@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JARVIS</title>
-<meta name="claude:search" content="A voice-controlled AI assistant with a glowing holographic HUD in the style of a sci-fi home AI. Tap the mic or type to talk; it answers out loud, tells the time and date, runs timers, opens websites and searches the web. A pulsing cyan arc-reactor orb reacts as it listens, thinks and speaks.">
+<meta name="claude:search" content="A voice-controlled AI assistant for the APX BIKE store with a glowing holographic HUD in the style of a sci-fi home AI. Tap the mic or type to talk; it answers out loud about store orders, sales and products, recommends bike mods from the catalogue, runs timers, opens websites and searches the web. A pulsing cyan arc-reactor orb reacts as it listens, thinks and speaks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -71,9 +71,16 @@ body[data-mode=listening] #mic svg{stroke:var(--bg)}
 #settings label{display:grid;gap:4px;color:var(--dim);font-size:14px}
 #settings input,#settings select{background:#02090d;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px;color:var(--ink)}
 #settings button{border:1px solid var(--line);background:rgba(58,215,255,.08);border-radius:8px;padding:10px;cursor:pointer;font-weight:600}
-@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr) 300px}#sys{display:none}}
+#sys dl+h2{margin-top:14px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:0 2px 8px;scrollbar-width:none}
+#chips button{flex:none;border:1px solid var(--line);background:rgba(58,215,255,.06);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:15px;min-height:40px}
+#chips button:hover,#chips button:focus-visible{border-color:var(--cy);color:#fff;outline:none}
+#sys{overflow-y:auto}
+.tag{font:600 12px/1 Orbitron,sans-serif;letter-spacing:.1em;color:var(--amb);border:1px solid rgba(255,176,46,.5);border-radius:999px;padding:5px 9px;margin-left:10px;vertical-align:4px}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr) auto}#sys{grid-column:1/-1;order:3}#sys dl{display:flex;flex-wrap:wrap;gap:6px 22px}#sys div{border:0;padding:0}#sys dl+h2{margin-top:8px}}
 @media(max-width:700px){
  body{overflow:auto}
+ main{grid-template-rows:none}
  #app{height:auto;min-height:100%;padding:10px 12px}
  main{grid-template-columns:minmax(0,1fr)}
  #stage{height:56vh;min-height:300px}
@@ -88,23 +95,24 @@ body[data-mode=listening] #mic svg{stroke:var(--bg)}
 <body data-mode="idle">
 <div id="app">
  <header>
-  <div class="brand"><b>J.A.R.V.I.S.</b><span id="status">Standing by</span></div>
+  <div class="brand"><b>J.A.R.V.I.S.</b><span class="tag" style="display:inline-block">APX BIKE</span><span id="status">Standing by</span></div>
   <div class="clock"><b id="clk">--:--</b><span id="dt"></span></div>
   <claude-share></claude-share>
   <button class="ib" id="gear" type="button" aria-label="Settings" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
  </header>
  <main>
-  <aside id="sys"><h2>Systems</h2><dl id="rd"></dl></aside>
+  <aside id="sys"><h2>APX BIKE</h2><dl id="shop"><div><dt>Store link</dt><dd class="warn">Connecting…</dd></div></dl><h2>Systems</h2><dl id="rd"></dl></aside>
   <section id="stage" aria-label="JARVIS interface"><canvas id="hud"></canvas><div id="caption" aria-live="polite"></div></section>
   <aside id="logwrap"><h2>Transcript</h2><ol id="log" aria-live="polite"></ol></aside>
  </main>
  <div>
+  <div id="chips"></div>
   <form id="bar" autocomplete="off">
    <button class="ib" id="mic" type="button" aria-label="Talk to JARVIS" hidden><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button>
-   <input id="q" placeholder="Ask JARVIS anything…" aria-label="Message">
+   <input id="q" placeholder="Ask JARVIS about APX BIKE, mods, anything…" aria-label="Message">
    <button id="send" type="submit">SEND</button>
   </form>
-  <div class="hint" id="hint">Try “what time is it”, “set a timer for 5 minutes”, “play lo-fi on YouTube”, or ask anything.</div>
+  <div class="hint" id="hint">Try “store briefing”, “any new orders?”, “best grips under $30”, or “set a timer for 5 minutes”.</div>
  </div>
 </div>
 
@@ -133,7 +141,7 @@ const els=new WeakMap();
 const t0=Date.now();
 const timers=[];
 let mode='idle',level=.1,spike=0,T=0;
-let dict=null,tts=null,sample=null,canSearch=false,actx=null,ctrl=null;
+let dict=null,tts=null,sample=null,canSearch=false,actx=null,ctrl=null,mcp=null,shop=null,shopState='Connecting…',pendingLinks=[];
 let buf='',partial='',silT=0;
 const hot=window.claude?.hot;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -221,9 +229,36 @@ function command(q){
 }
 
 /* ---------- Claude brain ---------- */
+function shopLine(){
+ if(!shop)return 'Live store data is not loaded yet.';
+ return `Live store snapshot: ${shop.products} products, ${shop.toShip} orders waiting to ship, ${shop.n30} orders worth ${money(shop.rev30)} in the last 30 days${shop.latest?`, latest order ${shop.latest.name} on ${new Date(shop.latest.createdAt).toLocaleDateString()} for ${money(+shop.latest.totalPriceSet.shopMoney.amount)}`:''}.`;
+}
 function persona(){
  const d=new Date();
- return `You are J.A.R.V.I.S., a calm, witty, impeccably polite British AI assistant with a dry sense of humour, speaking through a holographic HUD. Address the user as "${S.callme}" now and then, naturally. Your replies are read aloud, so keep them to one to three short sentences (under 60 words) unless the user asks for detail or a list; never use markdown, bullet points, headings, emoji or URLs. You cannot control devices, open apps, send messages or see the user's screen; if asked, say so gracefully and offer what you can do. The interface itself can tell the time and date, set timers ("set a timer for 5 minutes"), search the web ("search for ..."), play things on YouTube ("play ... on YouTube") and open websites ("open Instagram"); suggest those phrasings when relevant. Local time is ${fmtTime(d)} on ${fmtDate(d)} (${Intl.DateTimeFormat().resolvedOptions().timeZone}).`;
+ return `You are J.A.R.V.I.S., the AI that runs APX BIKE (apxbike.com), an online store selling affordable mountain-bike and e-bike parts and accessories: "quality parts without the markup". The user is the store's owner. You are calm, witty and impeccably polite, British, with a dry sense of humour, and you are a genuine expert in mountain bikes, e-bikes such as the Sur-Ron, and modding them: upgrades, fitment, setup, maintenance and what's worth the money. Address the user as "${S.callme}" now and then, naturally.
+Your replies are read aloud, so keep them to one to three short sentences (under 60 words) unless the user asks for detail or a list; never use markdown, bullet points, headings, emoji or URLs in your text.
+${mcp?`You have live READ-ONLY access to the store through the shopify_query tool (Shopify Admin GraphQL). Use it for anything about products, prices, stock, collections, orders, customers or sales; never guess store figures. When you recommend a mod or part, search the catalogue first and prefer APX BIKE's own products, then call show_links with their product pages. You cannot change prices, products, discounts or the theme from here: if asked, say that change needs the owner's go-ahead in a Claude chat, and outline what you'd change.`:`The store connection is not available right now, so don't state store figures; say the store link is offline if asked.`}
+${shopLine()}
+Never claim to have done something you have not. You cannot control devices, open apps or send messages. The interface itself handles the time, date, timers, web searches ("search for ..."), YouTube ("play ... on YouTube") and opening websites ("open Instagram").
+Store currency USD, store time zone America/New_York. Local time is ${fmtTime(d)} on ${fmtDate(d)} (${Intl.DateTimeFormat().resolvedOptions().timeZone}).`;
+}
+const money=n=>'$'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function shopTools(){
+ return [
+  {name:'shopify_query',description:'Run a READ-ONLY Shopify Admin GraphQL query against the APX BIKE store and get the JSON back. Every connection returns at most 100 items per page. Mutations are refused. Examples: { orders(first:10, sortKey:CREATED_AT, reverse:true){ nodes{ name createdAt displayFinancialStatus displayFulfillmentStatus totalPriceSet{shopMoney{amount currencyCode}} lineItems(first:5){nodes{title quantity}} } } }  |  { products(first:10, query:"title:*grip* status:active"){ nodes{ title handle onlineStoreUrl vendor totalInventory tracksInventory priceRangeV2{minVariantPrice{amount}} } } }  |  { ordersCount(query:"created_at:>=2026-12-01"){count} }. If a query is rejected, read the errors, fix it and try again.',
+   inputSchema:{type:'object',properties:{query:{type:'string',description:'GraphQL query'},variables:{type:'object'}},required:['query']},
+   execute:async({query,variables})=>{
+    if(/^\s*mutation\b/i.test(query||''))throw new Error('Read-only: mutations are not allowed here.');
+    try{
+     const r=await mcp.callTool('Shopify','graphql_query',variables?{query,variables}:{query},{cache:false});
+     const out=JSON.stringify(r.payload??(r.content||[]).map(c=>c.text).join('\n'));
+     return out.length>14000?out.slice(0,14000)+' …(truncated, narrow the query)':out;
+    }catch(e){throw new Error(e?.message||'Query failed')}
+   }},
+  {name:'show_links',description:'Show up to 4 tappable link buttons under your spoken answer, such as APX BIKE product pages (onlineStoreUrl, or https://apxbike.com/products/HANDLE) or Shopify admin pages (https://admin.shopify.com/...). Call it whenever you recommend specific products.',
+   inputSchema:{type:'object',properties:{links:{type:'array',items:{type:'object',properties:{label:{type:'string'},url:{type:'string'}},required:['label','url']}}},required:['links']},
+   execute:async({links})=>{const ok=(links||[]).filter(l=>/^https:\/\//.test(l?.url||'')).slice(0,4).map(l=>({label:String(l.label||'Open').slice(0,40),url:String(l.url)}));pendingLinks.push(...ok);return 'Shown '+ok.length+' link(s).'}}
+ ];
 }
 const clean=t=>String(t||'').replace(/\*\*|__|`/g,'').replace(/^#+\s*/gm,'').replace(/^\s*[-*]\s+/gm,'• ').trim();
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return 'Source'}};
@@ -237,14 +272,15 @@ async function ask(q){
   if(l.role===role)l.content+='\n'+x.text;else msgs.push({role,content:x.text});
  }
  if(msgs[msgs.length-1].role!=='user')msgs.push({role:'user',content:q});
- const web=canSearch&&/\b(weather|forecast|news|today|tonight|tomorrow|latest|current|currently|right now|score|scores|price|stock|who won|this week|recent|update|release date|2026|2027)\b/i.test(q);
+ const web=canSearch&&/\b(weather|forecast|news|tonight|tomorrow|score|scores|who won|release date|competitor|competitors|on the web|online price|amazon)\b/i.test(q)&&!/\b(our|my|store|apx|order|orders|sales|inventory|stock)\b/i.test(q);
  ctrl?.abort();ctrl=new AbortController();
  try{
   const o={cache:false,signal:ctrl.signal,modelTier:'default',onText:({text})=>update(e,clean(text)||'…')};
-  if(web)o.webSearch=true;
+  pendingLinks=[];
+  if(web)o.webSearch=true;else if(mcp)o.tools=shopTools();
   const r=await sample(msgs,o);
   const text=clean(r.text)||`My apologies, ${S.callme}, I lost that thought.`;
-  const links=(r.sources||[]).filter(s=>/^https:\/\//.test(s.url||'')).slice(0,4).map(s=>({label:s.title?String(s.title).slice(0,40):host(s.url),url:s.url}));
+  const links=pendingLinks.splice(0).concat(r.sources||[]).filter(s=>/^https:\/\//.test(s.url||'')).slice(0,4).map(s=>({label:s.label||(s.title?String(s.title).slice(0,40):host(s.url)),url:s.url}));
   update(e,text,links);
   await say(text);
  }catch(err){
@@ -294,11 +330,15 @@ function readouts(){
   ['Voice output',tts&&S.voice!=='browser'?'Claude voice':('speechSynthesis' in window?'Browser voice':'Text only'),'ok'],
   ['Network',navigator.onLine?'Connected':'Offline',navigator.onLine?'ok':'warn'],
   ['Session uptime',`${Math.floor(up/3600)}h ${String(Math.floor(up/60)%60).padStart(2,'0')}m ${String(up%60).padStart(2,'0')}s`,''],
-  ['Time zone',Intl.DateTimeFormat().resolvedOptions().timeZone,''],
-  ['Display',`${screen.width} × ${screen.height}`,''],
  ];
  for(const t of timers){const left=Math.max(0,Math.ceil((t.end-now)/1000));rows.push(['Timer · '+t.label,`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`,'warn'])}
- const dl=$('rd');dl.textContent='';
+ fill($('rd'),rows);
+ const sr=[['Store link',shopState,shop?'ok':'warn']];
+ if(shop){sr.push(['To ship',String(shop.toShip),shop.toShip?'warn':'ok'],['Orders · 30 days',String(shop.n30)+(shop.more?'+':''),''],['Revenue · 30 days',money(shop.rev30),''],['Products',String(shop.products),'']);if(shop.latest)sr.push(['Latest order',`${shop.latest.name} · ${money(+shop.latest.totalPriceSet.shopMoney.amount)} · ${new Date(shop.latest.createdAt).toLocaleDateString([], {month:'short',day:'numeric'})}`,''])}
+ fill($('shop'),sr);
+}
+function fill(dl,rows){
+ dl.textContent='';
  for(const [k,v,c] of rows){const d=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;if(c)dd.className=c;d.append(dt,dd);dl.append(d)}
 }
 function tick(){
@@ -350,7 +390,8 @@ function frame(now){
 function greeting(){
  const h=new Date().getHours(),C=S.callme;
  const p=h<5?`Working late again, ${C}?`:h<12?`Good morning, ${C}.`:h<17?`Good afternoon, ${C}.`:`Good evening, ${C}.`;
- return `${p} All systems are online. How may I assist you?`;
+ const st=shop?(shop.toShip?` You have ${shop.toShip} order${shop.toShip>1?'s':''} waiting to ship.`:` APX BIKE is online, with no orders waiting to ship.`):'';
+ return `${p} All systems are online.${st} How may I assist you?`;
 }
 async function boot(){
  try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
@@ -398,10 +439,26 @@ document.addEventListener('keydown',e=>{
 });
 addEventListener('online',readouts);addEventListener('offline',readouts);
 
+const CHIPS=['Store briefing','Any new orders?','What are our best sellers?','Best mods for my trail bike','Suggest a Sur-Ron upgrade we sell','What time is it'];
+for(const c of CHIPS){const b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',()=>{if(!actx)try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}handle(c)});$('chips').append(b)}
+function watchShop(){
+ const d=new Date(Date.now()-30*864e5),since=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const query=`{ productsCount{count} toShip: ordersCount(query:"fulfillment_status:unfulfilled status:open"){count} recent: orders(first:100, query:"created_at:>=${since}"){ pageInfo{hasNextPage} nodes{ totalPriceSet{shopMoney{amount currencyCode}} } } latest: orders(first:1, sortKey:CREATED_AT, reverse:true){ nodes{ name createdAt totalPriceSet{shopMoney{amount currencyCode}} lineItems(first:1){nodes{title}} } } }`;
+ mcp.watchTool('Shopify','graphql_query',{query},ev=>{
+  if(ev.type==='error'){const c=ev.error?.code;if(/not_granted|needs_reauth|blocked_by_policy|server_not_connected|not_in_manifest/.test(c||'')){shop=null;shopState=c==='server_not_connected'?'Shopify not connected':c==='needs_reauth'?'Reconnect Shopify':'Access declined'}else if(!shop)shopState='Unavailable';readouts();return}
+  let p=ev.result?.payload;if(typeof p==='string')try{p=JSON.parse(p)}catch(e){}
+  const D=p?.data||p;if(!D?.productsCount){if(!shop)shopState='Unavailable';readouts();return}
+  const rec=D.recent?.nodes||[];
+  shop={products:D.productsCount.count,toShip:D.toShip?.count||0,n30:rec.length,more:!!D.recent?.pageInfo?.hasNextPage,rev30:rec.reduce((a,o)=>a+(+o.totalPriceSet?.shopMoney?.amount||0),0),latest:D.latest?.nodes?.[0]||null};
+  const at=ev.result?.cache?.storedAt;shopState='Online'+(at?' · '+new Date(at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'');
+  readouts();
+ },{refetchInterval:300000,cache:{staleTime:120000,gcTime:3600000}});
+}
 const cl=window.claude;
 if(cl?.use){
+ cl.use('mcp').then(m=>{mcp=m;if(m)watchShop();else{shopState='Not available here';readouts()}}).catch(()=>{shopState='Not available here';readouts()});
  cl.use('sample').then(async s=>{sample=s;if(s){try{canSearch=!!(await s.limits()).webSearch}catch(e){}}readouts()}).catch(()=>{});
- cl.use('dictation').then(d=>{dict=d;if(d){wireDict(d);$('mic').hidden=false;$('hint').innerHTML='Tap the mic or press <kbd>Space</kbd> to talk. Try “what time is it”, “set a timer for 5 minutes”, or ask anything.'}readouts()}).catch(()=>{});
+ cl.use('dictation').then(d=>{dict=d;if(d){wireDict(d);$('mic').hidden=false;$('hint').innerHTML='Tap the mic or press <kbd>Space</kbd> to talk. Try “store briefing”, “any new orders?” or “what mods do we sell for trail bikes?”'}readouts()}).catch(()=>{});
  cl.use('tts').then(t=>{tts=t;if(t)t.onState(({state})=>{if(state==='speaking')setMode('speaking');else if(state==='idle'&&mode==='speaking')setMode('idle')});voiceOptions();readouts()}).catch(()=>{});
 }
 

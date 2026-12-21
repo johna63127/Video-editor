@@ -1,0 +1,46 @@
+{
+  "_comment": "2026 recap style: elegant serif kinetic text that builds word by word in time with the voiceover, then a beat-cut montage. Times are seconds into assets/soundtrack.m4a. Positions are word centres on a 1080x1920 frame.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "audio": "assets/soundtrack.m4a",
+  "fonts": {
+    "roman": "fonts/PlayfairDisplay[wght].ttf",
+    "italic": "fonts/PlayfairDisplay-Italic[wght].ttf"
+  },
+  "pages": [
+    {
+      "end": 3.10,
+      "words": [
+        {"text": "And",       "font": "italic", "weight": 400, "size": 130, "x": 440, "y": 560,  "t": 0.02},
+        {"text": "With",      "font": "roman",  "weight": 600, "size": 250, "x": 560, "y": 730,  "t": 0.46},
+        {"text": "that",      "font": "italic", "weight": 400, "size": 100, "x": 300, "y": 905,  "t": 0.64},
+        {"text": "The",       "font": "roman",  "weight": 500, "size": 210, "x": 640, "y": 895,  "t": 1.18},
+        {"text": "2026",      "font": "roman",  "weight": 600, "size": 360, "x": 555, "y": 1130, "t": 1.32},
+        {"text": "season...", "font": "roman",  "weight": 400, "size": 115, "x": 430, "y": 1330, "t": 2.50}
+      ]
+    },
+    {
+      "end": 5.25,
+      "words": [
+        {"text": "Comes", "font": "roman",  "weight": 500, "size": 220, "x": 545, "y": 820,  "t": 3.12},
+        {"text": "to",    "font": "italic", "weight": 400, "size": 100, "x": 330, "y": 955,  "t": 3.92},
+        {"text": "an",    "font": "roman",  "weight": 400, "size": 140, "x": 335, "y": 1065, "t": 4.26},
+        {"text": "End",   "font": "roman",  "weight": 600, "size": 230, "x": 655, "y": 1050, "t": 4.44}
+      ]
+    },
+    {
+      "end": 6.30,
+      "words": [
+        {"text": "Good Night", "font": "roman", "weight": 400, "size": 115, "x": 540, "y": 960, "t": 5.32}
+      ]
+    }
+  ],
+  "word_in": 0.18,
+  "word_rise": 26,
+  "page_out": 0.10,
+  "intro_cuts": [0.0, 1.30, 3.12, 5.32],
+  "montage_start": 6.0,
+  "montage_min_shot": 0.42,
+  "grade": "curves=all='0/0.05 0.5/0.5 1/0.96',eq=saturation=0.88:contrast=1.04,colorbalance=rs=0.04:gs=0.01:bs=-0.05:rm=0.02:bm=-0.03,vignette=PI/5"
+}

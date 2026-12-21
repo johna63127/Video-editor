@@ -2,3 +2,5 @@
 *.part
 *.webm
 *.m4a
+out/
+__pycache__/

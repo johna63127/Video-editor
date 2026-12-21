@@ -2,7 +2,7 @@
   "_comment": "2026 recap style: elegant serif kinetic text that builds word by word in time with the voiceover, then a beat-cut montage. Times are seconds into assets/soundtrack.m4a. Positions are word centres on a 1080x1920 frame.",
   "width": 1080,
   "height": 1920,
-  "fps": 30,
+  "fps": 60,
   "audio": "assets/soundtrack.m4a",
   "fonts": {
     "roman": "fonts/PlayfairDisplay[wght].ttf",

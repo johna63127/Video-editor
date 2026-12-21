@@ -140,6 +140,14 @@ def is_hdr(src):
     return tr in ("arib-std-b67", "smpte2084")
 
 
+def native_rate(src):
+    """Source frame rate rounded to a whole number (29.97 -> 30)."""
+    r = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+             "stream=r_frame_rate", "-of", "csv=p=0", str(src)]).strip().split(",")[0]
+    n, d = (r.split("/") + ["1"])[:2]
+    return max(1, round(float(n) / float(d)))
+
+
 def lerp_expr(keys, ss):
     """ffmpeg expression in t: a constant, or piecewise-linear over [[clip_time, value], ...]."""
     if not isinstance(keys, list):
@@ -160,7 +168,13 @@ def render_video(src, ss, nfr, out, cfg, x=0.5, y=0.5, zoom=1.0):
     ch = f"(if(gte(iw/ih,{W}/{H}),ih,iw*{H}/{W})/{zoom})"
     cx = f"clip(({lerp_expr(x, ss)})*iw-{cw}/2,0,iw-{cw})"
     cy = f"clip(({lerp_expr(y, ss)})*ih-{ch}/2,0,ih-{ch})"
-    vf = (f"crop=w='{cw}':h='{ch}':x='{cx}':y='{cy}',scale={W}:{H}:flags=lanczos,"
+    # Re-time from the frame count at the clip's native rate: some phone files
+    # have timestamps that make fps= repeat one frame and skip the next (plays
+    # like 20 fps), and an input seek repeats the first frame. Then fps= only
+    # has to double frames exactly (30 -> 60) or pass them through (60 -> 60).
+    rate = native_rate(src)
+    vf = (f"setpts=N/({rate}*TB),"
+          f"crop=w='{cw}':h='{ch}':x='{cx}':y='{cy}',scale={W}:{H}:flags=lanczos,"
           + (HDR_TONEMAP if is_hdr(src) else "")
           + f"fps={fps},setsar=1,format=yuv420p")
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ss:.3f}", "-i", str(src), "-vf", vf,

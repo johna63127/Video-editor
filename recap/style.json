@@ -30,7 +30,7 @@
       ]
     },
     {
-      "end": 6.30,
+      "end": 6.02,
       "words": [
         {"text": "Good Night", "font": "roman", "weight": 400, "size": 115, "x": 540, "y": 960, "t": 5.32}
       ]
@@ -42,5 +42,5 @@
   "intro_cuts": [0.0, 1.30, 3.12, 5.32],
   "montage_start": 6.0,
   "montage_min_shot": 0.42,
-  "grade": "curves=all='0/0.05 0.5/0.5 1/0.96',eq=saturation=0.88:contrast=1.04,colorbalance=rs=0.04:gs=0.01:bs=-0.05:rm=0.02:bm=-0.03,vignette=PI/5"
+  "grade": "curves=all='0/0.05 0.5/0.55 1/0.97',eq=saturation=0.88:contrast=1.04,colorbalance=rs=0.04:gs=0.01:bs=-0.05:rm=0.02:bm=-0.03,vignette=PI/5"
 }

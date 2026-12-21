@@ -1,0 +1,17 @@
+{
+  "_comment": "2026 recap cut. start/end = timeline seconds (intro cuts on the voiceover words, montage cuts on the strong beats of assets/soundtrack.m4a). in = clip in-point (s). x/y = crop centre as a fraction of the frame; x as [[clip_time, x], ...] follows the rider in landscape clips. Set RECAP_MEDIA to the folder holding the original files. Each moment is used once.",
+  "shots": [
+    {"start": 0.00,  "end": 1.30,  "src": "$RECAP_MEDIA/copy_2541AFE7-C107-492F-B61B-6A48C4B7716B.mov", "in": 4.70,  "note": "And with that: riding toward camera over the jump line"},
+    {"start": 1.30,  "end": 3.12,  "src": "$RECAP_MEDIA/IMG_4269.MOV",                 "in": 2.15,  "note": "The 2026 season: stair drop beside the rail, landing"},
+    {"start": 3.12,  "end": 5.32,  "src": "$RECAP_MEDIA/IMG_5829.MOV",                 "in": 13.60, "x": 0.52, "zoom": 1.15, "note": "Comes to an end: wakesurf carve"},
+    {"start": 5.32,  "end": 6.11,  "src": "$RECAP_MEDIA/IMG_6731.MOV",                 "in": 0.55,  "x": 0.47, "note": "Good Night: sunset drive, bikes on the rack"},
+    {"start": 6.11,  "end": 6.66,  "src": "$RECAP_MEDIA/IMG_7695.MOV",                 "in": 1.00,  "note": "beat drop: the bike"},
+    {"start": 6.66,  "end": 7.76,  "src": "$RECAP_MEDIA/PXL_20261210_223645223.mp4",   "in": 2.50,  "note": "pump track: rolling the wooden drop"},
+    {"start": 7.76,  "end": 8.85,  "src": "$RECAP_MEDIA/GX010695.MP4",                 "in": 13.50, "note": "GoPro POV: dropping into the jump line"},
+    {"start": 8.85,  "end": 9.94,  "src": "$RECAP_MEDIA/copy_2541AFE7-C107-492F-B61B-6A48C4B7716B.mov", "in": 11.65, "note": "pump track air"},
+    {"start": 9.94,  "end": 11.03, "src": "$RECAP_MEDIA/IMG_1305.MOV",                 "in": 2.35,  "x": [[2.2, 0.25], [2.8, 0.28], [3.1, 0.34], [3.4, 0.43], [3.6, 0.52]], "zoom": 1.15, "note": "trail: off the wooden drops toward camera"},
+    {"start": 11.03, "end": 12.12, "src": "$RECAP_MEDIA/copy_2541AFE7-C107-492F-B61B-6A48C4B7716B.mov", "in": 16.05, "note": "carving the berm"},
+    {"start": 12.12, "end": 13.21, "src": "$RECAP_MEDIA/GX010695.MP4",                 "in": 5.30,  "note": "GoPro POV: jump line"},
+    {"start": 13.21, "end": 15.04, "src": "$RECAP_MEDIA/copy_2541AFE7-C107-492F-B61B-6A48C4B7716B.mov", "in": 18.95, "note": "finale: big jump, front wheel up, landing"}
+  ]
+}

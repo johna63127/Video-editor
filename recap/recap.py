@@ -126,11 +126,46 @@ def render_shot(src, dur, out, cfg, idx):
     else:
         length = probe_duration(src)
         ss = max(0.0, min(length * 0.3, length - dur - 0.05))
-        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-              f"fps={fps},setsar=1,format=yuv420p")
-        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ss:.3f}", "-i", str(src), "-vf", vf,
-             "-frames:v", str(nfr), "-an", "-c:v", "libx264", "-preset", "veryfast",
-             "-crf", "16", "-r", str(fps), str(out)])
+        render_video(src, ss, nfr, out, cfg)
+
+
+# iPhone HDR (HLG) clips look grey if not tone-mapped to SDR
+HDR_TONEMAP = ("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,"
+               "tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,")
+
+
+def is_hdr(src):
+    tr = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+              "stream=color_transfer", "-of", "csv=p=0", str(src)]).strip()
+    return tr in ("arib-std-b67", "smpte2084")
+
+
+def lerp_expr(keys, ss):
+    """ffmpeg expression in t: a constant, or piecewise-linear over [[clip_time, value], ...]."""
+    if not isinstance(keys, list):
+        return f"{keys}"
+    keys = [(k - ss, v) for k, v in sorted(keys)]
+    expr = f"{keys[-1][1]}"
+    for (t0, v0), (t1, v1) in reversed(list(zip(keys, keys[1:]))):
+        expr = f"if(lt(t,{t1:.4f}),{v0}+({v1}-{v0})*clip((t-{t0:.4f})/{t1 - t0:.4f},0,1),{expr})"
+    return expr
+
+
+def render_video(src, ss, nfr, out, cfg, x=0.5, y=0.5, zoom=1.0):
+    """Cut nfr frames from src starting at ss seconds, crop to 9:16 around (x, y)
+    (fractions of the frame; x can be [[clip_time, x], ...] to follow the rider),
+    zoom in by `zoom`, and tone-map HDR to SDR."""
+    W, H, fps = cfg["width"], cfg["height"], cfg["fps"]
+    cw = f"(if(gte(iw/ih,{W}/{H}),ih*{W}/{H},iw)/{zoom})"
+    ch = f"(if(gte(iw/ih,{W}/{H}),ih,iw*{H}/{W})/{zoom})"
+    cx = f"clip(({lerp_expr(x, ss)})*iw-{cw}/2,0,iw-{cw})"
+    cy = f"clip(({lerp_expr(y, ss)})*ih-{ch}/2,0,ih-{ch})"
+    vf = (f"crop=w='{cw}':h='{ch}':x='{cx}':y='{cy}',scale={W}:{H}:flags=lanczos,"
+          + (HDR_TONEMAP if is_hdr(src) else "")
+          + f"fps={fps},setsar=1,format=yuv420p")
+    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ss:.3f}", "-i", str(src), "-vf", vf,
+         "-frames:v", str(nfr), "-an", "-c:v", "libx264", "-preset", "veryfast",
+         "-crf", "16", "-r", str(fps), str(out)])
 
 
 # ---------------------------------------------------------------- text
@@ -195,6 +230,48 @@ def make_demo_media(folder, n=18):
     return folder
 
 
+# ---------------------------------------------------------------- timelines
+def auto_timeline(cfg, media, a, audio, total, work):
+    """Intro shots on the voice beats, then a beat-cut montage of the rest."""
+    intro, rest = collect_media(media, a.order, a.intro.split(",") if a.intro else None)
+    ic, ms = cfg["intro_cuts"], cfg["montage_start"]
+    bounds = ic + [ms]
+    shots = [(intro[k % len(intro)], bounds[k + 1] - bounds[k]) for k in range(len(ic))]
+    pool = rest or intro
+    max_shots = int((total - ms) / cfg["montage_min_shot"])
+    cuts = montage_cuts(audio, ms, total, max(1, min(len(pool), max_shots)), cfg["montage_min_shot"])
+    shots += [(pool[k % len(pool)], e - s) for k, (s, e) in enumerate(zip(cuts, cuts[1:]))]
+    fps = cfg["fps"]; clock = 0.0; frames_done = 0; parts = []
+    for k, (src, dur) in enumerate(shots):  # accumulate rounding so cuts stay frame-accurate
+        clock += dur
+        nfr = round(clock * fps) - frames_done
+        frames_done += nfr
+        out = work / f"shot{k:03d}.mp4"
+        print(f"  shot {k+1:2d}/{len(shots)}  {nfr/fps:5.2f}s  {Path(src).name}")
+        render_shot(Path(src), nfr / fps, out, cfg, k)
+        parts.append(out)
+    return parts
+
+
+def edl_timeline(cfg, edl_path, work):
+    """Shots from a JSON list: {"src", "in", "start", "end", optional "x", "y", "zoom"}.
+    start/end are timeline seconds (cut on the beat); in is the clip's in-point."""
+    edl = json.load(open(edl_path))
+    base_dir = Path(edl_path).resolve().parent
+    fps = cfg["fps"]; parts = []
+    shots = sorted(edl["shots"], key=lambda s: s["start"])
+    for k, sh in enumerate(shots):
+        src = Path(os.path.expandvars(sh["src"])).expanduser()
+        if not src.is_absolute():
+            src = base_dir / src
+        nfr = round(sh["end"] * fps) - round(sh["start"] * fps)
+        out = work / f"shot{k:03d}.mp4"
+        print(f"  shot {k+1:2d}/{len(shots)}  {sh['start']:5.2f}-{sh['end']:5.2f}  {src.name} @ {sh['in']}s")
+        render_video(src, sh["in"], nfr, out, cfg, sh.get("x", 0.5), sh.get("y", 0.5), sh.get("zoom", 1.0))
+        parts.append(out)
+    return parts
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -204,6 +281,7 @@ def main():
     ap.add_argument("--order", choices=["date", "name"], default="date")
     ap.add_argument("--intro", help="comma-separated files for the 4 intro shots")
     ap.add_argument("--demo", action="store_true", help="use placeholder cards")
+    ap.add_argument("--edl", help="JSON shot list: exact clip, in-point, timeline start/end and crop per shot")
     a = ap.parse_args()
 
     cfg = json.load(open(a.style))
@@ -211,35 +289,14 @@ def main():
     total = probe_duration(audio)
     work = Path(tempfile.mkdtemp(prefix="recap_"))
     try:
-        media = make_demo_media(work / "demo") if a.demo else a.media
-        if not media:
-            ap.error("give a media folder or --demo")
-        intro, rest = collect_media(media, a.order, a.intro.split(",") if a.intro else None)
-
-        # timeline: intro shots on the voice beats, then beat-cut montage
-        ic = cfg["intro_cuts"]
-        ms = cfg["montage_start"]
-        bounds = ic + [ms]
-        shots = []
-        for k in range(len(ic)):
-            src = intro[k % len(intro)]
-            shots.append((src, bounds[k + 1] - bounds[k]))
-        pool = rest or intro
-        max_shots = int((total - ms) / cfg["montage_min_shot"])
-        cuts = montage_cuts(audio, ms, total, max(1, min(len(pool), max_shots)), cfg["montage_min_shot"])
-        for k, (s, e) in enumerate(zip(cuts, cuts[1:])):
-            shots.append((pool[k % len(pool)], e - s))
-
-        # render shots with frame-accurate durations (accumulate rounding)
-        fps = cfg["fps"]; clock = 0.0; frames_done = 0; parts = []
-        for k, (src, dur) in enumerate(shots):
-            clock += dur
-            nfr = round(clock * fps) - frames_done
-            frames_done += nfr
-            out = work / f"shot{k:03d}.mp4"
-            print(f"  shot {k+1:2d}/{len(shots)}  {nfr/fps:5.2f}s  {Path(src).name}")
-            render_shot(Path(src), nfr / fps, out, cfg, k)
-            parts.append(out)
+        fps = cfg["fps"]
+        if a.edl:
+            parts = edl_timeline(cfg, a.edl, work)
+        else:
+            media = make_demo_media(work / "demo") if a.demo else a.media
+            if not media:
+                ap.error("give a media folder, --edl or --demo")
+            parts = auto_timeline(cfg, media, a, audio, total, work)
         lst = work / "list.txt"
         lst.write_text("".join(f"file '{p}'\n" for p in parts))
         base = work / "base.mp4"
